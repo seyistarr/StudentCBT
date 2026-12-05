@@ -1,0 +1,2665 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GST 212: Philosophy, Logic &amp; Human Existence — Study &amp; Modal CBT Portal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#f5f3ff',
+              100: '#ede9fe',
+              200: '#ddd6fe',
+              300: '#c4b5fd',
+              400: '#a78bfa',
+              500: '#8b5cf6',
+              600: '#7c3aed',
+              700: '#6d28d9',
+              800: '#5b21b6',
+              900: '#4c1d95',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    .dark ::-webkit-scrollbar-thumb {
+      background: #475569;
+    }
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-reveal {
+      animation: fadeSlideUp 0.22s ease-out forwards;
+    }
+    @keyframes pulse-urgent {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.62; }
+    }
+    .timer-urgent {
+      animation: pulse-urgent 1s infinite;
+    }
+    mark.search-hl {
+      background-color: #fde047;
+      color: #1e1b4b;
+      padding: 0 3px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+    .flip-scene {
+      perspective: 1200px;
+    }
+    .flip-card-inner {
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .flip-card-inner.is-flipped {
+      transform: rotateY(180deg);
+    }
+    .flip-card-face {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .flip-card-back {
+      transform: rotateY(180deg);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 font-sans antialiased min-h-screen flex flex-col selection:bg-brand-200 selection:text-brand-900 transition-colors duration-200">
+
+  <!-- ===================================================================== -->
+  <!-- TOP NAVIGATION BAR (MAIN WORKSPACE + MODAL TRIGGERS + THEME TOGGLE) -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800 shadow-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-4">
+      <!-- Brand / Course Identity -->
+      <button type="button" data-nav="notes" class="nav-trigger flex items-center gap-3 text-left group cursor-pointer focus:outline-none min-w-0">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-brand-700 to-brand-600 text-white flex items-center justify-center shrink-0 shadow-sm group-hover:scale-105 transition">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/>
+            <path d="M12 12l8-4.5"/>
+            <path d="M12 12v9"/>
+            <path d="M12 12L4 7.5"/>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white tracking-tight truncate">
+            GST 212 — Philosophy, Logic &amp; Human Existence
+          </div>
+          <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400 hidden md:block truncate">
+            Concept, Metaphysics, Epistemology &amp; Axiology Modal CBT Hub &bull; <span class="font-semibold text-brand-700 dark:text-brand-400">Learning Architect: Archangelstr</span>
+          </div>
+        </div>
+      </button>
+
+      <!-- Main Workspace Tabs + Modal Launchers + Dark Mode Toggle -->
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <nav aria-label="Primary Study Views" class="flex items-center gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-2xl border border-slate-200/80 dark:border-slate-700 overflow-x-auto max-w-[66vw] sm:max-w-none">
+          <button type="button" data-nav="notes" class="nav-tab px-2.5 sm:px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer flex items-center gap-1.5 shrink-0">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+            </svg>
+            <span>Revise Notes</span>
+          </button>
+
+          <button type="button" data-nav="study" class="nav-tab px-2.5 sm:px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer flex items-center gap-1.5 shrink-0">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 18h6"/>
+              <path d="M10 22h4"/>
+              <path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/>
+            </svg>
+            <span>Study Mode</span>
+          </button>
+
+          <button type="button" data-nav="flipcards" class="nav-tab px-2.5 sm:px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer flex items-center gap-1.5 shrink-0">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="5" width="14" height="14" rx="2"/>
+              <path d="M7 3h12a2 2 0 0 1 2 2v12"/>
+            </svg>
+            <span>Flip Cards</span>
+          </button>
+        </nav>
+
+        <!-- Launch Modal CBT Exam Button -->
+        <button type="button" id="top-launch-cbt-btn" class="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-bold shadow-xs transition cursor-pointer shrink-0">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <polyline points="12 6 12 12 16 14"/>
+          </svg>
+          <span>CBT Modal</span>
+        </button>
+
+        <!-- Notebook Scans Gallery Modal Button -->
+        <button type="button" id="top-open-gallery-btn" class="hidden md:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-brand-200 dark:border-brand-800 bg-brand-50 dark:bg-brand-950/60 hover:bg-brand-100 dark:hover:bg-brand-900/60 text-brand-800 dark:text-brand-300 text-xs font-bold transition cursor-pointer shrink-0">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="2"/>
+            <circle cx="8.5" cy="8.5" r="1.5"/>
+            <polyline points="21 15 16 10 5 21"/>
+          </svg>
+          <span>8 Scans</span>
+        </button>
+
+        <!-- Dark / Light Theme Toggle -->
+        <button type="button" id="theme-toggle-btn" aria-label="Toggle color theme" class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition cursor-pointer shrink-0">
+          <svg id="icon-moon" class="w-4 h-4 block dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <svg id="icon-sun" class="w-4 h-4 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"/>
+            <line x1="12" y1="1" x2="12" y2="3"/>
+            <line x1="12" y1="21" x2="12" y2="23"/>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+            <line x1="1" y1="12" x2="3" y2="12"/>
+            <line x1="21" y1="12" x2="23" y2="12"/>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN VIEW 1: REVISE NOTES (6 MODULES + SEARCH + MODEL ANSWERS)       -->
+  <!-- ===================================================================== -->
+  <section id="view-notes" class="view-section flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+    <!-- Hero Banner -->
+    <div class="bg-gradient-to-br from-brand-800 via-brand-700 to-indigo-700 rounded-3xl p-6 sm:p-8 text-white shadow-lg shadow-brand-900/15">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div class="max-w-2xl space-y-2.5">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-xs font-bold uppercase tracking-wider">
+            <span>GST 212 • 6 Modules • 28 Flip Cards • 42 CBT Questions</span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+            Philosophy, Logic &amp; Human Existence — Study &amp; Modal CBT Hub
+          </h1>
+          <p class="text-brand-100 text-xs sm:text-sm leading-relaxed">
+            Comprehensive notes uniting your GST 212 course material, thinkers (<strong>Pythagoras, Aristotle, Aquinas, Omoregbe, Titus, Bewaji, Nwala, Bodunrin, Plato, Socrates, Maritain, James, O'Connor, Azenabor, White, Heraclitus, Parmenides, Anaxagoras, Empedocles, Hume, Russell, Pyrrho, Mill</strong>), and <strong>8 handwritten notebook scans</strong>. Launch the timed <strong>CBT Exam Modal</strong> anytime or inspect your <strong>Bank Notes &amp; Quick Checklist Modal</strong>.
+          </p>
+        </div>
+
+        <!-- Study Readiness Card -->
+        <div class="bg-white/10 backdrop-blur-xs border border-white/20 rounded-2xl p-4 sm:p-5 shrink-0 lg:w-80 space-y-3">
+          <div class="flex items-center justify-between text-xs font-bold">
+            <span class="uppercase tracking-wider text-brand-100">Module Mastery</span>
+            <span id="readiness-pct-label" class="text-white text-sm">0% (0/6 Modules)</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-white/20 overflow-hidden">
+            <div id="readiness-progress-bar" class="h-full bg-emerald-400 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+          <div class="grid grid-cols-2 gap-2 pt-1">
+            <button type="button" id="hero-open-bank-modal-btn" class="py-2.5 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs text-center transition cursor-pointer">
+              Bank &amp; Checklist Modal
+            </button>
+            <button type="button" id="hero-open-cbt-modal-btn" class="py-2.5 px-3 rounded-xl bg-white hover:bg-brand-50 text-brand-900 font-bold text-xs text-center transition cursor-pointer">
+              Launch CBT Modal
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Search, Modal Triggers & Module Tabs -->
+    <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/90 dark:border-slate-800 p-4 sm:p-6 shadow-xs space-y-4">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div class="relative flex-1">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <input
+            type="text"
+            id="notes-search-input"
+            placeholder="Search terms, philosophers, or topics (e.g., philo-sophia, Heraclitus, Parmenides, dualism, Pyrrho, correspondence, justice)..."
+            class="w-full pl-10 pr-9 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:bg-white dark:focus:bg-slate-900 focus:border-brand-500 focus:outline-none text-xs sm:text-sm text-slate-900 dark:text-slate-100 transition"
+          />
+          <button type="button" id="clear-notes-search" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 cursor-pointer" title="Clear search">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <button type="button" id="open-bank-notes-modal-btn" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl border border-brand-200 dark:border-brand-800 bg-brand-50 dark:bg-brand-950/60 hover:bg-brand-100 dark:hover:bg-brand-900/60 text-brand-800 dark:text-brand-300 font-bold text-xs sm:text-sm transition cursor-pointer">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+            </svg>
+            <span>Bank Notes &amp; Checklist</span>
+          </button>
+
+          <button type="button" id="mobile-open-gallery-btn" class="md:hidden inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold text-xs cursor-pointer">
+            <span>8 Scans</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100 dark:border-slate-800" id="notes-module-tabs"></div>
+    </div>
+
+    <div id="notes-search-banner" class="hidden px-4 py-3 rounded-2xl bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-800 text-amber-900 dark:text-amber-200 text-xs sm:text-sm font-medium flex items-center justify-between">
+      <span id="notes-search-count">Showing matching notes...</span>
+      <button type="button" id="reset-search-link" class="underline font-bold cursor-pointer">Reset Filter</button>
+    </div>
+
+    <div id="notes-content-container" class="space-y-6"></div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN VIEW 2: STUDY MODE (INSTANT-FEEDBACK CBT PRACTICE)              -->
+  <!-- ===================================================================== -->
+  <section id="view-study" class="view-section hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-5">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/90 dark:border-slate-800 p-4 sm:p-5 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div class="flex flex-wrap items-center gap-2.5">
+        <span class="px-3 py-1.5 rounded-xl bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 text-xs font-extrabold uppercase tracking-wide">
+          Instant-Feedback Study Mode
+        </span>
+
+        <select id="study-module-select" aria-label="Filter study questions by module" class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100 focus:outline-none focus:border-brand-500 cursor-pointer">
+          <option value="all">All 42 Questions (Full GST 212 Bank)</option>
+          <option value="Module 1">Module 1: Concept, Etymology &amp; Thinkers</option>
+          <option value="Module 2">Module 2: Four Modes of Philosophy</option>
+          <option value="Module 3">Module 3: Scientific Inquiry &amp; Relevance</option>
+          <option value="Module 4">Module 4: Metaphysics &amp; Fundamental Problems</option>
+          <option value="Module 5">Module 5: Epistemology, Skepticism &amp; Truth</option>
+          <option value="Module 6">Module 6: Axiology &amp; Social Morality</option>
+          <option value="missed">Missed Questions Only</option>
+        </select>
+
+        <label class="inline-flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-300 cursor-pointer select-none">
+          <input type="checkbox" id="study-shuffle-toggle" class="rounded accent-brand-600 cursor-pointer" />
+          <span>Shuffle Deck</span>
+        </label>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 text-xs font-bold">
+        <span class="px-3 py-1.5 rounded-xl bg-brand-50 dark:bg-brand-950/70 border border-brand-200 dark:border-brand-800 text-brand-700 dark:text-brand-300" id="study-streak-pill">
+          Streak: 0
+        </span>
+        <span class="px-3 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/70 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300" id="study-correct-pill">
+          0 Correct
+        </span>
+        <span class="px-3 py-1.5 rounded-xl bg-rose-50 dark:bg-rose-950/70 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300" id="study-missed-pill">
+          0 Missed
+        </span>
+        <span class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300" id="study-accuracy-pill">
+          Accuracy: 0%
+        </span>
+        <button type="button" id="study-reset-btn" class="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition cursor-pointer">
+          Reset
+        </button>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <div class="lg:col-span-8 space-y-4">
+        <div id="study-card-wrapper" class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/90 dark:border-slate-800 shadow-sm p-5 sm:p-8 space-y-6">
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="px-3 py-1 rounded-xl bg-brand-600 text-white text-xs sm:text-sm font-bold" id="study-q-badge">
+                Question 1 of 42
+              </span>
+              <span class="px-3 py-1 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-semibold" id="study-module-badge">
+                Module 1
+              </span>
+            </div>
+            <div class="w-full h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+              <div id="study-progress-bar" class="h-full bg-emerald-500 transition-all duration-300" style="width: 2.5%"></div>
+            </div>
+          </div>
+
+          <h2 id="study-question-text" class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white leading-relaxed">
+            Loading question...
+          </h2>
+
+          <div id="study-options-container" class="space-y-3"></div>
+
+          <div id="study-feedback-box" class="hidden animate-reveal rounded-2xl p-4 sm:p-5 border space-y-2.5">
+            <div class="flex items-center gap-2 font-bold text-sm sm:text-base" id="study-feedback-heading"></div>
+            <div class="text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-slate-200">
+              <span class="font-bold text-slate-900 dark:text-white">Why this is the answer (Note Reference): </span>
+              <span id="study-explanation-text"></span>
+            </div>
+            <div class="pt-2 border-t border-slate-200/60 dark:border-slate-700/60 flex flex-wrap items-center justify-between gap-2 text-xs font-semibold">
+              <span class="text-slate-500 dark:text-slate-400" id="study-note-ref">Source: GST 212 Notes</span>
+              <button type="button" id="study-jump-note-btn" class="text-brand-700 dark:text-brand-400 hover:underline font-bold cursor-pointer">
+                Open Module in Revise Notes &rarr;
+              </button>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
+            <button type="button" id="study-prev-btn" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 disabled:opacity-40 disabled:pointer-events-none text-slate-700 dark:text-slate-200 font-semibold text-sm transition cursor-pointer">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>
+              </svg>
+              <span>Previous</span>
+            </button>
+
+            <span class="text-xs text-slate-400 hidden sm:inline">Click any option to reveal the answer immediately</span>
+
+            <button type="button" id="study-next-btn" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm shadow-xs transition cursor-pointer">
+              <span id="study-next-text">Next Question</span>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div id="study-complete-card" class="hidden bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/90 dark:border-slate-800 p-6 sm:p-8 shadow-sm text-center space-y-5">
+          <div class="w-14 h-14 rounded-2xl bg-emerald-100 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 mx-auto flex items-center justify-center">
+            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+              <polyline points="22 4 12 14.01 9 11.01"/>
+            </svg>
+          </div>
+          <div>
+            <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white">Study Deck Complete!</h2>
+            <p id="study-complete-summary" class="mt-1 text-sm text-slate-600 dark:text-slate-300">
+              You answered 0 out of 42 correctly.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+            <button type="button" id="study-retry-missed-btn" class="hidden px-5 py-3 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm shadow-xs transition cursor-pointer">
+              Retry Missed Questions Only
+            </button>
+            <button type="button" id="study-restart-deck-btn" class="px-5 py-3 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm shadow-xs transition cursor-pointer">
+              Practice Full Deck Again
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="lg:col-span-4 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/90 dark:border-slate-800 p-5 sticky top-20 shadow-xs space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="font-bold text-slate-900 dark:text-white text-sm">Study Question Palette</h3>
+          <span class="text-xs font-semibold text-slate-500 dark:text-slate-400" id="study-palette-count">0 / 42 Done</span>
+        </div>
+        <div class="grid grid-cols-2 gap-2 text-[11px] font-medium text-slate-600 dark:text-slate-400 pb-3 border-b border-slate-100 dark:border-slate-800">
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-brand-600"></span>Current</span>
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-500"></span>Correct</span>
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-rose-500"></span>Missed</span>
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700"></span>Unattempted</span>
+        </div>
+        <div id="study-jump-grid" class="grid grid-cols-6 gap-2 max-h-[380px] overflow-y-auto pr-1"></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN VIEW 3: FLIP CARDS (28 INTERACTIVE ACTIVE RECALL CARDS)          -->
+  <!-- ===================================================================== -->
+  <section id="view-flipcards" class="view-section hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-5">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/90 dark:border-slate-800 p-4 sm:p-5 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div class="flex flex-wrap items-center gap-2.5">
+        <span class="px-3 py-1.5 rounded-xl bg-brand-100 dark:bg-brand-950 text-brand-800 dark:text-brand-300 text-xs font-extrabold uppercase tracking-wide">
+          28 Active Recall Flip Cards
+        </span>
+
+        <select id="fc-module-select" aria-label="Filter flashcards by module or mastery" class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100 focus:outline-none focus:border-brand-500 cursor-pointer">
+          <option value="all">All 28 Flip Cards (Modules 1–6)</option>
+          <option value="Module 1">Module 1: Concept, Etymology &amp; Thinkers</option>
+          <option value="Module 2">Module 2: Four Modes of Philosophy</option>
+          <option value="Module 3">Module 3: Scientific Inquiry &amp; Relevance</option>
+          <option value="Module 4">Module 4: Metaphysics &amp; Fundamental Problems</option>
+          <option value="Module 5">Module 5: Epistemology, Skepticism &amp; Truth</option>
+          <option value="Module 6">Module 6: Axiology &amp; Social Morality</option>
+          <option value="needs-review">Needs Review (Unmastered)</option>
+          <option value="mastered">Mastered Cards</option>
+        </select>
+
+        <label class="inline-flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-300 cursor-pointer select-none">
+          <input type="checkbox" id="fc-shuffle-toggle" class="rounded accent-brand-600 cursor-pointer" />
+          <span>Shuffle Cards</span>
+        </label>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2.5 text-xs font-bold">
+        <span id="fc-mastery-pill" class="px-3 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/70 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300">
+          Mastered: 0 / 28
+        </span>
+        <span id="fc-position-pill" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+          Card 1 of 28
+        </span>
+        <button type="button" id="fc-reset-mastery-btn" class="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition cursor-pointer">
+          Reset Progress
+        </button>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <div class="lg:col-span-8 space-y-4">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/90 dark:border-slate-800 shadow-xs p-5 sm:p-7 space-y-5">
+          <div class="space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span id="fc-number-badge" class="px-3 py-1 rounded-xl bg-brand-600 text-white text-xs sm:text-sm font-bold">
+                  Flashcard #1 of 28
+                </span>
+                <span id="fc-module-badge" class="px-3 py-1 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-semibold">
+                  Module 1
+                </span>
+              </div>
+              <span id="fc-side-indicator" class="px-3 py-1 rounded-xl bg-brand-50 dark:bg-brand-950/80 text-brand-700 dark:text-brand-300 text-xs font-bold">
+                Front: Recall Question
+              </span>
+            </div>
+
+            <div class="w-full h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+              <div id="fc-mastery-bar" class="h-full bg-emerald-500 transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <div class="flip-scene">
+            <div
+              id="fc-3d-inner"
+              role="button"
+              tabindex="0"
+              aria-label="Flip flashcard between question and answer"
+              class="flip-card-inner w-full min-h-[290px] sm:min-h-[330px] cursor-pointer select-none"
+            >
+              <div class="flip-card-face w-full min-h-[290px] sm:min-h-[330px] rounded-3xl border-2 border-brand-200 dark:border-brand-800/80 bg-gradient-to-br from-brand-50/80 via-white to-indigo-50/50 dark:from-slate-800 dark:via-slate-900 dark:to-brand-950/40 p-6 sm:p-9 flex flex-col justify-between shadow-xs hover:border-brand-400 dark:hover:border-brand-600 transition-colors">
+                <div class="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-brand-700 dark:text-brand-400">
+                  <span>Active Recall Prompt</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border border-brand-200 dark:border-slate-700 text-[11px]">
+                    Click Card to Flip
+                  </span>
+                </div>
+
+                <div class="my-auto py-4 text-center space-y-3">
+                  <p id="fc-front-text" class="text-lg sm:text-2xl font-extrabold text-slate-900 dark:text-white leading-snug max-w-2xl mx-auto">
+                    Loading flashcard prompt...
+                  </p>
+                </div>
+
+                <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 pt-2 border-t border-slate-200/60 dark:border-slate-800">
+                  <span id="fc-front-topic">GST 212 Lecture Notes</span>
+                  <span class="font-semibold text-brand-700 dark:text-brand-400">Tap or Press Space to Reveal Answer &rarr;</span>
+                </div>
+              </div>
+
+              <div class="flip-card-face flip-card-back absolute inset-0 w-full min-h-[290px] sm:min-h-[330px] rounded-3xl border-2 border-emerald-300 dark:border-emerald-700 bg-gradient-to-br from-emerald-50/90 via-white to-teal-50/60 dark:from-slate-800 dark:via-slate-900 dark:to-emerald-950/50 p-6 sm:p-9 flex flex-col justify-between shadow-xs overflow-y-auto">
+                <div class="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+                  <span>Answer &amp; Note Explanation</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border border-emerald-200 dark:border-emerald-700 text-[11px]">
+                    Click Card for Front
+                  </span>
+                </div>
+
+                <div class="my-auto py-3 text-center space-y-3">
+                  <p id="fc-back-text" class="text-base sm:text-xl font-bold text-slate-900 dark:text-white leading-relaxed max-w-2xl mx-auto">
+                    Loading answer...
+                  </p>
+                  <p id="fc-back-note" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 max-w-xl mx-auto leading-relaxed"></p>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs pt-2 border-t border-emerald-200/70 dark:border-slate-800">
+                  <span id="fc-back-ref" class="font-semibold text-slate-500 dark:text-slate-400">GST 212 • Module 1</span>
+                  <button type="button" id="fc-open-module-btn" class="font-bold text-brand-700 dark:text-brand-400 hover:underline cursor-pointer">
+                    View Module Notes &rarr;
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-2 border-t border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-2">
+              <button type="button" id="fc-prev-btn" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 disabled:opacity-40 disabled:pointer-events-none text-slate-700 dark:text-slate-200 font-semibold text-sm transition cursor-pointer">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>
+                </svg>
+                <span>Prev</span>
+              </button>
+
+              <button type="button" id="fc-flip-btn" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm shadow-xs transition cursor-pointer">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/>
+                  <polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/>
+                </svg>
+                <span id="fc-flip-btn-label">Flip Card</span>
+              </button>
+
+              <button type="button" id="fc-next-btn" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 disabled:opacity-40 disabled:pointer-events-none text-slate-700 dark:text-slate-200 font-semibold text-sm transition cursor-pointer">
+                <span>Next</span>
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+                </svg>
+              </button>
+            </div>
+
+            <button type="button" id="fc-toggle-mastered-btn" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-emerald-300 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/60 hover:bg-emerald-100 dark:hover:bg-emerald-900/70 text-emerald-800 dark:text-emerald-300 font-bold text-xs sm:text-sm transition cursor-pointer">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+              <span id="fc-mastered-btn-label">Mark as Mastered</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="lg:col-span-4 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/90 dark:border-slate-800 p-5 sticky top-20 shadow-xs space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="font-bold text-slate-900 dark:text-white text-sm">Flashcard Navigator (1–28)</h3>
+          <span id="fc-filtered-count" class="text-xs font-semibold text-slate-500 dark:text-slate-400">28 Cards</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 text-[11px] font-medium text-slate-600 dark:text-slate-400 pb-3 border-b border-slate-100 dark:border-slate-800">
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-brand-600"></span>Current</span>
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-500"></span>Mastered</span>
+          <span class="flex items-center gap-1.5 col-span-2"><span class="w-3 h-3 rounded bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700"></span>Unmastered (Click card to flip)</span>
+        </div>
+
+        <div id="fc-jump-grid" class="grid grid-cols-6 gap-2 max-h-[380px] overflow-y-auto pr-1"></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: CBT EXAM SETUP MODAL                                         -->
+  <!-- ===================================================================== -->
+  <div id="cbt-setup-modal" class="hidden fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+    <div class="w-full max-w-2xl bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-200/80 dark:border-slate-800 overflow-hidden animate-reveal my-auto">
+      <div class="bg-gradient-to-r from-brand-700 via-brand-600 to-indigo-600 p-6 sm:p-7 text-white flex items-start justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-xs font-semibold uppercase tracking-wider mb-2.5">
+            <span>42-Question Modal CBT Simulator</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold">GST 212 Timed CBT Exam</h2>
+          <p class="mt-1 text-brand-100 text-xs sm:text-sm">
+            Covers all 6 GST 212 modules. Answers remain locked until final submission, followed by a module breakdown and detailed explanations.
+          </p>
+        </div>
+        <button type="button" id="close-cbt-setup-btn" aria-label="Close CBT setup modal" class="p-2 rounded-xl bg-white/15 hover:bg-white/25 text-white transition cursor-pointer shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-6 sm:p-7 space-y-5">
+        <div>
+          <label class="block text-sm font-semibold text-slate-800 dark:text-slate-200 mb-2.5">Select Exam Duration</label>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" id="exam-duration-options">
+            <button type="button" data-minutes="30" class="exam-dur-btn p-3 rounded-2xl border-2 border-brand-600 bg-brand-50 dark:bg-brand-950/70 text-brand-800 dark:text-brand-300 font-bold text-sm text-center transition cursor-pointer">
+              <div>30 Mins</div>
+              <div class="text-[11px] font-medium text-brand-600 dark:text-brand-400">Standard</div>
+            </button>
+            <button type="button" data-minutes="40" class="exam-dur-btn p-3 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 text-slate-700 dark:text-slate-300 font-bold text-sm text-center transition cursor-pointer">
+              <div>40 Mins</div>
+              <div class="text-[11px] font-medium text-slate-400">Extended</div>
+            </button>
+            <button type="button" data-minutes="50" class="exam-dur-btn p-3 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 text-slate-700 dark:text-slate-300 font-bold text-sm text-center transition cursor-pointer">
+              <div>50 Mins</div>
+              <div class="text-[11px] font-medium text-slate-400">Relaxed</div>
+            </button>
+            <button type="button" data-minutes="0" class="exam-dur-btn p-3 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 text-slate-700 dark:text-slate-300 font-bold text-sm text-center transition cursor-pointer">
+              <div>Untimed</div>
+              <div class="text-[11px] font-medium text-slate-400">No Clock</div>
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700 rounded-2xl p-4 space-y-3">
+          <label class="flex items-center justify-between cursor-pointer select-none">
+            <div>
+              <div class="text-sm font-semibold text-slate-800 dark:text-slate-100">Shuffle Question Order (1–42)</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400">Randomize question sequence</div>
+            </div>
+            <input type="checkbox" id="exam-shuffle-q" class="w-5 h-5 rounded accent-brand-600 cursor-pointer" />
+          </label>
+          <div class="border-t border-slate-200/70 dark:border-slate-700"></div>
+          <label class="flex items-center justify-between cursor-pointer select-none">
+            <div>
+              <div class="text-sm font-semibold text-slate-800 dark:text-slate-100">Shuffle Options (A–D)</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400">Randomize choice order inside each question</div>
+            </div>
+            <input type="checkbox" id="exam-shuffle-opt" class="w-5 h-5 rounded accent-brand-600 cursor-pointer" />
+          </label>
+        </div>
+
+        <div class="text-xs text-slate-600 dark:text-slate-300 bg-brand-50/70 dark:bg-brand-950/50 border border-brand-100 dark:border-brand-900 rounded-2xl px-4 py-3 flex flex-wrap gap-x-4 gap-y-1">
+          <span class="font-bold text-brand-700 dark:text-brand-400">Shortcuts:</span>
+          <span><kbd class="px-1.5 py-0.5 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 rounded font-mono">A–D</kbd> Choose</span>
+          <span><kbd class="px-1.5 py-0.5 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 rounded font-mono">&larr; / &rarr;</kbd> Prev / Next</span>
+          <span><kbd class="px-1.5 py-0.5 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 rounded font-mono">F</kbd> Flag</span>
+        </div>
+
+        <button type="button" id="launch-exam-modal-btn" class="w-full py-4 px-6 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-base shadow-lg shadow-brand-600/20 flex items-center justify-center gap-2 transition cursor-pointer">
+          <span>Start 42-Question CBT Exam Modal</span>
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: ACTIVE TIMED CBT EXAM MODAL                                  -->
+  <!-- ===================================================================== -->
+  <div id="cbt-active-modal" class="hidden fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-xs flex items-center justify-center p-2 sm:p-4 overflow-y-auto">
+    <div class="w-full max-w-6xl max-h-[94vh] bg-slate-50 dark:bg-slate-950 rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 flex flex-col overflow-hidden animate-reveal my-auto">
+      <!-- Modal Exam Header -->
+      <div class="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-4 sm:px-6 py-3 flex items-center justify-between gap-3 shrink-0">
+        <div class="flex items-center gap-2.5">
+          <span class="px-3 py-1 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-bold" id="exam-answered-pill">
+            Answered: 0 / 42
+          </span>
+          <span class="hidden sm:inline text-xs font-semibold text-slate-500 dark:text-slate-400">GST 212 CBT Session</span>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-2.5">
+          <div id="exam-timer-badge" class="flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-brand-50 dark:bg-brand-950 border border-brand-200 dark:border-brand-800 text-brand-800 dark:text-brand-300 font-mono font-bold text-sm">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+            </svg>
+            <span id="exam-timer-text">30:00</span>
+          </div>
+
+          <button type="button" id="exam-mobile-grid-btn" class="lg:hidden p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 cursor-pointer" title="Question Grid">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>
+              <rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/>
+            </svg>
+          </button>
+
+          <button type="button" id="exam-open-submit-btn" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs sm:text-sm shadow-xs transition cursor-pointer">
+            Submit Exam
+          </button>
+        </div>
+      </div>
+
+      <div class="w-full h-1 bg-slate-200 dark:bg-slate-800 shrink-0">
+        <div id="exam-progress-bar" class="h-full bg-brand-600 transition-all duration-300" style="width: 0%"></div>
+      </div>
+
+      <!-- Modal Exam Body -->
+      <div class="flex-1 overflow-y-auto p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-8 space-y-4">
+          <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/90 dark:border-slate-800 shadow-xs p-5 sm:p-7">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-100 dark:border-slate-800">
+              <div class="flex items-center gap-2">
+                <span class="px-3 py-1 rounded-xl bg-brand-600 text-white text-xs sm:text-sm font-bold" id="exam-q-badge">
+                  Question 1 of 42
+                </span>
+                <span class="px-3 py-1 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-semibold" id="exam-sec-badge">
+                  Module 1
+                </span>
+              </div>
+
+              <button type="button" id="exam-flag-btn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-amber-50 text-slate-600 dark:text-slate-300 text-xs font-semibold transition cursor-pointer">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/>
+                </svg>
+                <span id="exam-flag-text">Flag for Review</span>
+              </button>
+            </div>
+
+            <h3 id="exam-question-text" class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white leading-relaxed mb-6">
+              Loading question...
+            </h3>
+
+            <div id="exam-options-container" class="space-y-3" role="radiogroup"></div>
+          </div>
+
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 p-3 sm:p-4 flex items-center justify-between gap-3">
+            <button type="button" id="exam-prev-btn" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 disabled:opacity-40 text-slate-700 dark:text-slate-200 font-semibold text-sm transition cursor-pointer">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>
+              </svg>
+              <span>Previous</span>
+            </button>
+
+            <button type="button" id="exam-clear-btn" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer">
+              Clear Choice
+            </button>
+
+            <button type="button" id="exam-next-btn" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm shadow-xs transition cursor-pointer">
+              <span id="exam-next-text">Next</span>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <aside class="hidden lg:block lg:col-span-4 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/90 dark:border-slate-800 p-5 shadow-xs">
+          <div class="flex items-center justify-between mb-3">
+            <h4 class="font-bold text-slate-900 dark:text-white text-sm">Question Navigator (1–42)</h4>
+            <span class="text-xs font-semibold text-slate-500 dark:text-slate-400" id="exam-palette-count">0 / 42</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2 text-[11px] font-medium text-slate-600 dark:text-slate-400 mb-4 pb-3 border-b border-slate-100 dark:border-slate-800">
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-brand-600"></span>Current</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-500"></span>Answered</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-400"></span>Flagged</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700"></span>Unanswered</span>
+          </div>
+          <div id="exam-desktop-grid" class="grid grid-cols-6 gap-2 max-h-[380px] overflow-y-auto pr-1"></div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 3: CBT SCORE REPORT & DETAILED REVIEW MODAL                     -->
+  <!-- ===================================================================== -->
+  <div id="cbt-results-modal" class="hidden fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-xs flex items-center justify-center p-2 sm:p-4 overflow-y-auto">
+    <div class="w-full max-w-5xl max-h-[94vh] bg-slate-50 dark:bg-slate-950 rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 flex flex-col overflow-hidden animate-reveal my-auto">
+      <div class="bg-gradient-to-r from-brand-700 via-brand-600 to-indigo-600 p-6 sm:p-7 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4 shrink-0">
+        <div>
+          <div class="flex items-center gap-2 mb-2">
+            <span id="exam-grade-badge" class="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-bold uppercase tracking-wider">
+              Exam Completed
+            </span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold">GST 212 CBT Score Report</h2>
+          <p id="exam-result-remark" class="mt-1 text-brand-100 text-xs sm:text-sm">
+            Review your module breakdown and detailed answer explanations below.
+          </p>
+        </div>
+
+        <div class="flex items-center gap-3 shrink-0">
+          <div class="bg-white/15 backdrop-blur-xs border border-white/20 rounded-2xl px-5 py-3 text-center">
+            <div class="text-2xl sm:text-3xl font-extrabold" id="exam-score-fraction">0 / 42</div>
+            <div class="text-xs sm:text-sm font-semibold text-brand-100" id="exam-score-pct">0%</div>
+          </div>
+          <button type="button" id="close-cbt-results-btn" aria-label="Close results modal" class="p-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white transition cursor-pointer">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-6">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/90 dark:border-slate-800 shadow-xs overflow-hidden">
+          <div class="grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-slate-100 dark:divide-slate-800 bg-slate-50/70 dark:bg-slate-800/50">
+            <div class="p-4 text-center">
+              <div class="text-xs font-medium text-slate-500 dark:text-slate-400">Correct</div>
+              <div class="mt-1 text-lg font-bold text-emerald-600 dark:text-emerald-400" id="res-correct">0</div>
+            </div>
+            <div class="p-4 text-center">
+              <div class="text-xs font-medium text-slate-500 dark:text-slate-400">Incorrect</div>
+              <div class="mt-1 text-lg font-bold text-rose-600 dark:text-rose-400" id="res-incorrect">0</div>
+            </div>
+            <div class="p-4 text-center">
+              <div class="text-xs font-medium text-slate-500 dark:text-slate-400">Unanswered</div>
+              <div class="mt-1 text-lg font-bold text-slate-700 dark:text-slate-200" id="res-unanswered">0</div>
+            </div>
+            <div class="p-4 text-center">
+              <div class="text-xs font-medium text-slate-500 dark:text-slate-400">Time Used</div>
+              <div class="mt-1 text-lg font-bold text-brand-700 dark:text-brand-400" id="res-time">00:00</div>
+            </div>
+          </div>
+
+          <div class="p-5 sm:p-6 border-t border-slate-100 dark:border-slate-800">
+            <h3 class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-4">Module-by-Module Mastery Breakdown</h3>
+            <div id="exam-module-breakdown" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+          </div>
+
+          <div class="px-5 sm:px-6 py-4 bg-slate-50 dark:bg-slate-800/60 border-t border-slate-200/80 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap gap-2.5">
+              <button type="button" id="exam-retake-btn" class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm transition cursor-pointer">
+                Retake Full CBT
+              </button>
+              <button type="button" id="exam-practice-missed-study-btn" class="hidden px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition cursor-pointer">
+                Practice Missed in Study Mode
+              </button>
+            </div>
+            <button type="button" id="exam-new-setup-btn" class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 text-slate-700 dark:text-slate-200 font-semibold text-sm transition cursor-pointer">
+              Exam Settings
+            </button>
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white">Question-by-Question Review &amp; Explanations</h3>
+            <div class="flex flex-wrap gap-2" id="exam-review-filters">
+              <button type="button" data-filter="all" class="res-filter-btn px-3.5 py-1.5 rounded-xl bg-brand-600 text-white text-xs font-semibold cursor-pointer">All</button>
+              <button type="button" data-filter="correct" class="res-filter-btn px-3.5 py-1.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold cursor-pointer">Correct</button>
+              <button type="button" data-filter="incorrect" class="res-filter-btn px-3.5 py-1.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold cursor-pointer">Missed</button>
+              <button type="button" data-filter="flagged" class="res-filter-btn px-3.5 py-1.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold cursor-pointer">Flagged</button>
+            </div>
+          </div>
+          <div id="exam-review-list" class="space-y-4"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 4: BANK NOTES, QUICK REVISION TABLE & STUDY CHECKLIST MODAL     -->
+  <!-- ===================================================================== -->
+  <div id="bank-notes-modal" class="hidden fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-4xl max-h-[88vh] rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl flex flex-col overflow-hidden animate-reveal my-auto">
+      <div class="px-6 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400">GST 212 Reference Modal</span>
+          <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">Bank Notes, Quick Revision Sheet &amp; Exam Prep Checklist</h3>
+        </div>
+        <button type="button" id="close-bank-notes-modal-btn" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 cursor-pointer" aria-label="Close reference modal">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-6 overflow-y-auto space-y-6">
+        <!-- Quick Exam Revision Table -->
+        <div class="space-y-3">
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-brand-700 dark:text-brand-400">Examination Revision Cheat Sheet</h4>
+          <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+                  <th class="py-2.5 px-4 font-bold">Topic</th>
+                  <th class="py-2.5 px-4 font-bold">Core Point to Remember</th>
+                </tr>
+              </thead>
+              <tbody id="modal-revision-tbody" class="divide-y divide-slate-100 dark:divide-slate-800 text-slate-700 dark:text-slate-300"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Theory Exam Structure & Study Plan -->
+        <div class="space-y-3">
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">5-Day Exam Prep &amp; Theory Essay Guide</h4>
+          <div id="modal-prep-plan-list" class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs sm:text-sm"></div>
+        </div>
+      </div>
+
+      <div class="px-6 py-3.5 bg-slate-50 dark:bg-slate-800/70 border-t border-slate-100 dark:border-slate-800 flex justify-end">
+        <button type="button" id="done-bank-notes-modal-btn" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs sm:text-sm cursor-pointer">
+          Done
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 5: HANDWRITTEN NOTEBOOK GALLERY MODAL (ALL 8 SCANS)             -->
+  <!-- ===================================================================== -->
+  <div id="notebook-gallery-modal" class="hidden fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-5xl max-h-[88vh] rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl flex flex-col overflow-hidden animate-reveal my-auto">
+      <div class="px-6 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400">Source Notebook Pages</span>
+          <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">All 8 Uploaded Handwritten Notebook Scans (GST 212)</h3>
+        </div>
+        <button type="button" id="close-gallery-modal-btn" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 cursor-pointer" aria-label="Close gallery modal">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <div id="notebook-scans-grid" class="p-6 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+
+      <div class="px-6 py-3.5 bg-slate-50 dark:bg-slate-800/70 border-t border-slate-100 dark:border-slate-800 flex justify-end">
+        <button type="button" id="done-gallery-modal-btn" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs sm:text-sm cursor-pointer">
+          Close Gallery
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Question Grid & Submit Confirmation Modals -->
+  <div id="mobile-grid-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-3xl p-5 shadow-2xl border border-slate-200 dark:border-slate-800">
+      <div class="flex items-center justify-between pb-3 mb-3 border-b border-slate-100 dark:border-slate-800">
+        <h3 class="font-bold text-slate-900 dark:text-white">Jump to Question</h3>
+        <button type="button" id="close-mobile-grid" class="p-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 cursor-pointer">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div id="exam-mobile-grid" class="grid grid-cols-6 gap-2 max-h-72 overflow-y-auto pr-1"></div>
+    </div>
+  </div>
+
+  <div id="submit-confirm-modal" class="hidden fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-3xl p-6 shadow-2xl border border-slate-200 dark:border-slate-800 text-center space-y-4">
+      <div class="w-12 h-12 rounded-2xl bg-brand-100 dark:bg-brand-950 text-brand-700 dark:text-brand-300 mx-auto flex items-center justify-center">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+        </svg>
+      </div>
+      <h3 class="text-xl font-bold text-slate-900 dark:text-white">Submit CBT Exam?</h3>
+      <p id="submit-summary-text" class="text-sm text-slate-600 dark:text-slate-300">You have answered 0 of 42 questions.</p>
+      <div id="submit-warning-alert" class="hidden px-3.5 py-2.5 rounded-xl bg-amber-50 dark:bg-amber-950/70 border border-amber-200 dark:border-amber-800 text-amber-800 dark:text-amber-200 text-xs font-medium"></div>
+      <div class="grid grid-cols-2 gap-3 pt-2">
+        <button type="button" id="cancel-submit-modal" class="py-3 px-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 text-slate-700 dark:text-slate-200 font-semibold text-sm cursor-pointer">
+          Keep Checking
+        </button>
+        <button type="button" id="confirm-submit-modal" class="py-3 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm cursor-pointer">
+          Submit Now
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- GST 212 DATA & INTERACTIVE LOGIC                                      -->
+  <!-- ===================================================================== -->
+  <script>
+    const NOTEBOOK_SCANS = [
+      { src: "image_bc5d76.png", title: "Scan 1: GST 212 Course Outline & Philo-Sophia" },
+      { src: "image_d75ca8.png", title: "Scan 2: Metaphysics Etymology & Core Nature" },
+      { src: "image_9770df.png", title: "Scan 3: Metaphysical Branches, Problems & Assignment" },
+      { src: "image_5827d4.png", title: "Scan 4: Epistemology, Skepticism & Knowledge Types" },
+      { src: "image_133a37.png", title: "Scan 5: Intuitive/A Priori/A Posteriori & Truth Theories" },
+      { src: "image_14bc13.png", title: "Scan 6: Axiology — Ethics, Aesthetics & Moral Obligations" },
+      { src: "image_d3261b.heic", title: "Scan 7: Supplementary Notes — Foundational Concepts" },
+      { src: "image_f700a0.heic", title: "Scan 8: Supplementary Notes — Inquiry & Outcomes" }
+    ];
+
+    const STUDY_MODULES = [
+      {
+        id: "Module 1",
+        shortTitle: "Module 1: Concept & Thinkers",
+        title: "Module 1: Definition, Etymology & Perspectives on Philosophy",
+        questionRange: "Q1–Q7",
+        summary: "Greek philo ('love') + sophia ('wisdom'); why there is no single univocal definition; and definitions/traits from Pythagoras, Aristotle, Aquinas, Omoregbe, Titus, Bewaji, Nwala, Bodunrin, Plato, Socrates, Maritain, James, and O'Connor.",
+        topics: [
+          {
+            heading: "1.1 Etymology & Why There Is No Single Universal Definition",
+            bullets: [
+              "<strong>Greek Etymology:</strong> Derived from <em>philo</em> (love) + <em>sophia</em> (wisdom) = <strong>love of wisdom</strong>.",
+              "<strong>Why No Single Definition Exists:</strong> Cultural diversity and norms; historical antecedents (e.g., pre- vs. post-independence Nigeria); rival schools of thought (e.g., <strong>Idealism</strong>—mind/spirit as primary—vs. <strong>Realism</strong>—concrete physical matter as primary); cognate branches (Metaphysics, Epistemology, Axiology, Logic) approached substantively or critically; and philosophers' agendas (change/revolution such as <strong>Karl Marx</strong> and <strong>John Locke</strong> vs. status quo such as <strong>Hegel</strong> and <strong>Thomas Hobbes</strong>)."
+            ]
+          },
+          {
+            heading: "1.2 Thinkers & Key Definitions",
+            bullets: [
+              "<strong>Pythagoras:</strong> Coined the term; held profound wisdom belongs to the gods, making a philosopher a lover/seeker of wisdom rather than claiming absolute possession.",
+              "<strong>Aristotle &amp; Thomas Aquinas:</strong> Aristotle links wisdom to genuine knowledge of first principles/causes and calls philosophy 'knowledge of truth'; Aquinas distinguishes natural wisdom (philosophy) from revealed wisdom (sacred theology).",
+              "<strong>Omoregbe, Titus, Bewaji, Nwala &amp; Bodunrin:</strong> Rational search on human experience/ultimate reality (<strong>Omoregbe</strong>); personal attitude, reflective thinking, whole view, and logical analysis (<strong>Titus</strong>); curiosity, wonder, and quest for ultimate reality (<strong>Bewaji</strong>); criticism, skepticism, and rational grounds (<strong>Nwala</strong>); negative appraisal of received ideals in the Socratic spirit and conceptual/linguistic clarification (<strong>Bodunrin</strong>).",
+              "<strong>Plato, Socrates, Maritain, James &amp; O'Connor:</strong> Search for an ideal/virtuous life exemplified by <strong>Socrates</strong> in Athens; science of things in their first causes by natural reason (<strong>Maritain</strong>); disciplined habit of mind explaining human experience (<strong>James</strong>); piecemeal effort to criticize and clarify belief foundations (<strong>O'Connor</strong>)."
+            ]
+          }
+        ],
+        flashcards: [
+          { front: "What do the Greek roots 'philo' and 'sophia' mean?", back: "Philo = love; Sophia = wisdom (literally 'love of wisdom').", note: "Invented/popularized in the Greek tradition beginning with Pythagoras." },
+          { front: "Name four factors that prevent a single universally accepted definition of philosophy.", back: "Cultural dynamics/diversity, historical antecedents, rival schools of thought (e.g., Idealism vs. Realism), cognate branches, and philosophers' viewpoints/agendas.", note: "Also note Marx/Locke (change/revolution) vs. Hobbes/Hegel (status quo)." },
+          { front: "How did Bodunrin (1981) and Nwala (1981) characterize philosophy?", back: "Bodunrin: negative appraisal of received ideals & clarification of thought/language. Nwala: criticism, skepticism, and refusal to believe without rational grounds.", note: "Both emphasize critical scrutiny over unexamined assumptions." },
+          { front: "How did Jacques Maritain (1930) define philosophy?", back: "As a science which by the natural light of reason studies the first causes or highest principles of all things in the natural order.", note: "Relies on natural reason rather than revealed faith." }
+        ]
+      },
+      {
+        id: "Module 2",
+        shortTitle: "Module 2: Four Modes",
+        title: "Module 2: Modes of Philosophy (OASP)",
+        questionRange: "Q8–Q13",
+        summary: "Philosophy as an active practice ('philosophizing') across four modes: Observation, Analytic, Speculative, and Prescriptive.",
+        topics: [
+          {
+            heading: "Observation, Analytic, Speculative & Prescriptive Modes",
+            bullets: [
+              "<strong>1. Observational Mode:</strong> Begins with wonder and careful observation of events, behaviour, or phenomena to gather relevant facts and identify problems.",
+              "<strong>2. Analytic Mode:</strong> Breaks down complex concepts, statements, or arguments (e.g., education, freedom, justice) to clarify meaning, consistency, and logical validity.",
+              "<strong>3. Speculative Mode:</strong> Synoptic reflection that synthesizes information and reasons about fundamental reality, existence, and questions beyond immediate observation.",
+              "<strong>4. Prescriptive (Normative) Mode:</strong> Sets standards, criteria, and ideals for right conduct, values, and aesthetics (e.g., right vs. wrong, good vs. bad, beauty vs. ugliness)."
+            ]
+          }
+        ],
+        flashcards: [
+          { front: "What does the acronym OASP stand for in the modes of philosophy?", back: "Observation, Analytic, Speculative, and Prescriptive.", note: "Philosophy is learned by practicing philosophizing across these modes." },
+          { front: "What is the main task of the Analytic mode?", back: "Clarifying meanings of concepts/terms and testing arguments for consistency and logical validity.", note: "Examines words such as education, freedom, or success." },
+          { front: "Why is the Prescriptive mode also called normative?", back: "Because it establishes standards and criteria for judging values, conduct ('what ought to be'), and aesthetics.", note: "Addresses moral and evaluative norms." },
+          { front: "How does the Speculative mode differ from isolated analysis?", back: "It takes a synoptic, reflective view—bringing ideas together to reason about broader reality and possibilities.", note: "Explores questions that may go beyond direct sensory observation." }
+        ]
+      },
+      {
+        id: "Module 3",
+        shortTitle: "Module 3: Science & Relevance",
+        title: "Module 3: Steps of Scientific Inquiry, Functions & Societal Contributions",
+        questionRange: "Q14–Q20",
+        summary: "Steps of scientific inquiry (problem identification, observation, data collection, hypothesis, experimentation, law/theory), functions of philosophy, and contributions to society (Azenabor, White).",
+        topics: [
+          {
+            heading: "3.1 Steps of Scientific Inquiry",
+            bullets: [
+              "<strong>Core Sequence:</strong> Identifying a problem &rarr; observing phenomena &rarr; collecting data/evidence &rarr; formulating a testable <strong>hypothesis</strong> &rarr; conducting <strong>experimentation</strong> &rarr; formulating a <strong>theory or law</strong>.",
+              "<strong>Theory vs. Law:</strong> Hypotheses are tentative testable explanations; theories explain phenomena, while laws describe consistent universal patterns/relationships."
+            ]
+          },
+          {
+            heading: "3.2 Functions & Societal Contributions of Philosophy",
+            bullets: [
+              "<strong>Critical &amp; Clarifying Role:</strong> Moves inquiry from unquestioned dogma or myth toward rational scrutiny (Socrates: 'the unexamined life is not worth living'), clears biases/contradictions, and interprets human experience across disciplines.",
+              "<strong>Societal &amp; Humanistic Contributions:</strong> Helps shape social values, justice, and human development; reminds policymakers of human dignity and man as society's greatest asset (<strong>White, 1981</strong>); counters dismissals of philosophy as merely 'abstract' or 'socially disabling' (<strong>Azenabor, 2008</strong>); illuminates history, civilization, and peace."
+            ]
+          }
+        ],
+        flashcards: [
+          { front: "What is a hypothesis in scientific inquiry?", back: "A tentative, testable explanation or proposed solution guiding observation and experimentation.", note: "Tested through systematic evidence and experiments." },
+          { front: "How does a scientific law differ from a scientific theory?", back: "A theory explains why/how phenomena occur; a law states a consistent, universal pattern or relationship.", note: "Both rely on empirical evidence and verification." },
+          { front: "What does Socrates' dictum 'the unexamined life is not worth living' highlight?", back: "The value of critical self-reflection and questioning unexamined beliefs, motives, and values.", note: "Central to philosophical rationality." },
+          { front: "What concern did White (1981) and Azenabor (2008) address regarding philosophy?", back: "Reminding policymakers of the human person as society's core value (White) and defending philosophy's practical relevance against claims that it is abstract or socially disabling (Azenabor).", note: "Supports social values, critique, and development." }
+        ]
+      },
+      {
+        id: "Module 4",
+        shortTitle: "Module 4: Metaphysics",
+        title: "Module 4: Metaphysics, Four Branches & Fundamental Problems",
+        questionRange: "Q21–Q28",
+        summary: "Greek 'meta' + 'physika' (Andronicus of Rhodes; Aristotle's 'first philosophy'); four branches (Ontology, Cosmology, Philosophical Psychology, Theology); and three core problems (Being, Permanence & Change, Mind–Body Interaction).",
+        topics: [
+          {
+            heading: "4.1 Meaning & Four Branches of Metaphysics (OCPT)",
+            bullets: [
+              "<strong>Meaning:</strong> From Greek <em>meta</em> (beyond/after) + <em>physika</em> (nature/physics); termed 'first philosophy' by Aristotle and associated with Andronicus of Rhodes—investigating ultimate reality and existence.",
+              "<strong>1. Ontology:</strong> Study of <em>being</em> and existence (<em>ontos</em> + <em>logos</em>), including physical vs. abstract/non-physical existence and necessary vs. contingent being.",
+              "<strong>2. Cosmology:</strong> Study of the universe (<em>cosmos</em> + <em>logos</em>)—its origin, structure, time, space, causality, and order.",
+              "<strong>3. Philosophical Psychology:</strong> Study of mind, soul (<em>psyche</em>), consciousness, and mental operations in relation to the body.",
+              "<strong>4. Theology:</strong> Rational/philosophical inquiry into God (<em>theos</em>), divine attributes, and existence."
+            ]
+          },
+          {
+            heading: "4.2 Three Fundamental Metaphysical Problems",
+            bullets: [
+              "<strong>Problem of Being:</strong> What does it mean to exist, and do physical objects, abstract entities (like numbers), or non-physical realities exist in the same way?",
+              "<strong>Problem of Permanence and Change:</strong> How can things change while retaining identity? <strong>Heraclitus</strong> emphasized constant flux/change ('you cannot step into the same river twice'), while <strong>Parmenides</strong> argued true being is one and unchanging. <strong>Anaxagoras</strong> (seeds &amp; <em>Nous</em>), <strong>Empedocles</strong> (four elements: earth, air, fire, water), and <strong>Plato</strong> (physical world vs. unchanging World of Forms) addressed this tension.",
+              "<strong>Problem of Mind–Body Interaction:</strong> How do non-physical mental states and physical bodily processes interact? Key views include <strong>Dualism</strong> (mind and body as distinct substances, e.g., Descartes), <strong>Physicalism/Materialism</strong> (mental states tied to/constituted by physical/brain processes), <strong>Idealism</strong> (mind/mental reality as primary), bundle/perception views (<strong>Hume</strong>, <strong>Russell</strong>), stream of consciousness (<strong>James</strong>), and <strong>epiphenomenalism</strong>."
+            ]
+          }
+        ],
+        flashcards: [
+          { front: "What does the acronym OCPT stand for in the branches of metaphysics?", back: "Ontology, Cosmology, Philosophical Psychology, and Theology.", note: "Examines being, universe, mind/soul, and God/divine reality." },
+          { front: "Contrast Heraclitus and Parmenides on permanence and change.", back: "Heraclitus emphasized constant change/flux ('everything flows'); Parmenides argued true being is unchanging and one.", note: "Anaxagoras, Empedocles, and Plato also engaged this problem." },
+          { front: "How did Plato address change and permanence?", back: "By distinguishing the changing physical/sensible world from the eternal, unchanging World of Forms (essences/ideas).", note: "Physical things are imperfect copies or shadows of Forms." },
+          { front: "What is the mind–body interaction problem?", back: "How mental states (thoughts, intentions, feelings) relate to or interact with physical bodily/brain processes.", note: "Key positions include dualism, physicalism, idealism, and epiphenomenalism." }
+        ]
+      },
+      {
+        id: "Module 5",
+        shortTitle: "Module 5: Epistemology & Truth",
+        title: "Module 5: Epistemology, Skepticism, Types of Knowledge & Theories of Truth",
+        questionRange: "Q29–Q35",
+        summary: "Epistemology/Gnoseology ('episteme' + 'logos'); skepticism (Pyrrho of Elis) and relativism; types of knowledge (empirical, rational, intuitive, authoritative, a priori, a posteriori, synthetic a priori); and theories of truth (correspondence, coherence, pragmatic).",
+        topics: [
+          {
+            heading: "5.1 Knowledge, Skepticism, Relativism & Types of Knowledge",
+            bullets: [
+              "<strong>Epistemology (Gnoseology):</strong> Study of the nature, origin, limits, justification, and certainty of knowledge (<em>episteme</em> + <em>logos</em>); distinguishes knowing from mere belief.",
+              "<strong>Skepticism &amp; Relativism:</strong> Skepticism (associated with <strong>Pyrrho of Elis</strong>) questions or doubts certainty/knowledge claims; relativism holds truth/knowledge is relative to perspective or viewpoint.",
+              "<strong>Types of Knowledge:</strong> <em>Empirical</em> (via five senses/perception), <em>Rational</em> (via reason, logic, and inference), <em>Intuitive</em> (direct insight/flash), <em>Authoritative</em> (via recognized experts/sources), <em>A priori</em> (independent of prior experience), <em>A posteriori</em> (dependent on experience), and <em>Synthetic a priori</em> (combining reason and experience, notably associated with Kant)."
+            ]
+          },
+          {
+            heading: "5.2 Theories of Truth",
+            bullets: [
+              "<strong>Correspondence Theory:</strong> A statement/proposition is true if it corresponds with objective facts or how reality actually is.",
+              "<strong>Coherence Theory:</strong> Truth consists in logical consistency and mutual support within a system of propositions/premises.",
+              "<strong>Pragmatic Theory:</strong> A proposition/idea is true if it works in practice and yields successful, workable results."
+            ]
+          }
+        ],
+        flashcards: [
+          { front: "What is epistemology (also called gnoseology)?", back: "The branch of philosophy studying the nature, origin, sources, limits, justification, and certainty of knowledge.", note: "From Greek 'episteme' (knowledge) and 'logos' (study)." },
+          { front: "Distinguish a priori, a posteriori, and empirical knowledge.", back: "A priori is independent of prior sense experience; a posteriori and empirical rely on experience and sense perception.", note: "Rational knowledge relies on reasoning and logical inference." },
+          { front: "What is the Correspondence Theory of Truth?", back: "The view that a statement is true when it matches or corresponds with objective facts in reality.", note: "Contrasts with coherence (logical consistency) and pragmatic (practical workability) theories." },
+          { front: "Who is associated with founding classical skepticism?", back: "Pyrrho of Elis, who questioned certainty and how things appear versus how they are in themselves.", note: "Skepticism tests justification and limits of knowledge." }
+        ]
+      },
+      {
+        id: "Module 6",
+        shortTitle: "Module 6: Axiology & Morality",
+        title: "Module 6: Axiology, Moral Life, Social Morality & Guides to Conduct",
+        questionRange: "Q36–Q42",
+        summary: "Axiology (ethics/moral philosophy from Greek 'ethos' + aesthetics); reasons for moral life; social morality (obligation/duty, justice, honesty, discipline, tolerance); and links among ethics, morality, norms, education, and law (including J. S. Mill).",
+        topics: [
+          {
+            heading: "6.1 Axiology: Ethics, Aesthetics & Reasons for Living Morally",
+            bullets: [
+              "<strong>Axiology:</strong> Theory of value divided into <strong>Ethics</strong> (moral philosophy—standards of right/wrong and good/bad conduct, linked to Greek <em>ethos</em>) and <strong>Aesthetics</strong> (principles of beauty, taste, and appreciation).",
+              "<strong>Reasons to Live a Moral Life:</strong> Divine command/accountability (Aquinas, Ockham, Locke); human rationality and self-imposed moral duty (Kant); social coexistence/implicit social contract; and human flourishing/happiness ('virtue is knowledge'—Socrates and Plato)."
+            ]
+          },
+          {
+            heading: "6.2 Social Morality & Norms, Education, and Law",
+            bullets: [
+              "<strong>Core Moral Obligations:</strong> <em>Obligation/Sense of Duty</em> (binding moral/legal duties, e.g., Ladd), <em>Justice</em> (fairness, equality, non-discrimination—Cardozo), <em>Honesty</em> (integrity over corruption/dishonesty), <em>Discipline</em> (self-control of desires/passions by reason), and <em>Tolerance</em> (respecting differences without endorsing wrongdoing).",
+              "<strong>Norms, Education, Law &amp; Liberty:</strong> Norms combine ideal expectations and actual/statistical patterns; education shapes character and intellect alongside morality; law maintains order and distinguishes <em>mala in se</em> (wrong in themselves) from <em>mala prohibita</em> (wrong by prohibition); <strong>J. S. Mill</strong> argues power over an individual is justified primarily to prevent harm to others."
+            ]
+          }
+        ],
+        flashcards: [
+          { front: "What are the two main divisions of Axiology?", back: "Ethics (moral philosophy/right conduct) and Aesthetics (beauty and value judgment).", note: "Ethics derives from Greek 'ethos' (character)." },
+          { front: "List five key moral obligations highlighted in social morality.", back: "Obligation/sense of duty, justice, honesty, discipline, and tolerance.", note: "Essential for peaceful social life and moral integrity." },
+          { front: "What is the difference between 'mala in se' and 'mala prohibita'?", back: "Mala in se are acts wrong in themselves; mala prohibita are acts wrong because statute/law prohibits them.", note: "Highlights the relationship between law and morality." },
+          { front: "What is J. S. Mill's harm principle regarding liberty and authority?", back: "Authority over a member of a civilized community is rightfully exercised against their will only to prevent harm to others.", note: "Discussed in relation to law, social control, and morality." }
+        ]
+      }
+    ];
+
+    const REVISION_CHEAT_SHEET = [
+      { topic: "Etymology of Philosophy", point: "Philo (love) + Sophia (wisdom) = love of wisdom; no single definition due to culture, history, schools, and agendas." },
+      { topic: "Modes (OASP)", point: "Observation, Analytic (clarify concepts/logic), Speculative (synoptic reflection), Prescriptive (norms/values)." },
+      { topic: "Scientific Inquiry", point: "Problem &rarr; observation &rarr; data &rarr; hypothesis &rarr; experimentation &rarr; law or theory." },
+      { topic: "Relevance & Society", point: "Rationality over dogmatism, values, problem-solving, historical roots of disciplines, civilization, and peace (White, Azenabor)." },
+      { topic: "Metaphysics (OCPT)", point: "Ontology (being/existence), Cosmology (universe), Philosophical Psychology (mind/soul/consciousness), Theology (God)." },
+      { topic: "Metaphysical Problems", point: "Being; Permanence & Change (Heraclitus vs. Parmenides; Anaxagoras, Empedocles, Plato); Mind–Body (dualism, physicalism, idealism)." },
+      { topic: "Epistemology & Truth", point: "Study of knowledge & skepticism (Pyrrho); empirical, rational, intuitive, authoritative, a priori/a posteriori; correspondence, coherence, pragmatic truth." },
+      { topic: "Axiology & Morality", point: "Ethics & aesthetics; duty, justice, honesty, discipline, tolerance; norms, education, law (mala in se vs. mala prohibita), and Mill's harm principle." }
+    ];
+
+    const PREP_PLAN_ITEMS = [
+      { title: "Day 1 — Meaning, Thinkers & Modes (OASP)", detail: "Master philo-sophia, reasons for multiple definitions, key philosophers, and the four modes of philosophy." },
+      { title: "Day 2 — Scientific Method & Relevance", detail: "Memorize the scientific inquiry sequence, theory vs. law, and how philosophy supports society and values." },
+      { title: "Day 3 — Metaphysics & 3 Core Problems", detail: "Explain OCPT and write clear examples on being, Heraclitus vs. Parmenides on change/permanence, and mind–body interaction." },
+      { title: "Day 4 — Epistemology, Truth & Axiology", detail: "Distinguish knowledge types, skepticism, truth theories, moral obligations, and law/norms/education." },
+      { title: "Day 5 — Modal CBT & Essay Structure", detail: "Take the 42-question CBT Modal exam and structure theory essays as: Definition &rarr; Explanation &rarr; Example &rarr; Conclusion." },
+      { title: "Exam Tip — Avoid Confusing Key Pairs", detail: "Keep correspondence vs. coherence vs. pragmatic truth distinct, and separate intended, implemented, and achieved outcomes." }
+    ];
+
+    const FLASHCARD_BANK = [
+      { id: 1, module: "Module 1", section: "Module 1: Concept & Thinkers", front: "What is the literal Greek meaning of 'philosophy'?", back: "Love of wisdom (from Greek 'philo' = love and 'sophia' = wisdom).", note: "Pythagoras is traditionally credited with coining the term." },
+      { id: 2, module: "Module 1", section: "Module 1: Concept & Thinkers", front: "Why is there no single universally accepted definition of philosophy?", back: "Due to cultural diversity, historical shifts, rival schools of thought, cognate branches, and philosophers' differing viewpoints/agendas.", note: "Examples include Idealism vs. Realism and revolution/change vs. status quo." },
+      { id: 3, module: "Module 1", section: "Module 1: Concept & Thinkers", front: "How did Omoregbe (1990) define philosophy?", back: "As a rational search for answers to questions arising from reflecting on human experience and the ultimate meaning of reality and life.", note: "Emphasizes rational inquiry over uncritical assumption." },
+      { id: 4, module: "Module 1", section: "Module 1: Concept & Thinkers", front: "What did Bodunrin (1981) and Nwala (1981) highlight about philosophy?", back: "Bodunrin emphasized negative appraisal of received ideals and linguistic/conceptual clarification; Nwala emphasized criticism, skepticism, and rational grounds.", note: "Both stress critical examination of beliefs." },
+      { id: 5, module: "Module 2", section: "Module 2: Four Modes", front: "Name the four modes of philosophy.", back: "Observation, Analytic, Speculative, and Prescriptive.", note: "Remembered easily via the OASP acronym." },
+      { id: 6, module: "Module 2", section: "Module 2: Four Modes", front: "What does the Analytic mode do?", back: "Breaks down concepts, statements, and arguments to clarify meaning, consistency, and logical validity.", note: "Applies careful reasoning to terms like freedom, education, or justice." },
+      { id: 7, module: "Module 2", section: "Module 2: Four Modes", front: "What is the Speculative mode of philosophy?", back: "A synoptic, reflective mode that synthesizes information and reasons about reality and possibilities beyond immediate observation.", note: "Looks at the big picture and underlying connections." },
+      { id: 8, module: "Module 2", section: "Module 2: Four Modes", front: "What characterizes the Prescriptive (normative) mode?", back: "Setting standards, criteria, and ideals for right conduct, values, and aesthetic judgment ('what ought to be').", note: "Addresses moral and evaluative norms." },
+      { id: 9, module: "Module 3", section: "Module 3: Science & Relevance", front: "List the core steps of scientific inquiry.", back: "Identify the problem &rarr; observe &rarr; collect data &rarr; formulate a hypothesis &rarr; experiment &rarr; formulate a theory or law.", note: "Relies on empirical evidence and testable explanations." },
+      { id: 10, module: "Module 3", section: "Module 3: Science & Relevance", front: "How do a scientific theory and a scientific law differ?", back: "A theory explains why/how phenomena happen; a law describes a consistent, universal pattern or relationship.", note: "A hypothesis is a tentative testable proposal prior to confirmation." },
+      { id: 11, module: "Module 3", section: "Module 3: Science & Relevance", front: "Why is philosophy called the 'mother of disciplines'?", back: "Because many specialized fields (such as natural and social sciences) historically emerged from philosophical inquiry.", note: "Specialized disciplines later developed their own distinct methods." },
+      { id: 12, module: "Module 3", section: "Module 3: Science & Relevance", front: "What did White (1981) and Azenabor (2008) emphasize about philosophy?", back: "White stressed keeping the human person at the center of development; Azenabor rejected claims that philosophy is merely abstract or socially disabling.", note: "Supports social critique, values, and human development." },
+      { id: 13, module: "Module 4", section: "Module 4: Metaphysics", front: "What is the etymology of 'metaphysics'?", back: "From Greek 'meta' (after/beyond) and 'physika' (physics/nature).", note: "Associated with Andronicus of Rhodes and Aristotle's 'first philosophy'." },
+      { id: 14, module: "Module 4", section: "Module 4: Metaphysics", front: "List the four branches of metaphysics in the notes.", back: "Ontology, Cosmology, Philosophical Psychology, and Theology.", note: "Mnemonic: OCPT." },
+      { id: 15, module: "Module 4", section: "Module 4: Metaphysics", front: "What is the difference between a necessary being and a contingent being?", back: "A contingent being depends on something else for its existence; a necessary/pure being is foundational/self-sufficient in metaphysical terms.", note: "Discussed in ontology and theological metaphysics." },
+      { id: 16, module: "Module 4", section: "Module 4: Metaphysics", front: "How did Heraclitus and Parmenides view permanence and change?", back: "Heraclitus held change is constant ('you cannot step into the same river twice'); Parmenides held true being is one and unchanging.", note: "Anaxagoras, Empedocles, and Plato also addressed change and permanence." },
+      { id: 17, module: "Module 4", section: "Module 4: Metaphysics", front: "How did Plato explain change and permanence?", back: "By distinguishing the changing physical world from the unchanging World of Forms (essences/ideas).", note: "Physical objects are imperfect copies of eternal Forms." },
+      { id: 18, module: "Module 4", section: "Module 4: Metaphysics", front: "What are the main positions on the mind–body problem?", back: "Dualism (mind and body as distinct), Physicalism/Materialism (physical/brain basis), Idealism (mind/mental reality primary), and views like Hume/Russell or epiphenomenalism.", note: "Focuses on how mental and physical processes relate." },
+      { id: 19, module: "Module 5", section: "Module 5: Epistemology & Truth", front: "What is epistemology (gnoseology)?", back: "The branch of philosophy concerned with the nature, origin, limits, justification, and certainty of knowledge.", note: "Derived from 'episteme' (knowledge) and 'logos' (study)." },
+      { id: 20, module: "Module 5", section: "Module 5: Epistemology & Truth", front: "What is skepticism, and who is a key early figure?", back: "Doubt or questioning of certainty/knowledge claims; Pyrrho of Elis is a foundational figure in skepticism.", note: "Relativism holds that truth/knowledge depends on perspective." },
+      { id: 21, module: "Module 5", section: "Module 5: Epistemology & Truth", front: "Distinguish empirical, rational, intuitive, and authoritative knowledge.", back: "Empirical = five senses/perception; Rational = reasoning/logic; Intuitive = direct insight/flash; Authoritative = experts/accepted sources.", note: "Also note a priori, a posteriori, and synthetic a priori knowledge." },
+      { id: 22, module: "Module 5", section: "Module 5: Epistemology & Truth", front: "Distinguish a priori and a posteriori knowledge.", back: "A priori knowledge is independent of prior sense experience; a posteriori knowledge depends on experience.", note: "Kant examined synthetic a priori knowledge combining reason and experience." },
+      { id: 23, module: "Module 5", section: "Module 5: Epistemology & Truth", front: "Compare correspondence, coherence, and pragmatic theories of truth.", back: "Correspondence = matches objective facts; Coherence = fits logically within a system of propositions; Pragmatic = works in practice/yields successful results.", note: "Three major theories of truth in epistemology." },
+      { id: 24, module: "Module 6", section: "Module 6: Axiology & Morality", front: "What is axiology and what are its main branches?", back: "The study of value, divided into Ethics (moral conduct/values) and Aesthetics (beauty and taste).", note: "Ethics comes from Greek 'ethos' (character)." },
+      { id: 25, module: "Module 6", section: "Module 6: Axiology & Morality", front: "Give four reasons why people should live a moral life.", back: "Divine command/accountability, rational nature/duty, social cooperation/order, and human happiness/virtue.", note: "Socrates and Plato linked virtue with knowledge and well-being." },
+      { id: 26, module: "Module 6", section: "Module 6: Axiology & Morality", front: "Name five key moral obligations in social morality.", back: "Obligation/sense of duty, justice, honesty, discipline, and tolerance.", note: "Underpin civic trust and moral character." },
+      { id: 27, module: "Module 6", section: "Module 6: Axiology & Morality", front: "What is the distinction between 'mala in se' and 'mala prohibita'?", back: "Mala in se are acts wrong in themselves; mala prohibita are acts wrong because law/statute forbids them.", note: "Helps clarify how law relates to morality." },
+      { id: 28, module: "Module 6", section: "Module 6: Axiology & Morality", front: "What does J. S. Mill state about exercising power over an individual?", back: "Power can rightfully be exercised against a person's will in a civilized community only to prevent harm to others.", note: "Known as the harm principle in relation to law and liberty." }
+    ];
+
+    const QUESTION_BANK = [
+      { id: 1, module: "Module 1", section: "Etymology & Concept", question: "The word philosophy comes from two Greek words—philo and sophia—meaning:", options: ["Love of wisdom", "Study of nature", "Science of logic", "Search for wealth"], answer: 0, explanation: "In Greek, 'philo' means love and 'sophia' means wisdom, so philosophy literally means 'love of wisdom'." },
+      { id: 2, module: "Module 1", section: "Etymology & Concept", question: "Which of the following helps explain why there is no single, universally accepted definition of philosophy?", options: ["Cultural diversity, historical shifts, rival schools of thought, and philosophers' differing viewpoints", "Complete agreement among all ancient philosophers", "Absence of any questions about reality or values", "Restriction of philosophy to laboratory experiments"], answer: 0, explanation: "Cultural norms, historical contexts, rival schools (e.g., Idealism vs. Realism), cognate branches, and differing agendas shape how thinkers define philosophy." },
+      { id: 3, module: "Module 1", section: "Schools & Thinkers", question: "In metaphysics, how do Idealism and Realism broadly differ on primary reality?", options: ["Idealism emphasizes mind/spirit as primary while Realism emphasizes concrete physical matter", "Both hold that only imaginary stories exist", "Idealism denies the existence of thought while Realism denies matter", "Neither addresses the nature of reality"], answer: 0, explanation: "The notes contrast Idealism (mind/spirit as primary constituent) with Realism (concrete, physical matter as primary)." },
+      { id: 4, module: "Module 1", section: "Schools & Thinkers", question: "Who famously viewed the philosopher as a seeker/lover of wisdom because profound wisdom belongs to the gods?", options: ["Pythagoras", "Karl Marx", "John Locke", "J. S. Mill"], answer: 0, explanation: "Pythagoras is noted for framing wisdom in its deepest sense as belonging to the gods, making the philosopher a lover/seeker of wisdom." },
+      { id: 5, module: "Module 1", section: "Schools & Thinkers", question: "Which pair of thinkers is cited in the notes as advocating change/revolution rather than merely preserving the status quo?", options: ["Karl Marx and John Locke", "Pyrrho and Empedocles", "Cardozo and Mill", "Ladd and Aquinas"], answer: 0, explanation: "The notes highlight Karl Marx and John Locke in connection with change/revolution, contrasting with status-quo thinkers like Hobbes and Hegel." },
+      { id: 6, module: "Module 1", section: "Definitions of Philosophy", question: "Bodunrin (1981) and Nwala (1981) both emphasize which aspect of philosophy?", options: ["Critical examination, questioning/skepticism, and rational scrutiny of beliefs or received ideals", "Blind acceptance of unexamined authority", "Avoiding questions about meaning or language", "Replacing all empirical sciences with myth"], answer: 0, explanation: "Bodunrin describes negative appraisal of received ideals and clarification of thought/language, while Nwala stresses criticism, skepticism, and rational grounds." },
+      { id: 7, module: "Module 1", section: "Definitions of Philosophy", question: "Jacques Maritain (1930) defined philosophy as a science that, by the natural light of reason, studies:", options: ["The first causes or highest principles of all things in the natural order", "Only legal statutes and court verdicts", "Only weather patterns and tides", "Only poetic meter and rhyme"], answer: 0, explanation: "Maritain's definition focuses on studying first causes or highest principles of things in the natural order through natural reason." },
+      { id: 8, module: "Module 2", section: "Modes of Philosophy", question: "How many main modes of philosophy are highlighted in the notes?", options: ["Four (Observation, Analytic, Speculative, Prescriptive)", "Two (Observation and Experimentation)", "Six (Ontology, Cosmology, Ethics, Logic, Rhetoric, Law)", "Three (Past, Present, Future)"], answer: 0, explanation: "The four modes of philosophy are Observation, Analytic, Speculative, and Prescriptive." },
+      { id: 9, module: "Module 2", section: "Modes of Philosophy", question: "Which mode of philosophy focuses on clarifying meanings of terms and testing arguments for logical consistency?", options: ["Analytic mode", "Speculative mode", "Prescriptive mode", "Observational mode"], answer: 0, explanation: "The analytic mode examines concepts, words, and arguments carefully to clarify meaning and logical validity." },
+      { id: 10, module: "Module 2", section: "Modes of Philosophy", question: "A philosopher asks whether a policy is fair and what standards ought to guide human conduct. Which mode is primarily involved?", options: ["Prescriptive (normative) mode", "Observational mode", "Analytic mode", "Experimental mode"], answer: 0, explanation: "The prescriptive or normative mode deals with standards, values, and what ought to be done or judged worthwhile." },
+      { id: 11, module: "Module 2", section: "Modes of Philosophy", question: "What is the role of the Speculative mode in philosophical inquiry?", back: undefined, options: ["Synthesizing information and reflecting broadly on reality, existence, and possibilities", "Measuring chemicals in a test tube", "Memorizing dictionary entries without reasoning", "Issuing court sentences"], answer: 0, explanation: "The speculative mode takes a synoptic, reflective view to reason about broader reality and possibilities." },
+      { id: 12, module: "Module 2", section: "Modes of Philosophy", question: "Why does the course note emphasize 'philosophizing' rather than passive memorization alone?", options: ["Because philosophy is an active, critical practice of questioning, analyzing, and reasoning", "Because philosophers never read or write", "Because questions are forbidden in philosophy", "Because answers never require argument"], answer: 0, explanation: "Philosophy is activity-based and practical—students learn to philosophize through active questioning, analysis, and reflection." },
+      { id: 13, module: "Module 2", section: "Modes of Philosophy", question: "Which mode begins philosophical inquiry by noticing events, objects, or situations in experience?", options: ["Observational mode", "Prescriptive mode", "Analytic mode", "Deductive mode"], answer: 0, explanation: "Inquiry starts with wonder and observing phenomena or events to gather relevant information." },
+      { id: 14, module: "Module 3", section: "Scientific Inquiry", question: "What is a hypothesis in scientific inquiry?", options: ["A tentative, testable explanation or proposed solution to a problem", "An unchangeable religious command", "A random guess never tested against evidence", "The final grade of an experiment"], answer: 0, explanation: "A hypothesis is a tentative statement or testable explanation proposed to guide investigation and experimentation." },
+      { id: 15, module: "Module 3", section: "Scientific Inquiry", question: "Which statement accurately distinguishes a scientific theory from a scientific law?", options: ["A theory explains how/why a phenomenon occurs, whereas a law states a consistent pattern or relationship", "A theory is always false while a law is always a guess", "A law cannot be observed while a theory has no explanation", "There is no difference between them in science"], answer: 0, explanation: "Scientific theories provide explanatory frameworks, while scientific laws express consistent empirical regularities or relationships." },
+      { id: 16, module: "Module 3", section: "Scientific Inquiry", question: "What is the proper sequence of steps in scientific inquiry?", options: ["Identify problem &rarr; observe/collect data &rarr; formulate hypothesis &rarr; experiment &rarr; formulate theory/law", "Formulate law &rarr; guess &rarr; ignore data &rarr; end inquiry", "Experiment first &rarr; never observe &rarr; avoid hypotheses", "Collect data after writing the final law without testing"], answer: 0, explanation: "Scientific inquiry moves systematically from identifying a problem and gathering data to forming a testable hypothesis, experimenting, and formulating theories/laws." },
+      { id: 17, module: "Module 3", section: "Functions & Relevance", question: "Socrates' statement that 'the unexamined life is not worth living' highlights which function of philosophy?", options: ["Critically examining one's beliefs, motives, and values rather than living unreflectively", "Avoiding all questions about how one lives", "Treating all rumors as absolute truth", "Eliminating human reason"], answer: 0, explanation: "Socrates' dictum underscores the value of critical self-examination and questioning unexamined assumptions." },
+      { id: 18, module: "Module 3", section: "Functions & Relevance", question: "Why is philosophy often described as the 'mother of disciplines'?", options: ["Many academic disciplines historically grew out of philosophical inquiry", "Philosophy writes the laws for every university department today", "No other subject uses logic or evidence", "Only philosophy existed in modern laboratories"], answer: 0, explanation: "Historically, many branches of knowledge and science emerged from broad philosophical inquiry before specializing." },
+      { id: 19, module: "Module 3", section: "Societal Contributions", question: "What point do White (1981) and Azenabor (2008) support regarding philosophy and society?", options: ["Philosophy helps keep humanity/values in view and counters the view that it is merely abstract or socially disabling", "Philosophy has no connection to human life or social issues", "Society should ignore values and human welfare", "Critical thinking harms social development"], answer: 0, explanation: "White reminds policymakers of the human person as society's greatest asset, and Azenabor challenges claims that philosophy is merely abstract or socially disabling." },
+      { id: 20, module: "Module 3", section: "Societal Contributions", question: "How does philosophy contribute to understanding history and civilization?", options: ["By helping examine how ideas, institutions, values, and cultures developed over time", "By erasing all historical records", "By treating every era as identical with no ideas", "By ignoring human achievements"], answer: 0, explanation: "Studying philosophy illuminates the ideas and values that shaped civilizations and historical movements." },
+      { id: 21, module: "Module 4", section: "Metaphysics", question: "The term 'metaphysics' comes from Greek words meaning:", options: ["After or beyond physics/nature", "Before or inside chemistry", "Only mathematics and geometry", "History of ancient kings"], answer: 0, explanation: "Metaphysics derives from 'meta' (after/beyond) and 'physika' (physics/nature)." },
+      { id: 22, module: "Module 4", section: "Branches of Metaphysics", question: "Which branch of metaphysics specifically studies being and what it means to exist?", options: ["Ontology", "Cosmology", "Theology", "Aesthetics"], answer: 0, explanation: "Ontology (from 'ontos', being, and 'logos', study) examines being, existence, and categories of what exists." },
+      { id: 23, module: "Module 4", section: "Branches of Metaphysics", question: "Cosmology as a branch of metaphysics is primarily concerned with:", options: ["The origin, nature, structure, and order of the universe", "Painting portraits and sculptures", "Grammar rules in sentences", "Calculating bank interest"], answer: 0, explanation: "Cosmology (from 'cosmos', universe) studies the universe, its origin, structure, and fundamental order." },
+      { id: 24, module: "Module 4", section: "Branches of Metaphysics", question: "Philosophical psychology and theology within metaphysics focus respectively on:", options: ["Mind, soul, and consciousness; and God or divine reality", "Tectonic plates; and botanical seeds", "Accounting ledgers; and traffic laws", "Cooking recipes; and weather forecasts"], answer: 0, explanation: "Philosophical psychology examines mind, soul, and consciousness, while theology examines God and divine reality." },
+      { id: 25, module: "Module 4", section: "Permanence & Change", question: "On the problem of change and permanence, Heraclitus and Parmenides represent contrasting emphases:", options: ["Heraclitus emphasized constant change ('everything flows'); Parmenides emphasized unchanging being", "Heraclitus denied all change while Parmenides claimed everything changes every second", "Both claimed nothing exists at all", "Neither discussed change or permanence"], answer: 0, explanation: "Heraclitus is famous for emphasizing continuous change, whereas Parmenides argued true being is one and unchanging." },
+      { id: 26, module: "Module 4", section: "Permanence & Change", question: "How did Plato address the tension between change and permanence?", options: ["By distinguishing the changing physical world from the eternal, unchanging World of Forms", "By claiming physical objects never age or decay", "By saying ideas do not exist at all", "By equating all physical things with numbers"], answer: 0, explanation: "Plato contrasted the changing sensible world with the unchanging World of Forms (essences/ideas)." },
+      { id: 27, module: "Module 4", section: "Permanence & Change", question: "Which thinkers are noted in the notes for engaging elements/seeds or reconciling change and permanence?", options: ["Anaxagoras, Empedocles, and Plato", "Newton, Faraday, and Mendel", "Locke, Mill, and Rawls", "Freud, Skinner, and Pavlov"], answer: 0, explanation: "The notes discuss Anaxagoras (seeds and Nous), Empedocles (four elements), and Plato (Forms) in relation to change and permanence." },
+      { id: 28, module: "Module 4", section: "Mind–Body Problem", question: "The mind–body interaction problem asks:", options: ["How mental states (like thoughts, intentions, or feelings) relate to or interact with physical bodily processes", "How to build a taller bridge", "Which continent is largest", "How many days are in February"], answer: 0, explanation: "The mind–body problem investigates how mental experiences and physical/bodily processes are related or interact." },
+      { id: 29, module: "Module 5", section: "Epistemology", question: "Epistemology (also called gnoseology) is the branch of philosophy that studies:", options: ["The nature, origin, limits, justification, and certainty of knowledge", "Only musical harmony", "Soil erosion in farming", "Architectural blueprints"], answer: 0, explanation: "Epistemology examines what knowledge is, how it is acquired/justified, its limits, and certainty." },
+      { id: 30, module: "Module 5", section: "Skepticism & Relativism", question: "Skepticism in epistemology is primarily associated with:", options: ["Questioning or doubting certainty and claims to knowledge (e.g., Pyrrho of Elis)", "Accepting every claim without evidence", "Refusing to ask any questions", "Assuming all opinions are identical"], answer: 0, explanation: "Skepticism challenges uncritical claims to certainty and knowledge, with Pyrrho of Elis as a key early figure." },
+      { id: 31, module: "Module 5", section: "Types of Knowledge", question: "Knowledge gained directly through the five senses is called:", options: ["Empirical knowledge", "Intuitive knowledge", "Authoritative knowledge", "A priori knowledge"], answer: 0, explanation: "Empirical knowledge is acquired through sense experience and perception." },
+      { id: 32, module: "Module 5", section: "Types of Knowledge", question: "Knowledge gained by reasoning and logical inference rather than direct sensory perception alone is:", options: ["Rational knowledge", "A posteriori sensory perception", "Blind guessing", "Physical touch"], answer: 0, explanation: "Rational knowledge relies on reason, deduction/inference, and logical connection." },
+      { id: 33, module: "Module 5", section: "Types of Knowledge", question: "Which pair correctly contrasts 'a priori' and 'a posteriori' knowledge?", options: ["A priori is independent of prior experience; a posteriori depends on experience", "A priori requires lab experiments; a posteriori is purely innate", "Both mean false belief", "Neither is discussed in epistemology"], answer: 0, explanation: "A priori knowledge is independent of prior sense experience, whereas a posteriori knowledge relies on experience." },
+      { id: 34, module: "Module 5", section: "Theories of Truth", question: "According to the Correspondence Theory of Truth, a statement is true if:", options: ["It corresponds with objective facts or how reality actually is", "It is repeated loudly by many people", "It sounds poetic regardless of facts", "It contradicts all evidence"], answer: 0, explanation: "Correspondence theory holds that truth consists in agreement or correspondence between a proposition/statement and objective reality/facts." },
+      { id: 35, module: "Module 5", section: "Theories of Truth", question: "Coherence theory and pragmatic theory of truth emphasize, respectively:", options: ["Logical consistency within a system of propositions; and practical workability/successful results", "Personal wealth; and physical height", "Randomness; and silence", "Ignorance; and superstition"], answer: 0, explanation: "Coherence theory stresses internal consistency within a set of propositions, while pragmatic theory focuses on practical workability and outcomes." },
+      { id: 36, module: "Module 6", section: "Axiology", question: "Axiology is the study of value, encompassing:", options: ["Ethics (moral conduct/values) and aesthetics (beauty and taste)", "Only astronomy and tides", "Only computer hardware", "Only geological strata"], answer: 0, explanation: "Axiology deals with values, especially ethics (right/good conduct) and aesthetics (beauty/appreciation)." },
+      { id: 37, module: "Module 6", section: "Ethics & Moral Life", question: "Ethics (moral philosophy) is concerned with:", options: ["Standards of right and wrong, moral duties, character, and good conduct", "Only how fast a car moves", "Only chemical formulas", "Only map coordinates"], answer: 0, explanation: "Ethics examines moral principles, right and wrong conduct, virtues, and standards of behavior." },
+      { id: 38, module: "Module 6", section: "Social Morality", question: "Which set lists core moral obligations emphasized in the notes on social morality?", options: ["Obligation/duty, justice, honesty, discipline, and tolerance", "Greed, deceit, cruelty, and recklessness", "Apathy, dishonesty, bias, and hostility", "Indifference, secrecy, favoritism, and neglect"], answer: 0, explanation: "The notes highlight obligation/sense of duty, justice, honesty, discipline, and tolerance as key pillars of social morality." },
+      { id: 39, module: "Module 6", section: "Social Morality", question: "Justice in social morality requires:", options: ["Fairness, impartiality, and giving people their due without unjust discrimination", "Favoring friends regardless of merit", "Punishing innocent people", "Ignoring fairness in disputes"], answer: 0, explanation: "Justice centers on fairness, equity, and impartial treatment under moral and legal standards." },
+      { id: 40, module: "Module 6", section: "Social Morality", question: "Tolerance in moral and social life means:", options: ["Respecting differences in views or backgrounds while upholding basic moral standards against harm", "Approving every harmful act", "Silencing everyone who disagrees", "Abandoning all principles"], answer: 0, explanation: "Tolerance involves reasonable openness and respect for difference without endorsing harm or wrongdoing." },
+      { id: 41, module: "Module 6", section: "Norms, Law & Liberty", question: "In legal and moral discussions, 'mala in se' differs from 'mala prohibita' because mala in se refers to acts that are:", options: ["Wrong in themselves, whereas mala prohibita are wrong because law prohibits them", "Always legal in every country", "Purely accidental events", "Unrelated to human conduct"], answer: 0, explanation: "Mala in se denotes actions inherently wrongful, whereas mala prohibita denotes actions prohibited by statute or regulation." },
+      { id: 42, module: "Module 6", section: "Norms, Law & Liberty", question: "J. S. Mill's harm principle holds that authority over an individual's liberty is justified to:", options: ["Prevent harm to others", "Satisfy curiosity", "Enforce arbitrary whims", "Silence all debate"], answer: 0, explanation: "Mill's harm principle states that the only justification for coercing an individual against their will is to prevent harm to others." }
+    ];
+
+    const OPTION_LETTERS = ['A', 'B', 'C', 'D'];
+    const STORAGE_KEYS = {
+      reviewedModules: 'gst212_reviewed_modules_v1',
+      theme: 'gst212_color_theme_v1',
+      masteredCards: 'gst212_mastered_flashcards_v1'
+    };
+
+    let reviewedModules = new Set();
+    let masteredCardIds = new Set();
+    try {
+      reviewedModules = new Set(JSON.parse(localStorage.getItem(STORAGE_KEYS.reviewedModules) || '[]'));
+      masteredCardIds = new Set(JSON.parse(localStorage.getItem(STORAGE_KEYS.masteredCards) || '[]'));
+    } catch (err) {
+      reviewedModules = new Set();
+      masteredCardIds = new Set();
+    }
+
+    const htmlRoot = document.documentElement;
+    try {
+      const savedTheme = localStorage.getItem(STORAGE_KEYS.theme);
+      if (savedTheme === 'dark') htmlRoot.classList.add('dark');
+    } catch (err) {}
+
+    document.getElementById('theme-toggle-btn').addEventListener('click', () => {
+      const isDark = htmlRoot.classList.toggle('dark');
+      try {
+        localStorage.setItem(STORAGE_KEYS.theme, isDark ? 'dark' : 'light');
+      } catch (err) {}
+    });
+
+    function switchView(viewName) {
+      document.querySelectorAll('.view-section').forEach((sec) => sec.classList.add('hidden'));
+      const target = document.getElementById(`view-${viewName}`);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-tab').forEach((tab) => {
+        if (tab.dataset.nav === viewName) {
+          tab.className =
+            'nav-tab px-2.5 sm:px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-white dark:bg-slate-900 text-brand-700 dark:text-brand-400 shadow-xs transition cursor-pointer flex items-center gap-1.5 shrink-0';
+        } else {
+          tab.className =
+            'nav-tab px-2.5 sm:px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition cursor-pointer flex items-center gap-1.5 shrink-0';
+        }
+      });
+
+      if (viewName === 'notes') renderNotesHub();
+      if (viewName === 'study' && studyState.deck.length === 0) initStudyMode('all');
+      if (viewName === 'flipcards' && flipCardState.deck.length === 0) initFlipCards('all');
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.querySelectorAll('.nav-tab, .nav-trigger').forEach((el) => {
+      el.addEventListener('click', () => {
+        const dest = el.dataset.nav;
+        if (dest) switchView(dest);
+      });
+    });
+
+    // Reference & Notebook Gallery Modals
+    const bankNotesModal = document.getElementById('bank-notes-modal');
+    const notebookGalleryModal = document.getElementById('notebook-gallery-modal');
+
+    function populateBankNotesModal() {
+      document.getElementById('modal-revision-tbody').innerHTML = REVISION_CHEAT_SHEET.map(
+        (r) => `
+          <tr>
+            <td class="py-2.5 px-4 font-bold text-slate-900 dark:text-white whitespace-nowrap">${r.topic}</td>
+            <td class="py-2.5 px-4">${r.point}</td>
+          </tr>
+        `
+      ).join('');
+
+      document.getElementById('modal-prep-plan-list').innerHTML = PREP_PLAN_ITEMS.map(
+        (item, idx) => `
+          <div class="p-3.5 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/35 border border-emerald-200/80 dark:border-emerald-800/70 flex items-start gap-2.5 text-slate-700 dark:text-slate-200">
+            <span class="w-5 h-5 rounded-lg bg-emerald-600 text-white text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
+            <div class="space-y-0.5">
+              <div class="font-bold text-slate-900 dark:text-white text-xs sm:text-sm">${item.title}</div>
+              <div class="text-xs leading-relaxed">${item.detail}</div>
+            </div>
+          </div>
+        `
+      ).join('');
+    }
+
+    function populateGalleryModal() {
+      document.getElementById('notebook-scans-grid').innerHTML = NOTEBOOK_SCANS.map(
+        (scan) => `
+          <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/60 p-3 space-y-2 flex flex-col justify-between">
+            <div class="text-xs font-bold text-slate-700 dark:text-slate-200 leading-snug">${scan.title}</div>
+            <img src="${scan.src}" alt="${scan.title}" class="w-full h-48 object-contain rounded-xl bg-white dark:bg-slate-900" />
+          </div>
+        `
+      ).join('');
+    }
+
+    document.getElementById('open-bank-notes-modal-btn').addEventListener('click', () => {
+      populateBankNotesModal();
+      bankNotesModal.classList.remove('hidden');
+    });
+    document.getElementById('hero-open-bank-modal-btn').addEventListener('click', () => {
+      populateBankNotesModal();
+      bankNotesModal.classList.remove('hidden');
+    });
+    document.getElementById('close-bank-notes-modal-btn').addEventListener('click', () => bankNotesModal.classList.add('hidden'));
+    document.getElementById('done-bank-notes-modal-btn').addEventListener('click', () => bankNotesModal.classList.add('hidden'));
+
+    const openGalleryAction = () => {
+      populateGalleryModal();
+      notebookGalleryModal.classList.remove('hidden');
+    };
+    document.getElementById('top-open-gallery-btn').addEventListener('click', openGalleryAction);
+    document.getElementById('mobile-open-gallery-btn').addEventListener('click', openGalleryAction);
+    document.getElementById('close-gallery-modal-btn').addEventListener('click', () => notebookGalleryModal.classList.add('hidden'));
+    document.getElementById('done-gallery-modal-btn').addEventListener('click', () => notebookGalleryModal.classList.add('hidden'));
+
+    // Revise Notes Hub
+    const notesState = {
+      activeModuleFilter: 'ALL',
+      searchQuery: ''
+    };
+
+    const notesSearchInput = document.getElementById('notes-search-input');
+    const clearNotesSearchBtn = document.getElementById('clear-notes-search');
+    const notesModuleTabs = document.getElementById('notes-module-tabs');
+    const notesContentContainer = document.getElementById('notes-content-container');
+    const notesSearchBanner = document.getElementById('notes-search-banner');
+    const notesSearchCount = document.getElementById('notes-search-count');
+
+    function updateReadinessUI() {
+      const count = reviewedModules.size;
+      const total = STUDY_MODULES.length;
+      const pct = Math.round((count / total) * 100);
+      document.getElementById('readiness-pct-label').textContent = `${pct}% (${count}/${total} Modules)`;
+      document.getElementById('readiness-progress-bar').style.width = `${pct}%`;
+    }
+
+    function highlightText(htmlString, query) {
+      if (!query || query.trim().length < 2) return htmlString;
+      const escaped = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const regex = new RegExp(`(${escaped})(?![^<]*>)`, 'gi');
+      return htmlString.replace(regex, '<mark class="search-hl">$1</mark>');
+    }
+
+    function renderNotesTabs() {
+      notesModuleTabs.innerHTML = '';
+      const tabs = [{ id: 'ALL', label: 'All 6 Modules (28 Flip Cards)' }, ...STUDY_MODULES.map((m) => ({ id: m.id, label: m.shortTitle }))];
+
+      tabs.forEach((t) => {
+        const isActive = notesState.activeModuleFilter === t.id;
+        const isReviewed = t.id !== 'ALL' && reviewedModules.has(t.id);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = isActive
+          ? 'px-3.5 py-2 rounded-xl bg-brand-600 text-white text-xs font-bold shadow-xs flex items-center gap-1.5 transition cursor-pointer'
+          : 'px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200/70 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer';
+
+        btn.innerHTML = `
+          <span>${t.label}</span>
+          ${isReviewed ? '<span class="w-2 h-2 rounded-full bg-emerald-400 inline-block" title="Reviewed"></span>' : ''}
+        `;
+        btn.addEventListener('click', () => {
+          notesState.activeModuleFilter = t.id;
+          renderNotesHub();
+        });
+        notesModuleTabs.appendChild(btn);
+      });
+    }
+
+    function renderNotesHub() {
+      updateReadinessUI();
+      renderNotesTabs();
+      const q = notesState.searchQuery.trim().toLowerCase();
+
+      const filteredModules = STUDY_MODULES.filter((mod) => {
+        if (notesState.activeModuleFilter !== 'ALL' && mod.id !== notesState.activeModuleFilter) {
+          return false;
+        }
+        if (!q) return true;
+        const haystack = [
+          mod.title,
+          mod.summary,
+          ...mod.topics.flatMap((t) => [t.heading, ...t.bullets]),
+          ...mod.flashcards.flatMap((f) => [f.front, f.back])
+        ]
+          .join(' ')
+          .toLowerCase();
+        return haystack.includes(q);
+      });
+
+      if (q) {
+        notesSearchBanner.classList.remove('hidden');
+        notesSearchCount.textContent = `Showing ${filteredModules.length} module(s) matching "${notesState.searchQuery}"`;
+      } else {
+        notesSearchBanner.classList.add('hidden');
+      }
+
+      notesContentContainer.innerHTML = '';
+
+      if (filteredModules.length === 0) {
+        notesContentContainer.innerHTML = `
+          <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-10 text-center space-y-2">
+            <div class="text-base font-bold text-slate-800 dark:text-white">No matching notes found</div>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Try searching another term such as "philo-sophia", "Heraclitus", "Parmenides", "dualism", or "justice".</p>
+          </div>
+        `;
+        return;
+      }
+
+      filteredModules.forEach((mod) => {
+        const isReviewed = reviewedModules.has(mod.id);
+        const card = document.createElement('article');
+        card.className = 'bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/90 dark:border-slate-800 shadow-xs overflow-hidden';
+
+        const topicsHtml = mod.topics
+          .map((topic) => {
+            const bulletsHtml = topic.bullets
+              .map(
+                (b) => `
+                <li class="flex items-start gap-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                  <span class="w-1.5 h-1.5 rounded-full bg-brand-600 dark:bg-brand-400 mt-2 shrink-0"></span>
+                  <span>${highlightText(b, notesState.searchQuery)}</span>
+                </li>
+              `
+              )
+              .join('');
+
+            return `
+              <div class="p-4 sm:p-5 rounded-2xl bg-slate-50/90 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70 space-y-3">
+                <h3 class="font-bold text-slate-900 dark:text-white text-base">${highlightText(topic.heading, notesState.searchQuery)}</h3>
+                <ul class="space-y-2.5">${bulletsHtml}</ul>
+              </div>
+            `;
+          })
+          .join('');
+
+        const flashcardsHtml = mod.flashcards
+          .map(
+            (fc) => `
+            <button type="button" class="flashcard-item text-left p-4 rounded-2xl border border-brand-200 dark:border-brand-800/80 bg-brand-50/50 dark:bg-brand-950/40 hover:bg-brand-50 dark:hover:bg-brand-950/70 transition cursor-pointer flex flex-col justify-between gap-2.5 min-h-[116px]">
+              <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-brand-700 dark:text-brand-400">
+                <span class="fc-label">Quick Recall Prompt</span>
+                <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-800 border border-brand-200 dark:border-slate-700 text-[10px]">Tap to Flip</span>
+              </div>
+              <div class="fc-front text-xs sm:text-sm font-bold text-slate-900 dark:text-white leading-snug">
+                ${highlightText(fc.front, notesState.searchQuery)}
+              </div>
+              <div class="fc-back hidden text-xs sm:text-sm font-semibold text-emerald-900 dark:text-emerald-200 bg-emerald-50 dark:bg-emerald-950/80 border border-emerald-200 dark:border-emerald-800 rounded-xl p-2.5 leading-snug">
+                ${highlightText(fc.back, notesState.searchQuery)}
+              </div>
+            </button>
+          `
+          )
+          .join('');
+
+        card.innerHTML = `
+          <div class="p-5 sm:p-7 border-b border-slate-100 dark:border-slate-800 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-lg bg-brand-100 dark:bg-brand-950 text-brand-800 dark:text-brand-300 text-xs font-bold">${mod.id}</span>
+                <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">${mod.questionRange}</span>
+                ${isReviewed ? '<span class="px-2.5 py-0.5 rounded-lg bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 text-xs font-bold">Reviewed</span>' : ''}
+              </div>
+              <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">${highlightText(mod.title, notesState.searchQuery)}</h2>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">${highlightText(mod.summary, notesState.searchQuery)}</p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border ${
+                isReviewed
+                  ? 'border-emerald-300 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300'
+                  : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 text-slate-700 dark:text-slate-200'
+              } text-xs font-bold transition cursor-pointer select-none">
+                <input type="checkbox" data-review-mod="${mod.id}" class="review-mod-checkbox rounded accent-emerald-600 cursor-pointer" ${isReviewed ? 'checked' : ''} />
+                <span>Mark Module Reviewed</span>
+              </label>
+
+              <button type="button" data-practice-mod="${mod.id}" class="practice-mod-btn px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs transition cursor-pointer">
+                Practice ${mod.id} Questions
+              </button>
+            </div>
+          </div>
+
+          <div class="p-5 sm:p-7 space-y-6">
+            <div class="space-y-4">${topicsHtml}</div>
+
+            <div class="pt-2 space-y-3">
+              <div class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                Active Recall Flashcards (${mod.flashcards.length} Cards — Tap any card to flip)
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">${flashcardsHtml}</div>
+            </div>
+          </div>
+        `;
+
+        notesContentContainer.appendChild(card);
+      });
+
+      notesContentContainer.querySelectorAll('.flashcard-item').forEach((fcBtn) => {
+        fcBtn.addEventListener('click', () => {
+          const front = fcBtn.querySelector('.fc-front');
+          const back = fcBtn.querySelector('.fc-back');
+          const label = fcBtn.querySelector('.fc-label');
+          const showingBack = !back.classList.contains('hidden');
+          if (showingBack) {
+            back.classList.add('hidden');
+            front.classList.remove('hidden');
+            label.textContent = 'Quick Recall Prompt';
+          } else {
+            front.classList.add('hidden');
+            back.classList.remove('hidden');
+            label.textContent = 'Answer Revealed';
+          }
+        });
+      });
+
+      notesContentContainer.querySelectorAll('.review-mod-checkbox').forEach((chk) => {
+        chk.addEventListener('change', () => {
+          const modId = chk.dataset.reviewMod;
+          if (chk.checked) reviewedModules.add(modId);
+          else reviewedModules.delete(modId);
+          try {
+            localStorage.setItem(STORAGE_KEYS.reviewedModules, JSON.stringify([...reviewedModules]));
+          } catch (err) {}
+          renderNotesHub();
+        });
+      });
+
+      notesContentContainer.querySelectorAll('.practice-mod-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const modId = btn.dataset.practiceMod;
+          document.getElementById('study-module-select').value = modId;
+          initStudyMode(modId);
+          switchView('study');
+        });
+      });
+    }
+
+    notesSearchInput.addEventListener('input', (e) => {
+      notesState.searchQuery = e.target.value;
+      clearNotesSearchBtn.classList.toggle('hidden', !notesState.searchQuery);
+      renderNotesHub();
+    });
+
+    clearNotesSearchBtn.addEventListener('click', () => {
+      notesState.searchQuery = '';
+      notesSearchInput.value = '';
+      clearNotesSearchBtn.classList.add('hidden');
+      renderNotesHub();
+    });
+
+    document.getElementById('reset-search-link').addEventListener('click', () => {
+      notesState.searchQuery = '';
+      notesState.activeModuleFilter = 'ALL';
+      notesSearchInput.value = '';
+      clearNotesSearchBtn.classList.add('hidden');
+      renderNotesHub();
+    });
+
+    // Study Mode
+    const studyState = {
+      filterModule: 'all',
+      deck: [],
+      index: 0,
+      attempts: {},
+      missedIds: new Set(),
+      streak: 0
+    };
+
+    const studyModuleSelect = document.getElementById('study-module-select');
+    const studyShuffleToggle = document.getElementById('study-shuffle-toggle');
+    const studyStreakPill = document.getElementById('study-streak-pill');
+    const studyCorrectPill = document.getElementById('study-correct-pill');
+    const studyMissedPill = document.getElementById('study-missed-pill');
+    const studyAccuracyPill = document.getElementById('study-accuracy-pill');
+    const studyQBadge = document.getElementById('study-q-badge');
+    const studyModuleBadge = document.getElementById('study-module-badge');
+    const studyProgressBar = document.getElementById('study-progress-bar');
+    const studyQuestionText = document.getElementById('study-question-text');
+    const studyOptionsContainer = document.getElementById('study-options-container');
+    const studyFeedbackBox = document.getElementById('study-feedback-box');
+    const studyFeedbackHeading = document.getElementById('study-feedback-heading');
+    const studyExplanationText = document.getElementById('study-explanation-text');
+    const studyNoteRef = document.getElementById('study-note-ref');
+    const studyPrevBtn = document.getElementById('study-prev-btn');
+    const studyNextBtn = document.getElementById('study-next-btn');
+    const studyNextText = document.getElementById('study-next-text');
+    const studyCardWrapper = document.getElementById('study-card-wrapper');
+    const studyCompleteCard = document.getElementById('study-complete-card');
+
+    function shuffleList(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function initStudyMode(moduleFilter = 'all', customQuestions = null) {
+      studyState.filterModule = moduleFilter;
+      let baseList = [];
+
+      if (customQuestions) {
+        baseList = [...customQuestions];
+      } else if (moduleFilter === 'missed') {
+        baseList = QUESTION_BANK.filter((q) => studyState.missedIds.has(q.id));
+        if (baseList.length === 0) {
+          baseList = [...QUESTION_BANK];
+          studyModuleSelect.value = 'all';
+        }
+      } else if (moduleFilter === 'all') {
+        baseList = [...QUESTION_BANK];
+      } else {
+        baseList = QUESTION_BANK.filter((q) => q.module === moduleFilter);
+      }
+
+      if (studyShuffleToggle.checked) {
+        baseList = shuffleList(baseList);
+      }
+
+      studyState.deck = baseList;
+      studyState.index = 0;
+      studyState.attempts = {};
+      if (!customQuestions && moduleFilter !== 'missed') {
+        studyState.missedIds = new Set();
+      }
+      studyState.streak = 0;
+
+      studyCompleteCard.classList.add('hidden');
+      studyCardWrapper.classList.remove('hidden');
+      updateStudyCounters();
+      renderStudyQuestion();
+      renderStudyPalette();
+    }
+
+    function updateStudyCounters() {
+      let correct = 0;
+      let missed = 0;
+      Object.entries(studyState.attempts).forEach(([qId, chosenIdx]) => {
+        const qObj = QUESTION_BANK.find((item) => item.id === Number(qId));
+        if (qObj) {
+          if (chosenIdx === qObj.answer) correct++;
+          else missed++;
+        }
+      });
+      const attempted = correct + missed;
+      const accuracy = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
+
+      studyStreakPill.textContent = `Streak: ${studyState.streak}`;
+      studyCorrectPill.textContent = `${correct} Correct`;
+      studyMissedPill.textContent = `${missed} Missed`;
+      studyAccuracyPill.textContent = `Accuracy: ${accuracy}%`;
+      document.getElementById('study-palette-count').textContent = `${attempted} / ${studyState.deck.length} Done`;
+    }
+
+    function renderStudyPalette() {
+      const grid = document.getElementById('study-jump-grid');
+      grid.innerHTML = '';
+
+      studyState.deck.forEach((q, idx) => {
+        const isCurrent = idx === studyState.index;
+        const chosenIdx = studyState.attempts[q.id];
+        const hasAnswered = chosenIdx !== undefined;
+        const isRight = hasAnswered && chosenIdx === q.answer;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = q.id;
+
+        let cls = 'h-9 rounded-xl font-bold text-xs flex items-center justify-center transition cursor-pointer ';
+        if (isCurrent) {
+          cls += 'bg-brand-600 text-white ring-2 ring-brand-300 dark:ring-brand-700';
+        } else if (hasAnswered && isRight) {
+          cls += 'bg-emerald-500 text-white';
+        } else if (hasAnswered && !isRight) {
+          cls += 'bg-rose-500 text-white';
+        } else {
+          cls += 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-200/70';
+        }
+
+        btn.className = cls;
+        btn.addEventListener('click', () => {
+          studyState.index = idx;
+          renderStudyQuestion();
+          renderStudyPalette();
+        });
+        grid.appendChild(btn);
+      });
+    }
+
+    function renderStudyQuestion() {
+      const total = studyState.deck.length;
+      const q = studyState.deck[studyState.index];
+      const chosenIdx = studyState.attempts[q.id];
+      const hasAnswered = chosenIdx !== undefined;
+
+      studyQBadge.textContent = `Question ${studyState.index + 1} of ${total} (Bank #${q.id})`;
+      studyModuleBadge.textContent = `${q.module} • ${q.section}`;
+      studyProgressBar.style.width = `${Math.round(((studyState.index + 1) / total) * 100)}%`;
+      studyQuestionText.textContent = q.question;
+
+      studyOptionsContainer.innerHTML = '';
+      q.options.forEach((optText, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+
+        let cardClass = 'w-full text-left p-4 rounded-2xl border transition flex items-start gap-3.5 ';
+        let badgeClass = 'w-8 h-8 rounded-xl font-bold text-sm flex items-center justify-center shrink-0 mt-0.5 ';
+        let statusTag = '';
+
+        if (!hasAnswered) {
+          cardClass +=
+            'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/80 hover:border-brand-400 hover:bg-brand-50/40 dark:hover:bg-brand-950/40 cursor-pointer';
+          badgeClass += 'bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200';
+        } else {
+          cardClass += 'cursor-default ';
+          if (idx === q.answer) {
+            cardClass +=
+              'border-2 border-emerald-500 bg-emerald-50 dark:bg-emerald-950/70 text-emerald-950 dark:text-emerald-100 font-semibold';
+            badgeClass += 'bg-emerald-600 text-white';
+            statusTag =
+              '<span class="ml-auto px-2.5 py-0.5 rounded-lg bg-emerald-600 text-white text-[11px] font-bold shrink-0">Correct Answer</span>';
+          } else if (idx === chosenIdx && chosenIdx !== q.answer) {
+            cardClass +=
+              'border-2 border-rose-500 bg-rose-50 dark:bg-rose-950/70 text-rose-950 dark:text-rose-100 font-semibold';
+            badgeClass += 'bg-rose-600 text-white';
+            statusTag =
+              '<span class="ml-auto px-2.5 py-0.5 rounded-lg bg-rose-600 text-white text-[11px] font-bold shrink-0">Your Choice</span>';
+          } else {
+            cardClass +=
+              'border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-900/40 text-slate-400 dark:text-slate-500 opacity-75';
+            badgeClass += 'bg-slate-200/70 dark:bg-slate-800 text-slate-500';
+          }
+        }
+
+        btn.className = cardClass;
+        btn.innerHTML = `
+          <span class="${badgeClass}">${OPTION_LETTERS[idx]}</span>
+          <span class="text-sm sm:text-base leading-snug pt-1">${optText}</span>
+          ${statusTag}
+        `;
+
+        if (!hasAnswered) {
+          btn.addEventListener('click', () => handleStudyAnswer(idx));
+        }
+        studyOptionsContainer.appendChild(btn);
+      });
+
+      if (hasAnswered) {
+        const isRight = chosenIdx === q.answer;
+        studyFeedbackBox.classList.remove('hidden');
+        if (isRight) {
+          studyFeedbackBox.className =
+            'animate-reveal rounded-2xl p-4 sm:p-5 border border-emerald-200 dark:border-emerald-800 bg-emerald-50/80 dark:bg-emerald-950/50 space-y-2.5';
+          studyFeedbackHeading.className =
+            'flex items-center gap-2 font-bold text-sm sm:text-base text-emerald-800 dark:text-emerald-300';
+          studyFeedbackHeading.innerHTML = `
+            <svg class="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+            </svg>
+            <span>Correct! Option ${OPTION_LETTERS[q.answer]} is right.</span>
+          `;
+        } else {
+          studyFeedbackBox.className =
+            'animate-reveal rounded-2xl p-4 sm:p-5 border border-rose-200 dark:border-rose-800 bg-rose-50/80 dark:bg-rose-950/50 space-y-2.5';
+          studyFeedbackHeading.className =
+            'flex items-center gap-2 font-bold text-sm sm:text-base text-rose-800 dark:text-rose-300';
+          studyFeedbackHeading.innerHTML = `
+            <svg class="w-5 h-5 text-rose-600 dark:text-rose-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/>
+            </svg>
+            <span>Missed! The correct answer is ${OPTION_LETTERS[q.answer]}: ${q.options[q.answer]}</span>
+          `;
+        }
+        studyExplanationText.textContent = q.explanation;
+        studyNoteRef.textContent = `Reference: GST 212 • ${q.module} (${q.section})`;
+        document.getElementById('study-jump-note-btn').onclick = () => {
+          notesState.activeModuleFilter = q.module;
+          switchView('notes');
+        };
+      } else {
+        studyFeedbackBox.classList.add('hidden');
+      }
+
+      studyPrevBtn.disabled = studyState.index === 0;
+      studyNextText.textContent = studyState.index === total - 1 ? 'Finish Study Session' : 'Next Question';
+    }
+
+    function handleStudyAnswer(selectedIdx) {
+      const q = studyState.deck[studyState.index];
+      studyState.attempts[q.id] = selectedIdx;
+      if (selectedIdx === q.answer) {
+        studyState.streak++;
+        studyState.missedIds.delete(q.id);
+      } else {
+        studyState.streak = 0;
+        studyState.missedIds.add(q.id);
+      }
+      updateStudyCounters();
+      renderStudyQuestion();
+      renderStudyPalette();
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (!document.getElementById('view-study').classList.contains('hidden')) {
+        if (studyCompleteCard.classList.contains('hidden') && studyState.deck.length > 0) {
+          const k = e.key.toLowerCase();
+          const q = studyState.deck[studyState.index];
+          if (['a', 'b', 'c', 'd', '1', '2', '3', '4'].includes(k) && studyState.attempts[q.id] === undefined) {
+            const idx = { a: 0, '1': 0, b: 1, '2': 1, c: 2, '3': 2, d: 3, '4': 3 }[k];
+            handleStudyAnswer(idx);
+          } else if (e.key === 'ArrowRight') {
+            studyNextBtn.click();
+          } else if (e.key === 'ArrowLeft') {
+            studyPrevBtn.click();
+          }
+        }
+      }
+    });
+
+    studyModuleSelect.addEventListener('change', (e) => initStudyMode(e.target.value));
+    studyShuffleToggle.addEventListener('change', () => initStudyMode(studyModuleSelect.value));
+    document.getElementById('study-reset-btn').addEventListener('click', () => initStudyMode(studyModuleSelect.value));
+
+    studyPrevBtn.addEventListener('click', () => {
+      if (studyState.index > 0) {
+        studyState.index--;
+        renderStudyQuestion();
+        renderStudyPalette();
+      }
+    });
+
+    studyNextBtn.addEventListener('click', () => {
+      if (studyState.index < studyState.deck.length - 1) {
+        studyState.index++;
+        renderStudyQuestion();
+        renderStudyPalette();
+      } else {
+        const total = studyState.deck.length;
+        const missedInDeck = studyState.deck.filter((q) => {
+          const chosen = studyState.attempts[q.id];
+          return chosen !== undefined && chosen !== q.answer;
+        });
+        const answeredCount = Object.keys(studyState.attempts).length;
+        const correctCount = answeredCount - missedInDeck.length;
+
+        document.getElementById('study-complete-summary').textContent =
+          `You answered ${correctCount} out of ${total} questions correctly (${missedInDeck.length} missed).`;
+
+        const retryMissedBtn = document.getElementById('study-retry-missed-btn');
+        if (missedInDeck.length > 0) {
+          retryMissedBtn.classList.remove('hidden');
+          retryMissedBtn.textContent = `Retry Missed Questions Only (${missedInDeck.length})`;
+          retryMissedBtn.onclick = () => {
+            initStudyMode(studyState.filterModule, missedInDeck);
+          };
+        } else {
+          retryMissedBtn.classList.add('hidden');
+        }
+
+        studyCardWrapper.classList.add('hidden');
+        studyCompleteCard.classList.remove('hidden');
+      }
+    });
+
+    document.getElementById('study-restart-deck-btn').addEventListener('click', () => initStudyMode(studyModuleSelect.value));
+
+    // Flip Cards
+    const flipCardState = {
+      filter: 'all',
+      deck: [],
+      index: 0,
+      isFlipped: false
+    };
+
+    const fcModuleSelect = document.getElementById('fc-module-select');
+    const fcShuffleToggle = document.getElementById('fc-shuffle-toggle');
+    const fc3dInner = document.getElementById('fc-3d-inner');
+
+    function saveMasteredCards() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.masteredCards, JSON.stringify([...masteredCardIds]));
+      } catch (err) {}
+    }
+
+    function initFlipCards(filter = 'all', keepIndex = false) {
+      flipCardState.filter = filter;
+      let list = [];
+
+      if (filter === 'all') {
+        list = [...FLASHCARD_BANK];
+      } else if (filter === 'mastered') {
+        list = FLASHCARD_BANK.filter((c) => masteredCardIds.has(c.id));
+        if (list.length === 0) {
+          list = [...FLASHCARD_BANK];
+          flipCardState.filter = 'all';
+          fcModuleSelect.value = 'all';
+        }
+      } else if (filter === 'needs-review') {
+        list = FLASHCARD_BANK.filter((c) => !masteredCardIds.has(c.id));
+        if (list.length === 0) {
+          list = [...FLASHCARD_BANK];
+          flipCardState.filter = 'all';
+          fcModuleSelect.value = 'all';
+        }
+      } else {
+        list = FLASHCARD_BANK.filter((c) => c.module === filter);
+      }
+
+      if (fcShuffleToggle.checked) {
+        list = shuffleList(list);
+      }
+
+      flipCardState.deck = list;
+      if (!keepIndex || flipCardState.index >= list.length) {
+        flipCardState.index = 0;
+      }
+      flipCardState.isFlipped = false;
+      renderFlipCard();
+      renderFlipCardPalette();
+      updateFlipCardMasteryUI();
+    }
+
+    function updateFlipCardMasteryUI() {
+      const totalBank = FLASHCARD_BANK.length;
+      const masteredCount = masteredCardIds.size;
+      const pct = Math.round((masteredCount / totalBank) * 100);
+      document.getElementById('fc-mastery-pill').textContent = `Mastered: ${masteredCount} / ${totalBank}`;
+      document.getElementById('fc-mastery-bar').style.width = `${pct}%`;
+    }
+
+    function toggleCardFlip(forceState = null) {
+      flipCardState.isFlipped = forceState !== null ? forceState : !flipCardState.isFlipped;
+      fc3dInner.classList.toggle('is-flipped', flipCardState.isFlipped);
+
+      const sideIndicator = document.getElementById('fc-side-indicator');
+      const flipBtnLabel = document.getElementById('fc-flip-btn-label');
+      if (flipCardState.isFlipped) {
+        sideIndicator.textContent = 'Back: Answer & Explanation';
+        sideIndicator.className =
+          'px-3 py-1 rounded-xl bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 text-xs font-bold';
+        flipBtnLabel.textContent = 'Show Front';
+      } else {
+        sideIndicator.textContent = 'Front: Recall Question';
+        sideIndicator.className =
+          'px-3 py-1 rounded-xl bg-brand-50 dark:bg-brand-950/80 text-brand-700 dark:text-brand-300 text-xs font-bold';
+        flipBtnLabel.textContent = 'Flip Card';
+      }
+    }
+
+    function renderFlipCard() {
+      const total = flipCardState.deck.length;
+      const card = flipCardState.deck[flipCardState.index];
+      if (!card) return;
+
+      toggleCardFlip(false);
+
+      document.getElementById('fc-position-pill').textContent = `Card ${flipCardState.index + 1} of ${total}`;
+      document.getElementById('fc-number-badge').textContent = `Flashcard #${card.id} of ${FLASHCARD_BANK.length}`;
+      document.getElementById('fc-module-badge').textContent = card.section;
+      document.getElementById('fc-front-text').textContent = card.front;
+      document.getElementById('fc-front-topic').textContent = `GST 212 • ${card.module}`;
+      document.getElementById('fc-back-text').textContent = card.back;
+      document.getElementById('fc-back-note').textContent = card.note;
+      document.getElementById('fc-back-ref').textContent = `Reference: ${card.section}`;
+
+      document.getElementById('fc-open-module-btn').onclick = (e) => {
+        e.stopPropagation();
+        notesState.activeModuleFilter = card.module;
+        switchView('notes');
+      };
+
+      const isMastered = masteredCardIds.has(card.id);
+      const masterBtn = document.getElementById('fc-toggle-mastered-btn');
+      const masterLabel = document.getElementById('fc-mastered-btn-label');
+      if (isMastered) {
+        masterBtn.className =
+          'inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm transition cursor-pointer';
+        masterLabel.textContent = 'Mastered ✓';
+      } else {
+        masterBtn.className =
+          'inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-emerald-300 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/60 hover:bg-emerald-100 dark:hover:bg-emerald-900/70 text-emerald-800 dark:text-emerald-300 font-bold text-xs sm:text-sm transition cursor-pointer';
+        masterLabel.textContent = 'Mark as Mastered';
+      }
+
+      document.getElementById('fc-prev-btn').disabled = flipCardState.index === 0;
+      document.getElementById('fc-next-btn').disabled = flipCardState.index === total - 1;
+    }
+
+    function renderFlipCardPalette() {
+      const grid = document.getElementById('fc-jump-grid');
+      grid.innerHTML = '';
+      document.getElementById('fc-filtered-count').textContent = `${flipCardState.deck.length} Cards`;
+
+      flipCardState.deck.forEach((card, idx) => {
+        const isCurrent = idx === flipCardState.index;
+        const isMastered = masteredCardIds.has(card.id);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = card.id;
+
+        let cls = 'h-9 rounded-xl font-bold text-xs flex items-center justify-center transition cursor-pointer ';
+        if (isCurrent) {
+          cls += 'bg-brand-600 text-white ring-2 ring-brand-300 dark:ring-brand-700';
+        } else if (isMastered) {
+          cls += 'bg-emerald-500 text-white';
+        } else {
+          cls +=
+            'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-200/70';
+        }
+
+        btn.className = cls;
+        btn.addEventListener('click', () => {
+          flipCardState.index = idx;
+          renderFlipCard();
+          renderFlipCardPalette();
+        });
+        grid.appendChild(btn);
+      });
+    }
+
+    fc3dInner.addEventListener('click', () => toggleCardFlip());
+    fc3dInner.addEventListener('keydown', (e) => {
+      if (e.key === ' ' || e.key === 'Enter') {
+        e.preventDefault();
+        toggleCardFlip();
+      }
+    });
+
+    document.getElementById('fc-flip-btn').addEventListener('click', () => toggleCardFlip());
+
+    document.getElementById('fc-prev-btn').addEventListener('click', () => {
+      if (flipCardState.index > 0) {
+        flipCardState.index--;
+        renderFlipCard();
+        renderFlipCardPalette();
+      }
+    });
+
+    document.getElementById('fc-next-btn').addEventListener('click', () => {
+      if (flipCardState.index < flipCardState.deck.length - 1) {
+        flipCardState.index++;
+        renderFlipCard();
+        renderFlipCardPalette();
+      }
+    });
+
+    document.getElementById('fc-toggle-mastered-btn').addEventListener('click', () => {
+      const card = flipCardState.deck[flipCardState.index];
+      if (!card) return;
+      if (masteredCardIds.has(card.id)) {
+        masteredCardIds.delete(card.id);
+      } else {
+        masteredCardIds.add(card.id);
+      }
+      saveMasteredCards();
+      updateFlipCardMasteryUI();
+      renderFlipCard();
+      renderFlipCardPalette();
+    });
+
+    document.getElementById('fc-reset-mastery-btn').addEventListener('click', () => {
+      masteredCardIds.clear();
+      saveMasteredCards();
+      initFlipCards(fcModuleSelect.value);
+    });
+
+    fcModuleSelect.addEventListener('change', (e) => initFlipCards(e.target.value));
+    fcShuffleToggle.addEventListener('change', () => initFlipCards(fcModuleSelect.value));
+
+    document.addEventListener('keydown', (e) => {
+      if (document.getElementById('view-flipcards').classList.contains('hidden')) return;
+      if (e.target.tagName === 'SELECT' || e.target.tagName === 'INPUT') return;
+      if (e.code === 'Space') {
+        e.preventDefault();
+        toggleCardFlip();
+      } else if (e.key === 'ArrowRight') {
+        document.getElementById('fc-next-btn').click();
+      } else if (e.key === 'ArrowLeft') {
+        document.getElementById('fc-prev-btn').click();
+      }
+    });
+
+    // Modal CBT Exam Simulator (Setup -> Active -> Results)
+    const examState = {
+      durationMins: 30,
+      isUntimed: false,
+      questions: [],
+      currentIndex: 0,
+      userAnswers: {},
+      flaggedIds: new Set(),
+      timerId: null,
+      secondsLeft: 1800,
+      elapsedSeconds: 0,
+      isSubmitted: false,
+      reviewFilter: 'all'
+    };
+
+    const cbtSetupModal = document.getElementById('cbt-setup-modal');
+    const cbtActiveModal = document.getElementById('cbt-active-modal');
+    const cbtResultsModal = document.getElementById('cbt-results-modal');
+
+    const openCbtSetupModal = () => {
+      cbtResultsModal.classList.add('hidden');
+      cbtActiveModal.classList.add('hidden');
+      cbtSetupModal.classList.remove('hidden');
+    };
+
+    document.getElementById('top-launch-cbt-btn').addEventListener('click', openCbtSetupModal);
+    document.getElementById('hero-open-cbt-modal-btn').addEventListener('click', openCbtSetupModal);
+    document.getElementById('close-cbt-setup-btn').addEventListener('click', () => cbtSetupModal.classList.add('hidden'));
+
+    document.querySelectorAll('.exam-dur-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.exam-dur-btn').forEach((b) => {
+          b.className =
+            'exam-dur-btn p-3 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 text-slate-700 dark:text-slate-300 font-bold text-sm text-center transition cursor-pointer';
+          b.querySelector('div:last-child').className = 'text-[11px] font-medium text-slate-400';
+        });
+        btn.className =
+          'exam-dur-btn p-3 rounded-2xl border-2 border-brand-600 bg-brand-50 dark:bg-brand-950/70 text-brand-800 dark:text-brand-300 font-bold text-sm text-center transition cursor-pointer';
+        btn.querySelector('div:last-child').className = 'text-[11px] font-medium text-brand-600 dark:text-brand-400';
+        const mins = parseInt(btn.dataset.minutes, 10);
+        examState.durationMins = mins;
+        examState.isUntimed = mins === 0;
+      });
+    });
+
+    function formatClock(secs) {
+      const m = Math.floor(secs / 60);
+      const s = secs % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function launchTimedExam() {
+      if (examState.timerId) clearInterval(examState.timerId);
+
+      const shuffleQ = document.getElementById('exam-shuffle-q').checked;
+      const shuffleOpt = document.getElementById('exam-shuffle-opt').checked;
+
+      const ordered = shuffleQ ? shuffleList(QUESTION_BANK) : [...QUESTION_BANK];
+      examState.questions = ordered.map((q) => {
+        const indexedOpts = q.options.map((text, idx) => ({ text, isRight: idx === q.answer }));
+        const finalOpts = shuffleOpt ? shuffleList(indexedOpts) : indexedOpts;
+        const correctDisplayIdx = finalOpts.findIndex((o) => o.isRight);
+        return {
+          ...q,
+          displayOptions: finalOpts.map((o) => o.text),
+          correctDisplayIdx
+        };
+      });
+
+      examState.currentIndex = 0;
+      examState.userAnswers = {};
+      examState.flaggedIds = new Set();
+      examState.isSubmitted = false;
+      examState.elapsedSeconds = 0;
+      examState.secondsLeft = examState.isUntimed ? 0 : examState.durationMins * 60;
+
+      updateExamClockUI();
+      examState.timerId = setInterval(() => {
+        if (examState.isSubmitted) return;
+        examState.elapsedSeconds++;
+        if (examState.isUntimed) {
+          updateExamClockUI();
+          return;
+        }
+        examState.secondsLeft--;
+        updateExamClockUI();
+        if (examState.secondsLeft <= 0) {
+          clearInterval(examState.timerId);
+          document.getElementById('submit-confirm-modal').classList.add('hidden');
+          document.getElementById('mobile-grid-modal').classList.add('hidden');
+          gradeTimedExam();
+        }
+      }, 1000);
+
+      cbtSetupModal.classList.add('hidden');
+      cbtResultsModal.classList.add('hidden');
+      cbtActiveModal.classList.remove('hidden');
+
+      renderExamQuestion();
+      renderExamPalettes();
+      updateExamProgress();
+    }
+
+    document.getElementById('launch-exam-modal-btn').addEventListener('click', launchTimedExam);
+
+    function updateExamClockUI() {
+      const timerText = document.getElementById('exam-timer-text');
+      const timerBadge = document.getElementById('exam-timer-badge');
+
+      if (examState.isUntimed) {
+        timerText.textContent = `Elapsed ${formatClock(examState.elapsedSeconds)}`;
+        timerBadge.className =
+          'flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-brand-50 dark:bg-brand-950 border border-brand-200 dark:border-brand-800 text-brand-800 dark:text-brand-300 font-mono font-bold text-sm';
+        return;
+      }
+
+      timerText.textContent = formatClock(Math.max(0, examState.secondsLeft));
+
+      if (examState.secondsLeft <= 60) {
+        timerBadge.className =
+          'timer-urgent flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-rose-100 dark:bg-rose-950 border border-rose-300 dark:border-rose-800 text-rose-800 dark:text-rose-200 font-mono font-bold text-sm';
+      } else if (examState.secondsLeft <= 300) {
+        timerBadge.className =
+          'flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-amber-100 dark:bg-amber-950 border border-amber-300 dark:border-amber-800 text-amber-800 dark:text-amber-200 font-mono font-bold text-sm';
+      } else {
+        timerBadge.className =
+          'flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-brand-50 dark:bg-brand-950 border border-brand-200 dark:border-brand-800 text-brand-800 dark:text-brand-300 font-mono font-bold text-sm';
+      }
+    }
+
+    function renderExamQuestion() {
+      const total = examState.questions.length;
+      const q = examState.questions[examState.currentIndex];
+      const selectedIdx = examState.userAnswers[q.id];
+      const isFlagged = examState.flaggedIds.has(q.id);
+
+      document.getElementById('exam-q-badge').textContent = `Question ${examState.currentIndex + 1} of ${total}`;
+      document.getElementById('exam-sec-badge').textContent = `${q.module} • ${q.section}`;
+      document.getElementById('exam-question-text').textContent = q.question;
+
+      const flagBtn = document.getElementById('exam-flag-btn');
+      const flagText = document.getElementById('exam-flag-text');
+      if (isFlagged) {
+        flagBtn.className =
+          'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-amber-300 dark:border-amber-700 bg-amber-100 dark:bg-amber-950 text-amber-900 dark:text-amber-200 text-xs font-semibold transition cursor-pointer';
+        flagText.textContent = 'Flagged';
+      } else {
+        flagBtn.className =
+          'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-amber-50 text-slate-600 dark:text-slate-300 text-xs font-semibold transition cursor-pointer';
+        flagText.textContent = 'Flag for Review';
+      }
+
+      const container = document.getElementById('exam-options-container');
+      container.innerHTML = '';
+      q.displayOptions.forEach((optText, idx) => {
+        const isSelected = selectedIdx === idx;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.setAttribute('role', 'radio');
+        btn.setAttribute('aria-checked', isSelected ? 'true' : 'false');
+        btn.className = isSelected
+          ? 'w-full text-left p-4 rounded-2xl border-2 border-brand-600 bg-brand-50/80 dark:bg-brand-950/60 flex items-start gap-3.5 transition cursor-pointer'
+          : 'w-full text-left p-4 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/80 hover:border-brand-300 hover:bg-slate-50 flex items-start gap-3.5 transition cursor-pointer';
+
+        const badgeClass = isSelected
+          ? 'w-8 h-8 rounded-xl bg-brand-600 text-white font-bold text-sm flex items-center justify-center shrink-0 mt-0.5'
+          : 'w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-sm flex items-center justify-center shrink-0 mt-0.5';
+
+        btn.innerHTML = `
+          <span class="${badgeClass}">${OPTION_LETTERS[idx]}</span>
+          <span class="text-sm sm:text-base font-medium text-slate-800 dark:text-slate-100 leading-snug pt-1">${optText}</span>
+        `;
+        btn.addEventListener('click', () => {
+          examState.userAnswers[q.id] = idx;
+          renderExamQuestion();
+          renderExamPalettes();
+          updateExamProgress();
+        });
+        container.appendChild(btn);
+      });
+
+      document.getElementById('exam-prev-btn').disabled = examState.currentIndex === 0;
+      document.getElementById('exam-next-text').textContent =
+        examState.currentIndex === total - 1 ? 'Review & Submit' : 'Next';
+    }
+
+    function updateExamProgress() {
+      const total = examState.questions.length;
+      const done = Object.keys(examState.userAnswers).length;
+      document.getElementById('exam-answered-pill').textContent = `Answered: ${done} / ${total}`;
+      document.getElementById('exam-palette-count').textContent = `${done} / ${total}`;
+      document.getElementById('exam-progress-bar').style.width = `${Math.round((done / total) * 100)}%`;
+    }
+
+    function renderExamPalettes() {
+      ['exam-desktop-grid', 'exam-mobile-grid'].forEach((gridId) => {
+        const el = document.getElementById(gridId);
+        el.innerHTML = '';
+        examState.questions.forEach((q, idx) => {
+          const isCurrent = idx === examState.currentIndex;
+          const isAnswered = examState.userAnswers[q.id] !== undefined;
+          const isFlagged = examState.flaggedIds.has(q.id);
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.textContent = idx + 1;
+          let cls = 'h-9 rounded-xl font-bold text-xs flex items-center justify-center transition cursor-pointer ';
+          if (isCurrent) cls += 'bg-brand-600 text-white ring-2 ring-brand-300 dark:ring-brand-700';
+          else if (isFlagged) cls += 'bg-amber-400 text-slate-900';
+          else if (isAnswered) cls += 'bg-emerald-500 text-white';
+          else
+            cls +=
+              'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-200/70';
+
+          btn.className = cls;
+          btn.addEventListener('click', () => {
+            examState.currentIndex = idx;
+            renderExamQuestion();
+            renderExamPalettes();
+            document.getElementById('mobile-grid-modal').classList.add('hidden');
+          });
+          el.appendChild(btn);
+        });
+      });
+    }
+
+    document.getElementById('exam-flag-btn').addEventListener('click', () => {
+      const q = examState.questions[examState.currentIndex];
+      if (examState.flaggedIds.has(q.id)) examState.flaggedIds.delete(q.id);
+      else examState.flaggedIds.add(q.id);
+      renderExamQuestion();
+      renderExamPalettes();
+    });
+
+    document.getElementById('exam-clear-btn').addEventListener('click', () => {
+      const q = examState.questions[examState.currentIndex];
+      delete examState.userAnswers[q.id];
+      renderExamQuestion();
+      renderExamPalettes();
+      updateExamProgress();
+    });
+
+    document.getElementById('exam-prev-btn').addEventListener('click', () => {
+      if (examState.currentIndex > 0) {
+        examState.currentIndex--;
+        renderExamQuestion();
+        renderExamPalettes();
+      }
+    });
+
+    document.getElementById('exam-next-btn').addEventListener('click', () => {
+      if (examState.currentIndex < examState.questions.length - 1) {
+        examState.currentIndex++;
+        renderExamQuestion();
+        renderExamPalettes();
+      } else {
+        openExamSubmitModal();
+      }
+    });
+
+    document.getElementById('exam-mobile-grid-btn').addEventListener('click', () => {
+      renderExamPalettes();
+      document.getElementById('mobile-grid-modal').classList.remove('hidden');
+    });
+
+    document.getElementById('close-mobile-grid').addEventListener('click', () => {
+      document.getElementById('mobile-grid-modal').classList.add('hidden');
+    });
+
+    const submitConfirmModal = document.getElementById('submit-confirm-modal');
+    function openExamSubmitModal() {
+      const total = examState.questions.length;
+      const done = Object.keys(examState.userAnswers).length;
+      const unanswered = total - done;
+      const flagged = examState.flaggedIds.size;
+
+      document.getElementById('submit-summary-text').textContent = `You have answered ${done} out of ${total} questions.`;
+      const warn = document.getElementById('submit-warning-alert');
+      if (unanswered > 0 || flagged > 0) {
+        warn.textContent = `Warning: You have ${unanswered} unanswered and ${flagged} flagged question(s).`;
+        warn.classList.remove('hidden');
+      } else {
+        warn.classList.add('hidden');
+      }
+      submitConfirmModal.classList.remove('hidden');
+    }
+
+    document.getElementById('exam-open-submit-btn').addEventListener('click', openExamSubmitModal);
+    document.getElementById('cancel-submit-modal').addEventListener('click', () => submitConfirmModal.classList.add('hidden'));
+    document.getElementById('confirm-submit-modal').addEventListener('click', () => {
+      submitConfirmModal.classList.add('hidden');
+      gradeTimedExam();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (cbtActiveModal.classList.contains('hidden')) return;
+      if (!submitConfirmModal.classList.contains('hidden')) return;
+
+      const k = e.key.toLowerCase();
+      const q = examState.questions[examState.currentIndex];
+      if (['a', 'b', 'c', 'd', '1', '2', '3', '4'].includes(k)) {
+        const idx = { a: 0, '1': 0, b: 1, '2': 1, c: 2, '3': 2, d: 3, '4': 3 }[k];
+        examState.userAnswers[q.id] = idx;
+        renderExamQuestion();
+        renderExamPalettes();
+        updateExamProgress();
+      } else if (e.key === 'ArrowRight') {
+        document.getElementById('exam-next-btn').click();
+      } else if (e.key === 'ArrowLeft') {
+        document.getElementById('exam-prev-btn').click();
+      } else if (k === 'f') {
+        document.getElementById('exam-flag-btn').click();
+      }
+    });
+
+    function gradeTimedExam() {
+      examState.isSubmitted = true;
+      if (examState.timerId) clearInterval(examState.timerId);
+
+      const total = examState.questions.length;
+      let correct = 0;
+      let incorrect = 0;
+      let unanswered = 0;
+      const modStats = {
+        "Module 1": { label: "Module 1: Concept & Thinkers", total: 0, correct: 0 },
+        "Module 2": { label: "Module 2: Four Modes (OASP)", total: 0, correct: 0 },
+        "Module 3": { label: "Module 3: Science & Relevance", total: 0, correct: 0 },
+        "Module 4": { label: "Module 4: Metaphysics", total: 0, correct: 0 },
+        "Module 5": { label: "Module 5: Epistemology & Truth", total: 0, correct: 0 },
+        "Module 6": { label: "Module 6: Axiology & Morality", total: 0, correct: 0 }
+      };
+      const missedOriginals = [];
+
+      examState.questions.forEach((q) => {
+        if (!modStats[q.module]) modStats[q.module] = { label: q.module, total: 0, correct: 0 };
+        modStats[q.module].total++;
+
+        const chosen = examState.userAnswers[q.id];
+        if (chosen === undefined) {
+          unanswered++;
+          missedOriginals.push(QUESTION_BANK.find((orig) => orig.id === q.id));
+        } else if (chosen === q.correctDisplayIdx) {
+          correct++;
+          modStats[q.module].correct++;
+        } else {
+          incorrect++;
+          missedOriginals.push(QUESTION_BANK.find((orig) => orig.id === q.id));
+        }
+      });
+
+      const pct = Math.round((correct / total) * 100);
+      document.getElementById('exam-score-fraction').textContent = `${correct} / ${total}`;
+      document.getElementById('exam-score-pct').textContent = `${pct}%`;
+      document.getElementById('res-correct').textContent = correct;
+      document.getElementById('res-incorrect').textContent = incorrect;
+      document.getElementById('res-unanswered').textContent = unanswered;
+      document.getElementById('res-time').textContent = formatClock(examState.elapsedSeconds);
+
+      const gradeBadge = document.getElementById('exam-grade-badge');
+      const remark = document.getElementById('exam-result-remark');
+      if (pct >= 80) {
+        gradeBadge.textContent = 'Distinction (A)';
+        remark.textContent = 'Excellent mastery of GST 212! You are strongly prepared for your CBT exam.';
+      } else if (pct >= 70) {
+        gradeBadge.textContent = 'Very Good (B)';
+        remark.textContent = 'Strong score! Review the missed questions below to tighten your grasp.';
+      } else if (pct >= 50) {
+        gradeBadge.textContent = 'Pass (C/D)';
+        remark.textContent = 'Fair start. Revisit the Revision Notes and practice missed items in Study Mode.';
+      } else {
+        gradeBadge.textContent = 'Needs Further Revision';
+        remark.textContent = 'Review the 6 GST 212 Revision Modules and use Study Mode for instant explanations.';
+      }
+
+      const breakdownEl = document.getElementById('exam-module-breakdown');
+      breakdownEl.innerHTML = '';
+      Object.values(modStats).forEach((st) => {
+        const sPct = st.total > 0 ? Math.round((st.correct / st.total) * 100) : 0;
+        const card = document.createElement('div');
+        card.className = 'p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700';
+        card.innerHTML = `
+          <div class="text-xs font-bold text-slate-700 dark:text-slate-200 truncate">${st.label}</div>
+          <div class="mt-2 flex items-baseline justify-between">
+            <span class="text-lg font-extrabold text-slate-900 dark:text-white">${st.correct}/${st.total}</span>
+            <span class="text-xs font-bold text-brand-700 dark:text-brand-400">${sPct}%</span>
+          </div>
+          <div class="mt-2 w-full h-1.5 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
+            <div class="h-full bg-brand-600 rounded-full" style="width:${sPct}%"></div>
+          </div>
+        `;
+        breakdownEl.appendChild(card);
+      });
+
+      const practiceMissedStudyBtn = document.getElementById('exam-practice-missed-study-btn');
+      if (missedOriginals.length > 0) {
+        practiceMissedStudyBtn.classList.remove('hidden');
+        practiceMissedStudyBtn.textContent = `Practice ${missedOriginals.length} Missed in Study Mode`;
+        practiceMissedStudyBtn.onclick = () => {
+          cbtResultsModal.classList.add('hidden');
+          initStudyMode('all', missedOriginals);
+          switchView('study');
+        };
+      } else {
+        practiceMissedStudyBtn.classList.add('hidden');
+      }
+
+      examState.reviewFilter = 'all';
+      renderExamReviewList();
+
+      cbtActiveModal.classList.add('hidden');
+      cbtResultsModal.classList.remove('hidden');
+    }
+
+    document.querySelectorAll('.res-filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        examState.reviewFilter = btn.dataset.filter;
+        document.querySelectorAll('.res-filter-btn').forEach((b) => {
+          b.className =
+            b.dataset.filter === examState.reviewFilter
+              ? 'res-filter-btn px-3.5 py-1.5 rounded-xl bg-brand-600 text-white text-xs font-semibold cursor-pointer'
+              : 'res-filter-btn px-3.5 py-1.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold cursor-pointer';
+        });
+        renderExamReviewList();
+      });
+    });
+
+    function renderExamReviewList() {
+      const listEl = document.getElementById('exam-review-list');
+      listEl.innerHTML = '';
+
+      const items = examState.questions
+        .map((q, idx) => ({ q, idx }))
+        .filter(({ q }) => {
+          const chosen = examState.userAnswers[q.id];
+          const isCorrect = chosen === q.correctDisplayIdx;
+          if (examState.reviewFilter === 'correct') return isCorrect;
+          if (examState.reviewFilter === 'incorrect') return !isCorrect;
+          if (examState.reviewFilter === 'flagged') return examState.flaggedIds.has(q.id);
+          return true;
+        });
+
+      if (items.length === 0) {
+        listEl.innerHTML =
+          '<div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-8 text-center text-sm text-slate-500">No questions in this filter.</div>';
+        return;
+      }
+
+      items.forEach(({ q, idx }) => {
+        const chosen = examState.userAnswers[q.id];
+        const isCorrect = chosen === q.correctDisplayIdx;
+        const badge = isCorrect
+          ? '<span class="px-2.5 py-1 rounded-lg bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 text-xs font-bold">Correct</span>'
+          : chosen === undefined
+          ? '<span class="px-2.5 py-1 rounded-lg bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-bold">Unanswered</span>'
+          : '<span class="px-2.5 py-1 rounded-lg bg-rose-100 dark:bg-rose-950 text-rose-800 dark:text-rose-300 text-xs font-bold">Incorrect</span>';
+
+        const optsHtml = q.displayOptions
+          .map((optText, oIdx) => {
+            const isRight = oIdx === q.correctDisplayIdx;
+            const isUser = oIdx === chosen;
+            let rowCls = 'p-3 rounded-xl border text-sm flex items-start gap-3 ';
+            let tag = '';
+            if (isRight) {
+              rowCls +=
+                'bg-emerald-50 dark:bg-emerald-950/60 border-emerald-400 dark:border-emerald-700 text-emerald-950 dark:text-emerald-100 font-semibold';
+              tag = '<span class="ml-auto text-[11px] font-bold uppercase text-emerald-700 dark:text-emerald-300 shrink-0">Correct</span>';
+            } else if (isUser) {
+              rowCls +=
+                'bg-rose-50 dark:bg-rose-950/60 border-rose-300 dark:border-rose-800 text-rose-950 dark:text-rose-100 font-medium';
+              tag = '<span class="ml-auto text-[11px] font-bold uppercase text-rose-700 dark:text-rose-300 shrink-0">Your Choice</span>';
+            } else {
+              rowCls +=
+                'bg-white dark:bg-slate-800/60 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300';
+            }
+            return `<div class="${rowCls}"><span class="font-bold">${OPTION_LETTERS[oIdx]}.</span><span>${optText}</span>${tag}</div>`;
+          })
+          .join('');
+
+        const card = document.createElement('div');
+        card.className = 'bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/90 dark:border-slate-800 p-5 sm:p-6 space-y-4 shadow-xs';
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-brand-50 dark:bg-brand-950 text-brand-700 dark:text-brand-300 text-xs font-bold">Q${idx + 1}</span>
+              <span class="text-xs font-medium text-slate-500 dark:text-slate-400">${q.module} • ${q.section}</span>
+            </div>
+            ${badge}
+          </div>
+          <p class="font-bold text-slate-900 dark:text-white text-base">${q.question}</p>
+          <div class="space-y-2">${optsHtml}</div>
+          <div class="p-3.5 rounded-2xl bg-brand-50/70 dark:bg-brand-950/50 border border-brand-100 dark:border-brand-900 text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+            <span class="font-bold text-brand-800 dark:text-brand-300">Explanation: </span>${q.explanation}
+          </div>
+        `;
+        listEl.appendChild(card);
+      });
+    }
+
+    document.getElementById('close-cbt-results-btn').addEventListener('click', () => cbtResultsModal.classList.add('hidden'));
+    document.getElementById('exam-retake-btn').addEventListener('click', launchTimedExam);
+    document.getElementById('exam-new-setup-btn').addEventListener('click', openCbtSetupModal);
+
+    switchView('notes');
+  </script>
+
+  <footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 py-4 px-4 sm:px-6 text-xs text-slate-500 dark:text-slate-400">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
+      <span>GST 212: Philosophy, Logic &amp; Human Existence &mdash; Study Notes, 28 Flip Cards, 42-Question CBT Modal &amp; 8 Notebook Scans</span>
+      <span class="font-bold text-slate-800 dark:text-slate-200">Learning Architect: Archangelstr</span>
+    </div>
+  </footer>
+</body>
+</html>
