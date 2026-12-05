@@ -1,0 +1,3025 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EDU 202: Foundations of Education II — Revision, Bank Notes &amp; 70-Q CBT Hub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              200: '#c7d2fe',
+              300: '#a5b4fc',
+              400: '#818cf8',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              800: '#3730a3',
+              900: '#312e81',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    .dark ::-webkit-scrollbar-thumb { background: #475569; }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-reveal { animation: fadeSlideUp 0.2s ease-out forwards; }
+
+    @keyframes pulseUrgent {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.65; }
+    }
+    .timer-urgent { animation: pulseUrgent 1s infinite; }
+
+    mark.search-hl {
+      background-color: #fde047;
+      color: #0f172a;
+      padding: 0 3px;
+      border-radius: 4px;
+      font-weight: 700;
+    }
+
+    /* 3D Flip Card Utility */
+    .perspective-1000 { perspective: 1000px; }
+    .preserve-3d { transform-style: preserve-3d; transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+    .backface-hidden { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+    .rotate-y-180 { transform: rotateY(180deg); }
+  </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 font-sans antialiased min-h-screen flex flex-col selection:bg-brand-200 selection:text-brand-950 transition-colors duration-200">
+
+  <!-- ===================================================================== -->
+  <!-- TOP NAVIGATION BAR                                                    -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800 shadow-2xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-4">
+      <!-- Brand Identity -->
+      <button type="button" data-tab="notes" class="tab-trigger flex items-center gap-3 text-left group cursor-pointer focus:outline-none min-w-0">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-brand-700 to-brand-500 text-white flex items-center justify-center shrink-0 shadow-sm group-hover:scale-105 transition">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+            <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="text-sm sm:text-base font-extrabold tracking-tight truncate">
+            EDU 202 — Foundations of Education II
+          </div>
+          <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400 hidden md:block truncate">
+            2 Units • Sociology of Education, Culture &amp; Socialization (70 CBT Qs)
+          </div>
+        </div>
+      </button>
+
+      <!-- 3 Primary Tabs + Quick CBT Modal Launcher + Theme Toggle -->
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <nav aria-label="Main Navigation" class="flex items-center gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-2xl border border-slate-200/80 dark:border-slate-700">
+          <button type="button" data-tab="notes" class="nav-tab px-2.5 sm:px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer flex items-center gap-1.5">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+            </svg>
+            <span class="hidden sm:inline">Revise &amp; Bank Notes</span>
+            <span class="sm:hidden">Notes</span>
+          </button>
+
+          <button type="button" data-tab="study" class="nav-tab px-2.5 sm:px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer flex items-center gap-1.5">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 18h6"/>
+              <path d="M10 22h4"/>
+              <path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/>
+            </svg>
+            <span>Study Mode</span>
+          </button>
+
+          <button type="button" data-tab="exam" class="nav-tab px-2.5 sm:px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer flex items-center gap-1.5">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12 6 12 12 16 14"/>
+            </svg>
+            <span>CBT Exam</span>
+          </button>
+        </nav>
+
+        <!-- Quick CBT Modal Launcher -->
+        <button type="button" id="open-cbt-launcher-btn" class="hidden md:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold shadow-2xs transition cursor-pointer">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="5 3 19 12 5 21 5 3"/>
+          </svg>
+          <span>CBT Modal</span>
+        </button>
+
+        <!-- Dark / Light Theme Toggle -->
+        <button type="button" id="theme-toggle-btn" aria-label="Toggle dark or light theme" class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition cursor-pointer">
+          <svg class="w-4 h-4 block dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <svg class="w-4 h-4 hidden dark:block text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"/>
+            <line x1="12" y1="1" x2="12" y2="3"/>
+            <line x1="12" y1="21" x2="12" y2="23"/>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+            <line x1="1" y1="12" x2="3" y2="12"/>
+            <line x1="21" y1="12" x2="23" y2="12"/>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- TAB 1: REVISE & BANK NOTES (3 CORE SECTIONS + 24 FLASHCARDS)          -->
+  <!-- ===================================================================== -->
+  <main id="tab-notes" class="tab-panel flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+    <!-- Hero Banner -->
+    <div class="bg-gradient-to-br from-brand-800 via-brand-700 to-indigo-600 rounded-3xl p-6 sm:p-8 text-white shadow-lg shadow-brand-900/15">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div class="max-w-2xl space-y-2.5">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-xs font-bold uppercase tracking-wider">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+            </svg>
+            <span>EDU 202 (2 Units) • 3 Core Lecture Sections • 24 Flashcards • 70 CBT Qs</span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+            EDU 202 Lecture Notes, Bank Cards &amp; Instant CBT Practice
+          </h1>
+          <p class="text-brand-100 text-xs sm:text-sm leading-relaxed">
+            Master all three sections of your EDU 202 course notes—<strong>Section 1: Sociology and Sociology of Education</strong>, <strong>Section 2: Culture</strong>, and <strong>Section 3: Socialization</strong>—complete with searchable Exam Bank Notes, 3D-flip flashcards, Instant-Feedback Study Mode, and the Timed CBT Exam Modal.
+          </p>
+        </div>
+
+        <!-- Study Readiness Box -->
+        <div class="bg-white/10 backdrop-blur-xs border border-white/20 rounded-2xl p-4 sm:p-5 lg:w-80 shrink-0 space-y-3">
+          <div class="flex items-center justify-between text-xs font-bold">
+            <span class="uppercase tracking-wider text-brand-100">Revision Progress</span>
+            <span id="readiness-label">0% (0/3 Sections)</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-white/20 overflow-hidden">
+            <div id="readiness-bar" class="h-full bg-emerald-400 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+          <div class="grid grid-cols-2 gap-2 pt-1">
+            <button type="button" data-tab="study" class="tab-trigger py-2.5 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs text-center transition cursor-pointer">
+              Study Mode (70 Qs)
+            </button>
+            <button type="button" id="hero-cbt-modal-btn" class="py-2.5 px-3 rounded-xl bg-white hover:bg-brand-50 text-brand-900 font-bold text-xs text-center transition cursor-pointer">
+              Launch CBT Modal
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Search & Section Filter Controls -->
+    <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 space-y-4 shadow-2xs">
+      <div class="relative">
+        <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <input
+          type="text"
+          id="notes-search-input"
+          placeholder="Search scholars, definitions, norms, or bank notes (e.g., Comte, Durkheim, Daramola, Kobiowu, Parsons, Edward, taboos)..."
+          class="w-full pl-10 pr-10 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:bg-white dark:focus:bg-slate-900 focus:border-brand-500 focus:outline-none text-xs sm:text-sm transition"
+        />
+        <button type="button" id="clear-search-btn" aria-label="Clear search" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 cursor-pointer">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 pt-1 border-t border-slate-100 dark:border-slate-800" id="section-filter-tabs"></div>
+    </div>
+
+    <!-- Filterable Exam Bank Notes / Rapid Revision Cards -->
+    <section class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-7 space-y-4 shadow-2xs">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-4 border-b border-slate-100 dark:border-slate-800">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-xl bg-brand-100 dark:bg-brand-950 text-brand-700 dark:text-brand-300 flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+            </svg>
+          </div>
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold">Exam Bank Notes &amp; Rapid Revision Cards</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Bookmark high-yield items or copy quick definitions for exam prep</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-1.5" id="bank-category-tabs"></div>
+      </div>
+
+      <div id="bank-notes-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+    </section>
+
+    <!-- Structured Reading Notes for All 3 Core Sections -->
+    <div id="sections-notes-container" class="space-y-6"></div>
+
+    <!-- Interactive 3D-Flip Active Recall Flashcards (24 Cards) -->
+    <section class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-7 space-y-5 shadow-2xs">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-4 border-b border-slate-100 dark:border-slate-800">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400">Active Recall Deck</span>
+          <h2 class="text-lg sm:text-xl font-extrabold">24 Interactive 3D-Flip Flashcards</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400" id="flashcards-stats-label">0 of 24 cards marked as Known</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5" id="flashcard-filter-tabs"></div>
+      </div>
+
+      <div id="flashcards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- TAB 2: INSTANT-FEEDBACK STUDY MODE (70 QUESTIONS)                     -->
+  <!-- ===================================================================== -->
+  <section id="tab-study" class="tab-panel hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-5">
+    <!-- Top Study Controls & Live Counters -->
+    <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 shadow-2xs">
+      <div class="flex flex-wrap items-center gap-2.5">
+        <span class="px-3 py-1.5 rounded-xl bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 text-xs font-extrabold uppercase tracking-wider">
+          Instant-Feedback Study Mode
+        </span>
+
+        <select id="study-section-select" aria-label="Filter study questions by section" class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs sm:text-sm font-semibold focus:outline-none focus:border-brand-500 cursor-pointer">
+          <option value="all">All 70 Questions (Full Bank)</option>
+          <option value="sociology">Section 1: Sociology &amp; Sociology of Education (Q1–Q24)</option>
+          <option value="culture">Section 2: Culture (Q25–Q47)</option>
+          <option value="socialization">Section 3: Socialization (Q48–Q70)</option>
+          <option value="missed">Missed Questions Only</option>
+        </select>
+
+        <label class="inline-flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold cursor-pointer select-none">
+          <input type="checkbox" id="study-shuffle-checkbox" class="rounded accent-brand-600 cursor-pointer" />
+          <span>Shuffle Deck</span>
+        </label>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 text-xs font-bold">
+        <span id="study-streak-badge" class="px-3 py-1.5 rounded-xl bg-brand-50 dark:bg-brand-950/70 border border-brand-200 dark:border-brand-800 text-brand-700 dark:text-brand-300">
+          Streak: 0
+        </span>
+        <span id="study-correct-badge" class="px-3 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/70 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300">
+          0 Correct
+        </span>
+        <span id="study-missed-badge" class="px-3 py-1.5 rounded-xl bg-rose-50 dark:bg-rose-950/70 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300">
+          0 Missed
+        </span>
+        <span id="study-accuracy-badge" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+          Accuracy: 0%
+        </span>
+        <button type="button" id="study-reset-btn" class="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition cursor-pointer">
+          Reset
+        </button>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- Question & Immediate Explanation Card -->
+      <div class="lg:col-span-8">
+        <div id="study-question-card" class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-8 space-y-6 shadow-2xs">
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span id="study-q-counter" class="px-3 py-1 rounded-xl bg-brand-600 text-white text-xs sm:text-sm font-bold">
+                Question 1 of 70
+              </span>
+              <span id="study-q-section" class="px-3 py-1 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-semibold">
+                Section 1: Sociology and Sociology of Education
+              </span>
+            </div>
+            <div class="w-full h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+              <div id="study-progress-bar" class="h-full bg-emerald-500 transition-all duration-300" style="width: 2%"></div>
+            </div>
+          </div>
+
+          <h2 id="study-question-prompt" class="text-lg sm:text-xl font-bold leading-relaxed">
+            Loading question...
+          </h2>
+
+          <div id="study-options-list" class="space-y-3"></div>
+
+          <!-- Immediate Grading & Note Reference Box -->
+          <div id="study-explanation-panel" class="hidden animate-reveal rounded-2xl p-4 sm:p-5 border space-y-2.5">
+            <div id="study-explanation-title" class="flex items-center gap-2 font-bold text-sm sm:text-base"></div>
+            <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+              <strong class="text-slate-900 dark:text-white">Why This Is Correct (Note Reference): </strong>
+              <span id="study-explanation-body"></span>
+            </p>
+            <div class="pt-2 border-t border-slate-200/70 dark:border-slate-700/70 flex flex-wrap items-center justify-between gap-2 text-xs font-semibold">
+              <span id="study-explanation-source" class="text-slate-500 dark:text-slate-400">EDU 202 Lecture Notes</span>
+              <button type="button" id="study-open-section-note-btn" class="text-brand-600 dark:text-brand-400 hover:underline font-bold cursor-pointer">
+                Review Section Notes →
+              </button>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
+            <button type="button" id="study-prev-btn" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 disabled:opacity-40 disabled:pointer-events-none text-xs sm:text-sm font-semibold transition cursor-pointer">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="15 18 9 12 15 6"/>
+              </svg>
+              <span>Previous</span>
+            </button>
+
+            <span class="text-xs text-slate-400 hidden sm:inline">
+              Select any option (or press <kbd class="font-mono">A–D</kbd>) for instant answer &amp; explanation
+            </span>
+
+            <button type="button" id="study-next-btn" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-bold shadow-2xs transition cursor-pointer">
+              <span id="study-next-label">Next Question</span>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 18 15 12 9 6"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Study Deck Summary Card -->
+        <div id="study-summary-card" class="hidden bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-8 text-center space-y-5 shadow-2xs">
+          <div class="w-14 h-14 rounded-2xl bg-emerald-100 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 mx-auto flex items-center justify-center">
+            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+              <polyline points="22 4 12 14.01 9 11.01"/>
+            </svg>
+          </div>
+          <div>
+            <h2 class="text-2xl font-extrabold">Study Deck Session Complete!</h2>
+            <p id="study-summary-text" class="mt-1 text-sm text-slate-600 dark:text-slate-300"></p>
+          </div>
+          <div class="flex flex-wrap justify-center gap-3">
+            <button type="button" id="study-retry-missed-btn" class="hidden px-5 py-3 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-bold transition cursor-pointer">
+              Retry Missed Questions Only
+            </button>
+            <button type="button" id="study-restart-btn" class="px-5 py-3 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-bold transition cursor-pointer">
+              Practice Full Deck Again
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1-70 Question Navigator Palette -->
+      <aside class="lg:col-span-4 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sticky top-20 space-y-3 shadow-2xs">
+        <div class="flex items-center justify-between">
+          <h3 class="font-bold text-sm">Question Navigator (1–70)</h3>
+          <span id="study-palette-status" class="text-xs font-semibold text-slate-500 dark:text-slate-400">0 / 70</span>
+        </div>
+        <div class="grid grid-cols-2 gap-2 text-[11px] font-medium text-slate-600 dark:text-slate-400 pb-3 border-b border-slate-100 dark:border-slate-800">
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-brand-600"></span>Current</span>
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-500"></span>Correct</span>
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-rose-500"></span>Missed</span>
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-200 dark:bg-slate-700"></span>Unanswered</span>
+        </div>
+        <div id="study-palette-grid" class="grid grid-cols-5 sm:grid-cols-7 lg:grid-cols-5 gap-2 max-h-[420px] overflow-y-auto pr-1"></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- TAB 3: TIMED CBT EXAM SIMULATOR & RESULTS REPORT                      -->
+  <!-- ===================================================================== -->
+  <section id="tab-exam" class="tab-panel hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+    <!-- Inline Exam Configurator -->
+    <div id="exam-config-panel" class="max-w-2xl mx-auto bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
+      <div class="bg-gradient-to-r from-brand-800 via-brand-700 to-indigo-600 p-6 sm:p-8 text-white">
+        <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-xs font-bold uppercase tracking-wider mb-2.5">
+          Immersive CBT Exam Simulator
+        </span>
+        <h1 class="text-2xl sm:text-3xl font-extrabold">EDU 202 Timed CBT Examination</h1>
+        <p class="mt-1.5 text-brand-100 text-xs sm:text-sm">
+          Configure your exam length, time limit, and shuffle settings. Launches inside a distraction-free CBT Exam Modal with live countdown, flag-for-review, and detailed post-exam diagnostics.
+        </p>
+      </div>
+
+      <div class="p-6 sm:p-8 space-y-6">
+        <!-- Exam Length -->
+        <div>
+          <label class="block text-sm font-bold mb-2.5">Number of Questions</label>
+          <div class="grid grid-cols-3 gap-2.5" id="exam-count-options">
+            <button type="button" data-qcount="70" class="exam-count-btn p-3 rounded-2xl border-2 border-brand-600 bg-brand-50 dark:bg-brand-950/60 text-brand-800 dark:text-brand-300 font-extrabold text-sm text-center transition cursor-pointer">
+              <div>70 Questions</div>
+              <div class="text-[11px] font-medium opacity-80">Full Bank</div>
+            </button>
+            <button type="button" data-qcount="50" class="exam-count-btn p-3 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-bold text-sm text-center transition cursor-pointer">
+              <div>50 Questions</div>
+              <div class="text-[11px] font-medium opacity-75">Standard Exam</div>
+            </button>
+            <button type="button" data-qcount="30" class="exam-count-btn p-3 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-bold text-sm text-center transition cursor-pointer">
+              <div>30 Questions</div>
+              <div class="text-[11px] font-medium opacity-75">Quick Test</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Exam Timer -->
+        <div>
+          <label class="block text-sm font-bold mb-2.5">Timer Setting</label>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" id="exam-time-options">
+            <button type="button" data-mins="45" class="exam-time-btn p-3 rounded-2xl border-2 border-brand-600 bg-brand-50 dark:bg-brand-950/60 text-brand-800 dark:text-brand-300 font-extrabold text-sm text-center transition cursor-pointer">
+              <div>45 Mins</div>
+              <div class="text-[11px] font-medium opacity-80">Full Exam</div>
+            </button>
+            <button type="button" data-mins="30" class="exam-time-btn p-3 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-bold text-sm text-center transition cursor-pointer">
+              <div>30 Mins</div>
+              <div class="text-[11px] font-medium opacity-75">Moderate</div>
+            </button>
+            <button type="button" data-mins="20" class="exam-time-btn p-3 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-bold text-sm text-center transition cursor-pointer">
+              <div>20 Mins</div>
+              <div class="text-[11px] font-medium opacity-75">Sprint</div>
+            </button>
+            <button type="button" data-mins="0" class="exam-time-btn p-3 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-bold text-sm text-center transition cursor-pointer">
+              <div>Untimed</div>
+              <div class="text-[11px] font-medium opacity-75">No Clock</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Shuffle Options -->
+        <div class="bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700 rounded-2xl p-4 space-y-3">
+          <label class="flex items-center justify-between cursor-pointer select-none">
+            <div>
+              <div class="text-sm font-semibold">Shuffle Question Order</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400">Randomize question sequence</div>
+            </div>
+            <input type="checkbox" id="exam-shuffle-q" checked class="w-5 h-5 rounded accent-brand-600 cursor-pointer" />
+          </label>
+          <div class="border-t border-slate-200/70 dark:border-slate-700"></div>
+          <label class="flex items-center justify-between cursor-pointer select-none">
+            <div>
+              <div class="text-sm font-semibold">Shuffle Options (A–D)</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400">Randomize answer choices inside each question</div>
+            </div>
+            <input type="checkbox" id="exam-shuffle-opt" checked class="w-5 h-5 rounded accent-brand-600 cursor-pointer" />
+          </label>
+        </div>
+
+        <div class="text-xs text-slate-600 dark:text-slate-300 bg-brand-50/70 dark:bg-brand-950/45 border border-brand-100 dark:border-brand-900 rounded-2xl px-4 py-3 flex flex-wrap gap-x-4 gap-y-1">
+          <span class="font-bold text-brand-700 dark:text-brand-400">Keyboard Shortcuts:</span>
+          <span><kbd class="font-mono font-bold">A–D</kbd> Select</span>
+          <span><kbd class="font-mono font-bold">← / →</kbd> Prev / Next</span>
+          <span><kbd class="font-mono font-bold">F</kbd> Flag Question</span>
+        </div>
+
+        <button type="button" id="start-cbt-exam-btn" class="w-full py-4 px-6 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-base shadow-lg shadow-brand-600/20 flex items-center justify-center gap-2 transition cursor-pointer">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="5 3 19 12 5 21 5 3"/>
+          </svg>
+          <span>Launch CBT Exam Modal</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Post-Exam Results Report (Visible after submitting an exam) -->
+    <div id="exam-results-panel" class="hidden max-w-5xl mx-auto space-y-6">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-2xs">
+        <div class="bg-gradient-to-r from-brand-800 via-brand-700 to-indigo-600 p-6 sm:p-8 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+          <div>
+            <span id="exam-grade-badge" class="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-bold uppercase tracking-wider mb-2">
+              Exam Completed
+            </span>
+            <h1 class="text-2xl sm:text-3xl font-extrabold">EDU 202 CBT Performance Report</h1>
+            <p id="exam-grade-remark" class="mt-1 text-brand-100 text-xs sm:text-sm">
+              Review your section mastery and note-backed explanations below.
+            </p>
+          </div>
+          <div class="bg-white/15 border border-white/20 rounded-2xl px-6 py-4 text-center shrink-0">
+            <div id="exam-score-fraction" class="text-3xl sm:text-4xl font-extrabold">0 / 70</div>
+            <div id="exam-score-pct" class="text-sm font-semibold text-brand-100">0%</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-slate-100 dark:divide-slate-800 bg-slate-50/70 dark:bg-slate-800/50">
+          <div class="p-4 text-center">
+            <div class="text-xs text-slate-500">Correct</div>
+            <div id="res-correct-count" class="mt-1 text-lg font-extrabold text-emerald-600 dark:text-emerald-400">0</div>
+          </div>
+          <div class="p-4 text-center">
+            <div class="text-xs text-slate-500">Incorrect</div>
+            <div id="res-incorrect-count" class="mt-1 text-lg font-extrabold text-rose-600 dark:text-rose-400">0</div>
+          </div>
+          <div class="p-4 text-center">
+            <div class="text-xs text-slate-500">Unanswered</div>
+            <div id="res-unanswered-count" class="mt-1 text-lg font-extrabold">0</div>
+          </div>
+          <div class="p-4 text-center">
+            <div class="text-xs text-slate-500">Time Used</div>
+            <div id="res-time-used" class="mt-1 text-lg font-extrabold text-brand-600 dark:text-brand-400">00:00</div>
+          </div>
+        </div>
+
+        <div class="p-6 border-t border-slate-100 dark:border-slate-800 space-y-3">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            Section-by-Section Mastery Breakdown
+          </h2>
+          <div id="exam-section-breakdown" class="grid grid-cols-1 md:grid-cols-3 gap-3.5"></div>
+        </div>
+
+        <div class="px-6 py-4 bg-slate-50 dark:bg-slate-800/60 border-t border-slate-200/80 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap gap-2.5">
+            <button type="button" id="exam-retake-btn" class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-bold cursor-pointer">
+              Retake CBT Exam
+            </button>
+            <button type="button" id="exam-send-missed-btn" class="hidden px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold cursor-pointer">
+              Send Missed Questions to Study Mode
+            </button>
+          </div>
+          <button type="button" id="exam-back-setup-btn" class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs sm:text-sm font-semibold cursor-pointer">
+            New Exam Settings
+          </button>
+        </div>
+      </div>
+
+      <!-- Detailed Review List -->
+      <div class="space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h2 class="text-lg font-extrabold">Question-by-Question Review &amp; Explanations</h2>
+          <div class="flex flex-wrap gap-2" id="exam-review-filter-bar">
+            <button type="button" data-rfilter="all" class="res-filter-btn px-3.5 py-1.5 rounded-xl bg-brand-600 text-white text-xs font-bold cursor-pointer">All</button>
+            <button type="button" data-rfilter="correct" class="res-filter-btn px-3.5 py-1.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-bold cursor-pointer">Correct</button>
+            <button type="button" data-rfilter="incorrect" class="res-filter-btn px-3.5 py-1.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-bold cursor-pointer">Missed</button>
+            <button type="button" data-rfilter="flagged" class="res-filter-btn px-3.5 py-1.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-bold cursor-pointer">Flagged</button>
+          </div>
+        </div>
+        <div id="exam-review-items" class="space-y-4"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- IMMERSIVE CBT EXAM MODAL OVERLAY                                      -->
+  <!-- ===================================================================== -->
+  <div id="cbt-exam-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-xs flex flex-col overflow-y-auto">
+    <!-- Modal Header Bar -->
+    <div class="sticky top-0 z-10 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-4 sm:px-6 py-3">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <span class="px-3 py-1 rounded-xl bg-brand-600 text-white text-xs font-extrabold">EDU 202 CBT</span>
+          <span id="modal-answered-counter" class="px-3 py-1 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">
+            Answered: 0 / 70
+          </span>
+        </div>
+
+        <div class="flex items-center gap-2.5">
+          <div id="modal-timer-box" class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-brand-50 dark:bg-brand-950 border border-brand-200 dark:border-brand-800 text-brand-800 dark:text-brand-300 font-mono font-bold text-sm">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+            </svg>
+            <span id="modal-timer-text">45:00</span>
+          </div>
+
+          <button type="button" id="modal-submit-exam-btn" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-2xs transition cursor-pointer">
+            Submit Exam
+          </button>
+
+          <button type="button" id="modal-minimize-btn" title="Exit modal back to setup" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 cursor-pointer">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal Exam Workspace -->
+    <div class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <div class="lg:col-span-8 space-y-4">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-8 space-y-6 shadow-lg">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100 dark:border-slate-800">
+            <div class="flex items-center gap-2">
+              <span id="modal-q-badge" class="px-3 py-1 rounded-xl bg-brand-600 text-white text-xs sm:text-sm font-bold">
+                Question 1 of 70
+              </span>
+              <span id="modal-q-section" class="px-3 py-1 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-semibold text-slate-600 dark:text-slate-300">
+                Section 1
+              </span>
+            </div>
+
+            <button type="button" id="modal-flag-btn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-semibold transition cursor-pointer">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/>
+              </svg>
+              <span id="modal-flag-text">Flag for Review</span>
+            </button>
+          </div>
+
+          <h2 id="modal-q-prompt" class="text-lg sm:text-xl font-bold leading-relaxed">Loading...</h2>
+
+          <div id="modal-options-list" class="space-y-3"></div>
+
+          <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
+            <button type="button" id="modal-prev-btn" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 disabled:opacity-40 disabled:pointer-events-none text-xs sm:text-sm font-semibold cursor-pointer">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="15 18 9 12 15 6"/>
+              </svg>
+              <span>Previous</span>
+            </button>
+
+            <button type="button" id="modal-clear-btn" class="px-3 py-2 rounded-xl text-xs font-semibold text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">
+              Clear Choice
+            </button>
+
+            <button type="button" id="modal-next-btn" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-bold cursor-pointer">
+              <span id="modal-next-label">Next</span>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 18 15 12 9 6"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Question Palette -->
+      <aside class="lg:col-span-4 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 space-y-3 shadow-lg">
+        <div class="flex items-center justify-between">
+          <h3 class="font-bold text-sm">Exam Palette</h3>
+          <span id="modal-palette-status" class="text-xs font-semibold text-slate-500">0 / 70</span>
+        </div>
+        <div class="grid grid-cols-2 gap-2 text-[11px] font-medium text-slate-600 dark:text-slate-400 pb-3 border-b border-slate-100 dark:border-slate-800">
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-brand-600"></span>Current</span>
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-500"></span>Answered</span>
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-400"></span>Flagged</span>
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-200 dark:bg-slate-700"></span>Unanswered</span>
+        </div>
+        <div id="modal-palette-grid" class="grid grid-cols-5 sm:grid-cols-7 lg:grid-cols-5 gap-2 max-h-[380px] overflow-y-auto pr-1"></div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- SUBMIT CONFIRMATION DIALOG                                            -->
+  <!-- ===================================================================== -->
+  <div id="confirm-submit-dialog" class="hidden fixed inset-0 z-[60] bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-3xl border border-slate-200 dark:border-slate-800 p-6 text-center space-y-4 shadow-2xl">
+      <div class="w-12 h-12 rounded-2xl bg-amber-100 dark:bg-amber-950 text-amber-600 dark:text-amber-400 mx-auto flex items-center justify-center">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+          <line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+        </svg>
+      </div>
+      <h3 class="text-xl font-extrabold">Submit EDU 202 CBT Exam?</h3>
+      <p id="confirm-submit-summary" class="text-sm text-slate-600 dark:text-slate-300"></p>
+      <div id="confirm-submit-warning" class="hidden p-3 rounded-xl bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-800 text-xs font-semibold text-amber-800 dark:text-amber-200"></div>
+      <div class="grid grid-cols-2 gap-3 pt-2">
+        <button type="button" id="cancel-submit-btn" class="py-3 px-4 rounded-xl border border-slate-200 dark:border-slate-700 font-semibold text-sm cursor-pointer">
+          Keep Checking
+        </button>
+        <button type="button" id="final-submit-btn" class="py-3 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm cursor-pointer">
+          Submit Now
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast-banner" class="hidden fixed bottom-5 right-5 z-[70] px-4 py-2.5 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-bold shadow-lg"></div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION DATA & VANILLA JAVASCRIPT LOGIC                           -->
+  <!-- ===================================================================== -->
+  <script>
+    // =========================================================================
+    // 1. THREE CORE LECTURE SECTIONS (ACCURATE TO EDU 202 NOTES)
+    // =========================================================================
+    const LECTURE_SECTIONS = [
+      {
+        id: 'sociology',
+        badge: 'Section 1 of 3',
+        title: 'Sociology and Sociology of Education',
+        questionRange: 'Questions 1–24',
+        summary:
+          'Early 19th-century origins after industrialization, modernization, and post-modernization; Auguste Comte, Herbert Spencer, Émile Durkheim, Ross & Haag, Akubukwe, Daramola\'s 6 institutions, Muhammad-Baba & Abubakar; concept of education (Educare, Sharma, Mahuta); Sociology of Education vs. Educational Sociology; scope (hidden curriculum & 6 issues); and 10 relevance points to teachers.',
+        subtopics: [
+          {
+            heading: 'Origin, Etymology & Definitions of Sociology',
+            bullets: [
+              '<strong>Early 19th-Century Emergence:</strong> Sociology evolved as a new academic discipline in the <strong>early 19th century</strong> when urgent solutions were needed for emergent social problems growing rapidly from <strong>industrialization, modernization, and post-modernization</strong>, considering the need to analyze social-political matters sociologically.',
+              '<strong>Etymology & Auguste Comte (1798–1857):</strong> Derived from two words: <em>Socio</em> (meaning <em>society</em>) and <em>logy</em> (meaning <em>science</em>), put together by <strong>Auguste Comte</strong> to mean the <em>science of the society</em>.',
+              '<strong>Herbert Spencer (1820–1903):</strong> Developed his own scientific studies of society and referred to them as Sociology, helping make <em>Sociology</em> the permanent name for the science of society.',
+              '<strong>Émile Durkheim (1858–1917):</strong> Defined sociology as <em>the science of social institutions</em>.',
+              '<strong>Ross & Haag (1961):</strong> Defined sociology as the study of the formation and transformation of groups and the relationships of groups and group members with one another, noting that where there are groups, there are tendencies for <strong>participation, cohesion, and conflict</strong>.',
+              '<strong>Akubukwe (1997) & Social Facts:</strong> Defined sociology as the study of human groups, social relationships, and social institutions—and as the scientific study of patterns of human social life in groups. It investigates nearly all aspects of human social behavior, causes and consequences of human relationships, factual reasons why people behave as they do, and social facts across economy, education, legal, security, politics, medical, religion, family, technology, and sports.',
+              '<strong>Structure of Society & Six Major Institutions (Daramola, 2006):</strong> Within social sub-systems, both structural aspects and social relationships are examined. The structure of society (recurring patterns of behavior and ordered interrelationships to achieve people\'s needs) is represented by six major institutions: <strong>family, religion, education, politics, economics, and health</strong>.',
+              '<strong>Muhammad-Baba & Abubakar (2012):</strong> State that sociology is interested in enquiring into, analyzing, and explaining the ways human beings relate with each other as well as the meanings and implications given to such relationships.'
+            ]
+          },
+          {
+            heading: 'Concept of Education & Sociology of Education',
+            bullets: [
+              '<strong>Latin Etymology ("Educare"):</strong> Derived from the Latin word <em>Educare</em> meaning <strong>"to lead out"</strong>—imparting knowledge, attitudes, and skills to lead an individual out of illiteracy and enable him to develop his potentials.',
+              '<strong>Sharma (2010) & Mahuta (2007):</strong> <em>Sharma (2010)</em> defined education as a lifelong process of interaction, growth, and development resulting in behavior modification through social interactions leading to socialization. <em>Mahuta (2007)</em> viewed education as one aspect of socialization including knowledge acquisition, skill learning, and shaping beliefs, attitudes, behavior, and morals for individual, community, and national development.',
+              '<strong>Sub-Discipline & Scholarly Views:</strong> Sociology of education developed out of Sociology alongside sub-disciplines like <em>Sociology of politics, Sociology of law, Rural Sociology, Urban Sociology, Sociology of Mathematics, Sociology of Religion, and Political Sociology</em>. <strong>Manheim & Stewart (1980)</strong> maintained sociologists do not regard education solely as realizing abstract cultural ideals (like humanism or technical specialization), but as part of influencing humans understood through societal purpose and expectations.',
+              '<strong>Micro/Macro & Definitions:</strong> Studies educational structures, processes, and practices at both <strong>micro and macro levels</strong>. <strong>Banks (1968)</strong> endorsed it as applying sociological perspectives to a major social institution; <strong>Swift (1969)</strong> defined it as applying sociological knowledge, thinking techniques, and data collection methods to examine education; <strong>Mahuta (2007)</strong> described it as applying sociological paradigms or perspectives to the education process.',
+              '<strong>Educational Sociology vs. Sociology of Education:</strong> <strong>Stewart (1950)</strong> used <em>sociological approach to education</em>, <em>educational sociology</em> (favored earlier in university education faculties), and <em>sociology of education</em>. <strong>Kobiowu (2012)</strong> explained that <em>educational sociology</em> emphasizes <strong>education and social questions</strong>, whereas <em>sociology of education</em> emphasizes <strong>sociological problems</strong>. General sociology studies society as a whole, while sociology of education focuses on the relationship between education and society (from teacher-student interactions to national systems), guided by sociological theories and methods (<strong>Ballantine & Hammack, 2017</strong>).'
+            ]
+          },
+          {
+            heading: 'Scope of Sociology of Education & Relevance to Teacher Education',
+            bullets: [
+              '<strong>Reciprocal Institutional Influence:</strong> Examines how education influences political, economic, religious, and family institutions, and how social institutions influence education.',
+              '<strong>Formal vs. Hidden Curriculum:</strong> In school, <em>formal</em> teacher-learner classroom interaction is guided by the official school manual/curriculum, while <em>informal</em> social interaction is guided by the <strong>hidden curriculum</strong>, where socialization occurs <em>unconsciously</em>.',
+              '<strong>Six Core Issues Raised:</strong> (1) School and community relationship; (2) Social stratification and educational life chances or "who gets what?"; (3) Gender differences in education; (4) Social change and education; (5) The plight of educationally disadvantaged groups; and (6) The education of minority groups in society.',
+              '<strong>Ten Relevance Points for Pre-Service & In-Service Teachers:</strong> (1) Enhances pupil academic performance by handling socio-economic status, gender, and cultural variation; (2) Fosters critical thinking about sociological issues in education; (3) Promotes optimism, overcoming handicaps, and equality; (4) Equips teachers with classroom interaction theories (<strong>labelling, self-fulfilling prophecy, self-theory, looking-glass-self</strong>); (5) Prepares learners for meaningful social living and life after school; (6) Helps teachers appreciate human worth and social/professional roles; (7) Ensures <strong>objectivity</strong> through scientific investigation methods; (8) Helps understudy socio-political and cultural backgrounds; (9) Addresses gender issues across social institutions; and (10) Helps teachers adopt <strong>appropriate pedagogy</strong> as social changes affect schools.'
+            ]
+          }
+        ]
+      },
+      {
+        id: 'culture',
+        badge: 'Section 2 of 3',
+        title: 'Culture',
+        questionRange: 'Questions 25–47',
+        summary:
+          'Humans as social and cultural animals; Kobiowu (2012), Hammond (2005), and Ogunbameru (2009); debunking "cultured vs. uncultured"; material vs. non-material culture; global culture, high/low culture, and subculture; folkways, mores, laws, and taboos; enculturation vs. acculturation; cultural change (Varnum & Grossmann, Kingsley Davis, Kobiowu); and relevance to school curriculum (Fafunwa, Aggarwal, Edward).',
+        subtopics: [
+          {
+            heading: 'Concept, Classification & Types of Culture',
+            bullets: [
+              '<strong>Social & Cultural Animal:</strong> Culture distinguishes man from animal and makes human life meaningful, shaping greetings, food, clothes, hairdos, naming ceremonies, and burial systems.',
+              '<strong>Scholarly Definitions & Universal Possession:</strong> <strong>Kobiowu (2012)</strong> noted human behaviors are <em>not instinctual</em> and likened culture to an accumulated deposit of knowledge, experience, beliefs, values, attitudes, religion, time notions, roles, spatial relations, universe concepts, and material objects. <strong>Hammond (2005)</strong> defined culture as enabling man to maximize physical capabilities and adapt to different environments <em>without employing highly specialized equipment</em>. <strong>Ogunbameru (2009)</strong> viewed culture as learned ways of behaving acquired through socialization. Sociologically, <strong>all human beings have culture</strong> (correcting the misconception of "cultured" vs. "uncultured" people).',
+              '<strong>Material vs. Non-Material Culture:</strong> <em>Material culture</em> refers to physical objects, resources, and spaces (homes, neighborhoods, cities, schools, churches, mosques, offices, factories, plants, tools, means of production, goods, products, stores). <em>Non-material culture</em> comprises non-physical ideas (beliefs, values, rules, norms, morals, languages, symbols, organizations, institutions).',
+              '<strong>Types of Culture:</strong> <em>Global culture</em> (cultural globalization) transcends national borders via the internet, popular culture, media, tourism, international travel, commodity exchange, and colonization. <em>High culture</em> includes exemplary aesthetic art, philosophical/historical/literary works, and upper/status class tastes, contrasted with <em>low culture</em> (popular culture of less-educated classes). A <em>subculture</em> is a group within a larger culture with distinct cultural, political, or sexual norms/values while often keeping some founding principles of the parent culture. Other examples include popular, mass, folk, and Islamic culture.'
+            ]
+          },
+          {
+            heading: 'Cultural Norms, Enculturation, Acculturation & Change',
+            bullets: [
+              '<strong>Four Basic Cultural Norms:</strong> (1) <strong>Folkways</strong>—conventions, customs, and socially approved standards that may not be morally significant; (2) <strong>Mores</strong>—customs carrying significant implications of right and wrong (morality), often injected into legal systems and religious teachings; (3) <strong>Laws</strong>—mores of specific importance formalized by state power as rules, with sanctions for violators; and (4) <strong>Taboos</strong>—norms culture absolutely forbids, such as <strong>child abuse, sexual assault, treason, incest, and murder</strong>, virtually all enacted into law.',
+              '<strong>Conformity & Social Control:</strong> Norms and values must be internalized through socialization; where socialization fails to produce conformity, <strong>social control</strong> (fines, punishments, confinement) becomes necessary.',
+              '<strong>Enculturation vs. Acculturation:</strong> Teaching a child to greet, eat, and respect elders is <em>cultural transmission</em>. Learning one\'s own native culture is <strong>enculturation</strong>, while learning and adopting host cultural norms, values, and beliefs is <strong>acculturation</strong>.',
+              '<strong>Cultural Change:</strong> Defined by <strong>Varnum & Grossmann (2017)</strong> as societal modification through innovation, invention, discovery, or contact with other societies; <strong>Kingsley Davis</strong> defined it as changes occurring in any branch of culture (art, science, technology, philosophy) and social organization; <strong>Kobiowu (2012)</strong> stated it occurs whenever new traits and trait complexes appear and alter cultural content and structure.'
+            ]
+          },
+          {
+            heading: 'Relevance of Culture to Education & School Curriculum',
+            bullets: [
+              '<strong>Perpetuating & Transmitting Culture:</strong> <strong>Fafunwa (1975)</strong> asserted that education (modern or ancient) aims at perpetrating society\'s culture; <strong>Aggarwal (1989)</strong> added that education synthesizes and transmits cultural values from one generation to another.',
+              '<strong>Edward (1977) Curriculum Links:</strong> Culture shapes school subjects to fulfill societal functions: (1) <em>History, Sociology, Social Studies, and Anthropology</em> (living under socially acceptable conditions); (2) <em>Religious Education</em> (morally acceptable behavior); (3) <em>Government and Political Science</em> (regulating/controlling members via governance); (4) <em>Fine Art, Theatre Arts, and Cultural and Creative Arts</em> (appreciating and preserving aesthetic value and beauty of nature); (5) <em>Languages</em>—foreign and local (effective communication); (6) <em>Geography and Natural Sciences—Physics, Chemistry, Biology</em> (mastering and manipulating the physical environment); and (7) <em>Building and Surveying</em> (providing shelter and improving physical living).'
+            ]
+          }
+        ]
+      },
+      {
+        id: 'socialization',
+        badge: 'Section 3 of 3',
+        title: 'Socialization',
+        questionRange: 'Questions 48–70',
+        summary:
+          'Biological infant and plasticity of human nature; lifelong process (Farayola); 5 types of socialization (primary, secondary, adult, anticipatory, re-socialization); education as a social process vs. process of socialization; why not all learning is socialization; and the 5 agencies (Family, School & Talcott Parsons\' 4 functions, Peer Group, Religion, Mass Media print vs. electronic).',
+        subtopics: [
+          {
+            heading: 'Definition, Plasticity, Lifelong Nature & Types of Socialization',
+            bullets: [
+              '<strong>Biological Infant & Plasticity of Human Nature:</strong> At birth, a child is a biological organism with animal needs and impulses and an innate capacity to learn and communicate—known as the <strong>plasticity of human nature</strong>.',
+              '<strong>Meaning & Lifelong Process (Farayola):</strong> Socialization is learning to adapt and internalize societal values and norms into one\'s personality. <strong>Farayola</strong> defines it as adjusting people to community life via initiation into customs, beliefs, rituals, conventions, expectations, demands, instructions, and examples. Because internalization continues across generations, socialization is <strong>lifelong</strong> and enables society to perpetuate itself.',
+              '<strong>Five Types of Socialization:</strong> (i) <strong>Primary Socialization</strong>—in infancy/childhood within the family, learning language, cognitive skills, norms, and right vs. wrong; (ii) <strong>Secondary Socialization</strong>—from later childhood to maturity outside the immediate family in schools, peer groups, and formal institutions; (iii) <strong>Adult Socialization</strong>—preparing for new duties (employee, husband/wife), more likely to change <em>overt behavior</em> whereas child socialization moulds <em>basic values</em>; (iv) <strong>Anticipatory Socialization</strong>—learning the culture, beliefs, values, and norms of a group/status one aspires to join; and (v) <strong>Re-Socialization</strong>—discarding former behavior patterns for radically new, incompatible ones (e.g., rehabilitating a criminal).'
+            ]
+          },
+          {
+            heading: 'Education and Socialization',
+            bullets: [
+              '<strong>Education as a Social Process:</strong> Implies education occurs in society and is influenced by it, the social milieu itself educates, school is influenced by other institutions, and education moulds future society.',
+              '<strong>Education as a Process of Socialization:</strong> Implies education takes place via social interaction, goes beyond mere instruction, happens even outside school, and <strong>formal education</strong> is socialization with a deliberate purpose and in a desired direction.',
+              '<strong>All Learning Is Not Socialization:</strong> Learning behaviors such as taking drugs or smoking cigarettes in certain groups may violate norms for participating in social roles.'
+            ]
+          },
+          {
+            heading: 'Agencies of Socialization (Family, School, Peer Group, Religion, Mass Media)',
+            bullets: [
+              '<strong>The Family:</strong> Small face-to-face primary group satisfying reproduction ("sex needs") and economic needs (feeding, clothing, shelter, medical provision) and acting as a <em>transmission belt</em> between individual and society via informal control (rewards and punishments).',
+              '<strong>The School & Talcott Parsons (1959):</strong> Operates through formal prescribed classroom curriculum and informal student-teacher/peer relationships. In <em>"School Class as a Social System"</em>, <strong>Talcott Parsons (1959)</strong> identified 4 functions: (1) emancipation of the child from family; (2) internalization of social values and norms at a higher level than the family; (3) differentiation of school class by actual achievement; and (4) selection and allocation of human resources into adult roles—instilling industrial values of <strong>achievement orientation, discipline, liberalism, and rationality</strong>.',
+              '<strong>Peer Group:</strong> Age-mates, playgroups (siblings, neighbors, schoolmates), cliques, and later formally organized groups (clubs, societies, fighting gangs, Boys Scouts, Girls Guides). Builds confidence, cooperation, adjustment, and a <em>sense of self distinct from the family</em>, with positive or negative impact.',
+              '<strong>Religion:</strong> Reflects attempts to explain the supernatural, instills <strong>fear of hell</strong> to deter undesirable activities, and socializes into the secular order. Religious leaders (Pastors or Mallams) must model high morality and preach authentic facts in written liturgies rather than personal manipulations.',
+              '<strong>Mass Media:</strong> Comprises <strong>Print</strong> (newspapers, magazines, periodicals, texts, billboards) and <strong>Electronic</strong> (radio, television, video, projectors, handset digital devices), performing informative, educational, and entertainment functions while requiring guidance for children\'s leisure hours.'
+            ]
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. EXAM BANK NOTES & RAPID REVISION CARDS
+    // =========================================================================
+    const BANK_NOTES = [
+      { id: 'bn1', section: 'sociology', category: 'Scholars & Definitions', title: 'Auguste Comte (1798–1857)', text: 'Combined "Socio" (society) + "logy" (science) to mean the science of society; sociology emerged in the early 19th century due to industrialization, modernization, and post-modernization.' },
+      { id: 'bn2', section: 'sociology', category: 'Scholars & Definitions', title: 'Émile Durkheim & Herbert Spencer', text: 'Herbert Spencer (1820–1903) cemented Sociology as the permanent name; Émile Durkheim (1858–1917) defined sociology as "the science of social institutions".' },
+      { id: 'bn3', section: 'sociology', category: 'Lists & Classifications', title: 'Daramola (2006) — Six Major Institutions', text: 'The six institutions representing social structure are: (1) Family, (2) Religion, (3) Education, (4) Politics, (5) Economics, and (6) Health.' },
+      { id: 'bn4', section: 'sociology', category: 'Core Distinctions', title: 'Educational Sociology vs. Sociology of Education', text: 'Kobiowu (2012): Educational sociology emphasizes education and social questions; sociology of education emphasizes sociological problems (traced earlier by Stewart, 1950).' },
+      { id: 'bn5', section: 'sociology', category: 'Core Distinctions', title: 'Formal vs. Hidden Curriculum', text: 'Formal interaction follows the official school curriculum/manual; informal interaction follows the hidden curriculum where socialization occurs unconsciously.' },
+      { id: 'bn6', section: 'sociology', category: 'Lists & Classifications', title: 'Four Classroom Interaction Theories', text: 'Labelling, self-fulfilling prophecy, self-theory, and looking-glass-self—essential for teachers to manage classroom dynamics.' },
+      { id: 'bn7', section: 'culture', category: 'Scholars & Definitions', title: 'Kobiowu (2012) & Hammond (2005) on Culture', text: 'Kobiowu: human behaviors are non-instinctual; culture is an accumulated deposit. Hammond: adapting to environments without highly specialized equipment.' },
+      { id: 'bn8', section: 'culture', category: 'Core Distinctions', title: 'Material vs. Non-Material Culture', text: 'Material = physical objects/spaces (homes, schools, mosques, factories, tools, goods); Non-material = ideas (beliefs, values, rules, norms, morals, languages, symbols).' },
+      { id: 'bn9', section: 'culture', category: 'Lists & Classifications', title: 'Four Cultural Norms & Taboos', text: 'Folkways (customs), Mores (moral right/wrong), Laws (state rules with sanctions), and Taboos (strictly forbidden: child abuse, sexual assault, treason, incest, murder).' },
+      { id: 'bn10', section: 'culture', category: 'Core Distinctions', title: 'Enculturation vs. Acculturation', text: 'Enculturation = learning one\'s own native culture; Acculturation = learning and adopting host cultural norms, values, and beliefs.' },
+      { id: 'bn11', section: 'culture', category: 'Lists & Classifications', title: 'Edward (1977) — Seven Curriculum Links', text: 'History/Social Studies (social living), Religion (morals), Government/Pol. Sci (governance), Arts (aesthetics), Languages (communication), Geography/Sciences (environment), Building/Surveying (shelter).' },
+      { id: 'bn12', section: 'socialization', category: 'Exam Traps', title: 'All Learning ≠ Socialization & All Humans Have Culture', text: 'Exam Traps: (1) Sociologically, NO human is "uncultured". (2) Learning drug use or smoking violates social role norms and is NOT socialization.' },
+      { id: 'bn13', section: 'socialization', category: 'Core Distinctions', title: 'Adult vs. Child Socialization & Re-socialization', text: 'Adult socialization tends to change overt behavior for new duties; child socialization moulds basic values; re-socialization abandons old incompatible habits (e.g., rehabilitating a criminal).' },
+      { id: 'bn14', section: 'socialization', category: 'Lists & Classifications', title: 'Talcott Parsons (1959) — School Class System', text: '4 functions: emancipation from family, higher value internalization, achievement differentiation, adult role allocation. Industrial values: achievement orientation, discipline, liberalism, rationality.' },
+      { id: 'bn15', section: 'socialization', category: 'Lists & Classifications', title: 'Print vs. Electronic Mass Media', text: 'Print: newspapers, magazines, periodicals, texts, billboards. Electronic: radio, television, video, projectors, handset digital devices.' }
+    ];
+
+    // =========================================================================
+    // 3. 24 INTERACTIVE 3D-FLIP FLASHCARDS
+    // =========================================================================
+    const FLASHCARDS = [
+      { id: 'fc1', section: 'sociology', front: 'What triggered the evolution of sociology in the early 19th century?', back: 'Urgent need to solve fast-growing social problems resulting from industrialization, modernization, and post-modernization.' },
+      { id: 'fc2', section: 'sociology', front: 'Who combined "Socio" (society) and "logy" (science) to mean science of society?', back: 'Auguste Comte (1798–1857).' },
+      { id: 'fc3', section: 'sociology', front: 'How did Émile Durkheim (1858–1917) define sociology?', back: 'As the science of social institutions.' },
+      { id: 'fc4', section: 'sociology', front: 'What three tendencies exist wherever groups exist (Ross & Haag, 1961)?', back: 'Participation, cohesion, and conflict.' },
+      { id: 'fc5', section: 'sociology', front: 'Name Daramola\'s (2006) six major social institutions.', back: 'Family, religion, education, politics, economics, and health.' },
+      { id: 'fc6', section: 'sociology', front: 'What is the Latin root of "education" and its literal meaning?', back: '"Educare", meaning "to lead out" (leading learners out of illiteracy to develop potentials).' },
+      { id: 'fc7', section: 'sociology', front: 'How did Kobiowu (2012) distinguish educational sociology from sociology of education?', back: 'Educational sociology emphasizes education and social questions; sociology of education emphasizes sociological problems.' },
+      { id: 'fc8', section: 'sociology', front: 'How does socialization occur via the "hidden curriculum"?', back: 'Informally and unconsciously during everyday school social interactions outside the official manual.' },
+      { id: 'fc9', section: 'culture', front: 'Why are human behaviors unique according to Kobiowu (2012)?', back: 'Human behaviors are not instinctual; culture is an accumulated deposit across generations.' },
+      { id: 'fc10', section: 'culture', front: 'How did Hammond (2005) define culture\'s adaptive function?', back: 'Maximizing physical capabilities and adapting to different environments without using highly specialized equipment.' },
+      { id: 'fc11', section: 'culture', front: 'What is the sociological truth about "cultured" vs. "uncultured" people?', back: 'It is a misconception—sociologically, all human beings have culture.' },
+      { id: 'fc12', section: 'culture', front: 'Contrast Material Culture with Non-Material Culture.', back: 'Material = physical objects/spaces (homes, schools, tools, factories, goods); Non-material = ideas (beliefs, values, norms, morals, languages).' },
+      { id: 'fc13', section: 'culture', front: 'How is High Culture contrasted with Low Culture in the notes?', back: 'High culture = exemplary aesthetic/intellectual/upper-status works; Low culture = popular culture of less-educated social classes.' },
+      { id: 'fc14', section: 'culture', front: 'List the four basic types of cultural norms.', back: 'Folkways, mores, laws, and taboos.' },
+      { id: 'fc15', section: 'culture', front: 'Distinguish Enculturation from Acculturation.', back: 'Enculturation = learning one\'s own native culture; Acculturation = learning and adopting a host culture.' },
+      { id: 'fc16', section: 'culture', front: 'What four drivers of cultural change did Varnum & Grossmann (2017) identify?', back: 'Innovation, invention, discovery, or contact with other societies.' },
+      { id: 'fc17', section: 'socialization', front: 'What is "the plasticity of human nature"?', back: 'The innate capacity of a child to learn and internalize culture.' },
+      { id: 'fc18', section: 'socialization', front: 'How does Adult Socialization differ from Child Socialization?', back: 'Adult socialization tends to change overt behavior for new duties; child socialization moulds basic values.' },
+      { id: 'fc19', section: 'socialization', front: 'Define Anticipatory Socialization.', back: 'Learning the culture, beliefs, values, and norms of a group or status to which a person aspires.' },
+      { id: 'fc20', section: 'socialization', front: 'What is Re-socialization? Give the example in the notes.', back: 'Discarding former behavior patterns for radically new, incompatible ones—e.g., rehabilitating a criminal.' },
+      { id: 'fc21', section: 'socialization', front: 'Why is not all learning considered socialization?', back: 'Some learned behaviors (such as taking drugs or smoking cigarettes in certain groups) violate norms for participating in social roles.' },
+      { id: 'fc22', section: 'socialization', front: 'List Talcott Parsons\' (1959) four functions of the school class.', back: '1) Emancipation from family, 2) Higher value internalization, 3) Achievement differentiation, 4) Adult role allocation.' },
+      { id: 'fc23', section: 'socialization', front: 'What four values of industrial society does school socialization instill?', back: 'Achievement orientation, discipline, liberalism, and rationality.' },
+      { id: 'fc24', section: 'socialization', front: 'List the two major types of Mass Media and examples of each.', back: 'Print (newspapers, magazines, periodicals, texts, billboards) and Electronic (radio, TV, video, projectors, handset digital devices).' }
+    ];
+
+    // =========================================================================
+    // 4. COMPLETE 70-QUESTION BANK (ACCURATE TO EDU 202 NOTES)
+    // =========================================================================
+    const QUESTIONS = [
+      // --- Section 1: Sociology and Sociology of Education (Q1–Q24) ---
+      {
+        id: 1,
+        sectionId: 'sociology',
+        section: 'Section 1: Sociology and Sociology of Education',
+        question: 'In which century did sociology evolve as a new academic discipline to address urgent problems from industrialization, modernization, and post-modernization?',
+        options: ['17th century', '18th century', 'Early 19th century', 'Late 20th century'],
+        answer: 2,
+        explanation: 'The notes state that sociology evolved as a new academic discipline in the early 19th century when urgent solutions were needed for emergent social problems caused by industrialization, modernization, and post-modernization.'
+      },
+      {
+        id: 2,
+        sectionId: 'sociology',
+        section: 'Section 1: Sociology and Sociology of Education',
+        question: 'The word "sociology" combines socio ("society") and logy ("science"). Who put these words together to mean science of the society?',
+        options: ['Émile Durkheim', 'Auguste Comte', 'Herbert Spencer', 'Talcott Parsons'],
+        answer: 1,
+        explanation: 'Auguste Comte (1798–1857) combined "Socio" (society) and "logy" (science) to mean the science of the society.'
+      },
+      {
+        id: 3,
+        sectionId: 'sociology',
+        section: 'Section 1: Sociology and Sociology of Education',
+        question: 'Which thinker (1820–1903) developed scientific studies of society and referred to them as Sociology, helping make it the permanent name for the science of society?',
+        options: ['Herbert Spencer', 'Auguste Comte', 'Kingsley Davis', 'Fafunwa'],
+        answer: 0,
+        explanation: 'Herbert Spencer (1820–1903) developed his own scientific studies of society and referred to them as Sociology.'
+      },
+      {
+        id: 4,
+        sectionId: 'sociology',
+        section: 'Section 1: Sociology and Sociology of Education',
+        question: 'Who defined sociology as "the science of social institutions"?',
+        options: ['Auguste Comte', 'Émile Durkheim', 'Akubukwe', 'Ogunbameru'],
+        answer: 1,
+        explanation: 'Émile Durkheim (1858–1917) defined sociology as the science of social institutions.'
+      },
+      {
+        id: 5,
+        sectionId: 'sociology',
+        section: 'Section 1: Sociology and Sociology of Education',
+        question: 'Ross & Haag (1961) noted that where groups exist, there are tendencies toward:',
+        options: [
+          'Isolation, stagnation, and conformity',
+          'Participation, cohesion, and conflict',
+          'Stratification, mobility, and assimilation',
+          'Industrialization, urbanization, and bureaucracy'
+        ],
+        answer: 1,
+        explanation: 'Ross & Haag (1961) noted that where there are groups, there are tendencies for participation, cohesion, and conflict.'
+      },
+      {
+        id: 6,
+        sectionId: 'sociology',
+        section: 'Section 1: Sociology and Sociology of Education',
+        question: 'According to Akubukwe (1997), sociology is defined as the study of:',
+        options: [
+          'Ancient biological fossils',
+          'Human groups, social relationships, and social institutions',
+          'Only stock market fluctuations',
+          'Individual nerve impulses'
+        ],
+        answer: 1,
+        explanation: 'Akubukwe (1997) defined sociology as the study of human groups, social relationships, and social institutions (and the scientific study of human social life patterns in groups).'
+      },
+      {
+        id: 7,
+        sectionId: 'sociology',
+        section: 'Section 1: Sociology and Sociology of Education',
+        question: 'According to Daramola (2006), which of the following is NOT one of the six major institutions representing the structure of society?',
+        options: ['Family and religion', 'Education and politics', 'Economics and health', 'Media and tourism'],
+        answer: 3,
+        explanation: 'Daramola (2006) identified six major institutions representing social structure: family, religion, education, politics, economics, and health.'
+      },
+      {
+        id: 8,
+        sectionId: 'sociology',
+        section: 'Section 1: Sociology and Sociology of Education',
+        question: 'What do Muhammad-Baba & Abubakar (2012) emphasize about sociology?',
+        options: [
+          'It ignores the meanings attached to relationships',
+          'It enquires into, analyzes, and explains how humans relate and the meanings/implications given to those relationships',
+          'It studies only physical maps',
+          'It examines only pre-historic fossils'
+        ],
+        answer: 1,
+        explanation: 'Muhammad-Baba & Abubakar (2012) state that sociology enquires into, analyzes, and explains how human beings relate with each other and the meanings and implications given to such relationships.'
+      },
+      {
+        id: 9,
+        sectionId: 'sociology',
+        section: 'Section 1: Sociology and Sociology of Education',
+        question: 'Literally, the word education is derived from the Latin word Educare, meaning:',
+        options: ['To rule by force', 'To lead out', 'To memorize lists', 'To isolate learners'],
+        answer: 1,
+        explanation: 'Education comes from the Latin word "Educare", literally meaning "to lead out"—such as leading a learner out of illiteracy and developing potentials.'
+      },
+      {
+        id: 10,
+        sectionId: 'sociology',
+        section: 'Section 1: Sociology and Sociology of Education',
+        question: 'Which scholar defined education as a lifelong process of interaction, growth, and development that modifies behavior through social interactions leading to socialization?',
+        options: ['Sharma (2010)', 'Swift (1969)', 'Edward (1977)', 'Aggarwal (1989)'],
+        answer: 0,
+        explanation: 'Sharma (2010) defined education as a lifelong process of interaction, growth, and development modifying behavior through social interactions leading to socialization.'
+      },
+      {
+        id: 11,
+        sectionId: 'sociology',
+        section: 'Section 1: Sociology and Sociology of Education',
+        question: 'Mahuta (2007) viewed education as one aspect of socialization that includes:',
+        options: [
+          'Acquisition of knowledge, learning of skills, and shaping beliefs, attitudes, behavior, and morals',
+          'Eliminating community involvement',
+          'Purely biological growth without social interaction',
+          'Replacing all family life'
+        ],
+        answer: 0,
+        explanation: 'Mahuta (2007) viewed education as an aspect of socialization involving knowledge acquisition, skill learning, and shaping beliefs, attitudes, behavior, and morals.'
+      },
+      {
+        id: 12,
+        sectionId: 'sociology',
+        section: 'Section 1: Sociology and Sociology of Education',
+        question: 'Sociology of education emerged as a sub-discipline of sociology alongside branches such as:',
+        options: [
+          'Sociology of politics, sociology of law, rural/urban sociology, and sociology of religion',
+          'Organic chemistry, calculus, and astronomy',
+          'Human anatomy, dentistry, and pharmacology',
+          'Cartography, hydraulics, and metallurgy'
+        ],
+        answer: 0,
+        explanation: 'Sociology of education developed out of Sociology just like sociology of politics, sociology of law, rural sociology, urban sociology, sociology of mathematics, sociology of religion, and political sociology.'
+      },
+      {
+        id: 13,
+        sectionId: 'sociology',
+        section: 'Section 1: Sociology and Sociology of Education',
+        question: 'Manheim & Stewart (1980) maintained that education can only be understood when we know:',
+        options: [
+          'The purpose and societal expectations of education',
+          'Only school building dimensions',
+          'Abstract ideals separated from human influence',
+          'Individual exam scores alone'
+        ],
+        answer: 0,
+        explanation: 'Manheim & Stewart (1980) argued that education can only be understood when we know the purpose and societal expectations of education.'
+      },
+      {
+        id: 14,
+        sectionId: 'sociology',
+        section: 'Section 1: Sociology and Sociology of Education',
+        question: 'Sociology of education studies educational structures, processes, and practices at:',
+        options: [
+          'Both the micro and macro levels',
+          'Only the international diplomatic level',
+          'Only the pre-school level',
+          'None of the institutional levels'
+        ],
+        answer: 0,
+        explanation: 'Sociology of education uses theories, methods, and sociological questions to understand educational institutions and society at both micro and macro levels.'
+      },
+      {
+        id: 15,
+        sectionId: 'sociology',
+        section: 'Section 1: Sociology and Sociology of Education',
+        question: 'Which scholar endorsed that sociology of education is applying sociological perspectives to one of society\'s major institutions and needs no special justification as a student text?',
+        options: ['Banks (1968)', 'Comte (1857)', 'Durkheim (1917)', 'Farayola'],
+        answer: 0,
+        explanation: 'Banks (1968) endorsed that sociology of education is no more and no less than applying sociological perspectives to one of society\'s major institutions.'
+      },
+      {
+        id: 16,
+        sectionId: 'sociology',
+        section: 'Section 1: Sociology and Sociology of Education',
+        question: 'Swift (1969) defined sociology of education as applying:',
+        options: [
+          'Sociological knowledge, techniques of thinking, and data collection methods to examine education',
+          'Medical prescriptions to classroom seating',
+          'Military command to school timetables',
+          'Purely fictional stories to history'
+        ],
+        answer: 0,
+        explanation: 'Swift (1969) defined sociology of education as applying sociological knowledge, thinking techniques, and data collection methods to examine education.'
+      },
+      {
+        id: 17,
+        sectionId: 'sociology',
+        section: 'Section 1: Sociology and Sociology of Education',
+        question: 'Who used the terms "sociological approach to education", "educational sociology", and "sociology of education" when tracing how university education faculties named the field?',
+        options: ['Stewart (1950)', 'Parsons (1959)', 'Hammond (2005)', 'Sharma (2010)'],
+        answer: 0,
+        explanation: 'Stewart (1950) used those terms, noting that university faculties of education first tended to call it educational sociology, whereas today it is termed sociology of education.'
+      },
+      {
+        id: 18,
+        sectionId: 'sociology',
+        section: 'Section 1: Sociology and Sociology of Education',
+        question: 'According to Kobiowu (2012), what is the emphasis difference between educational sociology and sociology of education?',
+        options: [
+          'Educational sociology emphasizes education and social questions; sociology of education emphasizes sociological problems',
+          'Educational sociology emphasizes sociological problems; sociology of education emphasizes education and social questions',
+          'Educational sociology studies only biology; sociology of education studies only law',
+          'There is no difference in emphasis between them'
+        ],
+        answer: 0,
+        explanation: 'Kobiowu (2012) noted that educational sociology implies an emphasis upon education and social questions, while sociology of education emphasizes sociological problems.'
+      },
+      {
+        id: 19,
+        sectionId: 'sociology',
+        section: 'Section 1: Sociology and Sociology of Education',
+        question: 'Ballantine and Hammack (2017) highlight that studying educational systems is guided by:',
+        options: [
+          'Sociological theories and studied using sociological methods',
+          'Random guesswork and personal bias',
+          'Astrology and fortune-telling',
+          'Solely physical building blueprints'
+        ],
+        answer: 0,
+        explanation: 'Ballantine and Hammack (2017) state that studying educational systems is guided by sociological theories and studied using sociological methods.'
+      },
+      {
+        id: 20,
+        sectionId: 'sociology',
+        section: 'Section 1: Sociology and Sociology of Education',
+        question: 'In school, informal social interaction guided by the hidden curriculum leads to socialization that occurs:',
+        options: [
+          'Unconsciously',
+          'Only during final degree exams',
+          'Through printed syllabi alone',
+          'Only after graduation'
+        ],
+        answer: 0,
+        explanation: 'Informal social interaction guided by the hidden curriculum leads to socialization occurring unconsciously.'
+      },
+      {
+        id: 21,
+        sectionId: 'sociology',
+        section: 'Section 1: Sociology and Sociology of Education',
+        question: 'Which of the following is one of the six issues raised by sociology of education regarding socially relevant concepts?',
+        options: [
+          'Social stratification and educational life chances ("who gets what?")',
+          'Deep-sea oil drilling techniques',
+          'Jet engine aerodynamics',
+          'Tidal wave forecasting'
+        ],
+        answer: 0,
+        explanation: 'The notes list school and community relationship, social stratification and educational life chances ("who gets what?"), gender differences, social change, disadvantaged groups, and minority education.'
+      },
+      {
+        id: 22,
+        sectionId: 'sociology',
+        section: 'Section 1: Sociology and Sociology of Education',
+        question: 'Which four theories of classroom interaction are highlighted in the notes as crucial for successful teacher-pupil interaction?',
+        options: [
+          'Labelling, self-fulfilling prophecy, self-theory, and looking-glass-self',
+          'Quantum mechanics, relativity, thermodynamics, and optics',
+          'Supply-demand, elasticity, inflation, and monopoly',
+          'Osmosis, diffusion, photosynthesis, and respiration'
+        ],
+        answer: 0,
+        explanation: 'The notes highlight labelling, self-fulfilling prophecy, self-theory, and looking-glass-self as crucial for teacher-pupil classroom interaction.'
+      },
+      {
+        id: 23,
+        sectionId: 'sociology',
+        section: 'Section 1: Sociology and Sociology of Education',
+        question: 'Why does using the scientific method make sociology of education objective for a teacher or researcher?',
+        options: [
+          'Because it relies on systematic/scientific investigation rather than mere personal bias',
+          'Because it forbids asking questions',
+          'Because it ignores student backgrounds',
+          'Because it uses only guesswork'
+        ],
+        answer: 0,
+        explanation: 'Using scientific methods to arrive at information or conduct investigations makes sociology of education objective in classroom and administrative roles.'
+      },
+      {
+        id: 24,
+        sectionId: 'sociology',
+        section: 'Section 1: Sociology and Sociology of Education',
+        question: 'How does sociology of education help teachers respond when social changes affect schools and individual experiences?',
+        options: [
+          'It enables the teacher to adopt appropriate pedagogy',
+          'It requires closing down schools indefinitely',
+          'It forbids changing teaching methods',
+          'It ignores individual student experiences'
+        ],
+        answer: 0,
+        explanation: 'Because social changes affect educational institutions and outcomes, sociology of education helps teachers adopt appropriate pedagogy.'
+      },
+
+      // --- Section 2: Culture (Q25–Q47) ---
+      {
+        id: 25,
+        sectionId: 'culture',
+        section: 'Section 2: Culture',
+        question: 'According to the notes, what distinguishes human beings from animals and makes human life meaningful?',
+        options: ['Culture', 'Hibernation', 'Instinctual reflexes alone', 'Physical size'],
+        answer: 0,
+        explanation: 'Man is both a social and cultural animal; culture distinguishes human beings from animals and makes human life meaningful.'
+      },
+      {
+        id: 26,
+        sectionId: 'culture',
+        section: 'Section 2: Culture',
+        question: 'Kobiowu (2012) noted that human beings are unique because their behaviors are not instinctual, and likened culture to:',
+        options: [
+          'An accumulated deposit of knowledge, experience, beliefs, values, attitudes, religion, time notions, roles, and material objects',
+          'A purely genetic code inherited at birth without learning',
+          'A temporary fashion trend lasting one week',
+          'A set of biological organs'
+        ],
+        answer: 0,
+        explanation: 'Kobiowu (2012) stated human behaviors are not instinctual and likened culture to an accumulated deposit acquired over generations.'
+      },
+      {
+        id: 27,
+        sectionId: 'culture',
+        section: 'Section 2: Culture',
+        question: 'Hammond (2005) defined culture as an element in human behavior enabling people to make the most of physical capabilities and adapt to environments without:',
+        options: [
+          'Employing highly specialized equipment',
+          'Communicating with others',
+          'Having any values or norms',
+          'Living in a group'
+        ],
+        answer: 0,
+        explanation: 'Hammond (2005) defined culture as enabling man to maximize physical capabilities and adapt to different environments without using highly specialized equipment.'
+      },
+      {
+        id: 28,
+        sectionId: 'culture',
+        section: 'Section 2: Culture',
+        question: 'Ogunbameru (2009) viewed culture as learned ways of behaving acquired through:',
+        options: ['Socialization', 'Biological mutation', 'Random luck', 'Physical isolation'],
+        answer: 0,
+        explanation: 'Ogunbameru (2009) opined that culture consists of learned ways of behaving acquired through socialization.'
+      },
+      {
+        id: 29,
+        sectionId: 'culture',
+        section: 'Section 2: Culture',
+        question: 'Sociologically, what is true about the misconception that some people are "cultured" while others are "uncultured"?',
+        options: [
+          'It is a misconception; sociologically, all human beings have culture',
+          'It is completely accurate because half of humanity has no culture',
+          'Only wealthy people have culture',
+          'Only urban residents have culture'
+        ],
+        answer: 0,
+        explanation: 'The notes state that "cultured" versus "uncultured" is a misconception—sociologically, all human beings have culture.'
+      },
+      {
+        id: 30,
+        sectionId: 'culture',
+        section: 'Section 2: Culture',
+        question: 'Culture is characteristically classified into two main categories:',
+        options: [
+          'Material culture and non-material culture',
+          'Ancient culture and future culture',
+          'Rural culture and atomic culture',
+          'Written culture and spoken culture'
+        ],
+        answer: 0,
+        explanation: 'Culture is characteristically classified into two: material culture and non-material culture.'
+      },
+      {
+        id: 31,
+        sectionId: 'culture',
+        section: 'Section 2: Culture',
+        question: 'Which set of items belongs to material culture?',
+        options: [
+          'Homes, schools, churches, mosques, factories, tools, and goods',
+          'Morals, beliefs, values, and norms',
+          'Languages, symbols, and ethics',
+          'Ideas about God and worship'
+        ],
+        answer: 0,
+        explanation: 'Material culture refers to physical objects, resources, and spaces—such as homes, neighborhoods, cities, schools, churches, mosques, offices, factories, tools, and goods.'
+      },
+      {
+        id: 32,
+        sectionId: 'culture',
+        section: 'Section 2: Culture',
+        question: 'Which set of items belongs to non-material culture?',
+        options: [
+          'Beliefs, values, rules, norms, morals, languages, and symbols',
+          'Factories, tools, stores, and buildings',
+          'Goods, products, and vehicles',
+          'Physical land and machinery'
+        ],
+        answer: 0,
+        explanation: 'Non-material culture consists of non-physical ideas such as beliefs, values, rules, norms, morals, languages, symbols, organizations, and institutions.'
+      },
+      {
+        id: 33,
+        sectionId: 'culture',
+        section: 'Section 2: Culture',
+        question: 'Global culture (cultural globalization) transcends national borders through:',
+        options: [
+          'The internet, popular culture, media, tourism, international travel, and trade/exchange',
+          'Banning all travel and communication across borders',
+          'Single-village isolation',
+          'Eliminating all media'
+        ],
+        answer: 0,
+        explanation: 'Global culture transcends national borders and expands social relations via the internet, popular culture, media, tourism, international travel, commodity exchange, and historical contact.'
+      },
+      {
+        id: 34,
+        sectionId: 'culture',
+        section: 'Section 2: Culture',
+        question: 'In the notes, high culture is contrasted with low culture, which is described as:',
+        options: [
+          'Forms of popular culture characteristic of less-educated social classes',
+          'Exemplary aesthetic art and philosophical classics',
+          'State-enacted criminal laws',
+          'Universal scientific formulas'
+        ],
+        answer: 0,
+        explanation: 'High culture encompasses exemplary aesthetic/intellectual/upper-status works and is contrasted with low culture—forms of popular culture characteristic of less-educated social classes.'
+      },
+      {
+        id: 35,
+        sectionId: 'culture',
+        section: 'Section 2: Culture',
+        question: 'How is a subculture described in the notes?',
+        options: [
+          'A cultural group within a larger culture with its own norms/values while often keeping some founding principles of the parent culture',
+          'A group that exists outside any society and has zero norms',
+          'An identical copy of every global law',
+          'A purely biological species'
+        ],
+        answer: 0,
+        explanation: 'A subculture is a group within a larger culture that differentiates itself with distinct norms and values while often maintaining some founding principles of the parent culture.'
+      },
+      {
+        id: 36,
+        sectionId: 'culture',
+        section: 'Section 2: Culture',
+        question: 'Which type of cultural norm consists of everyday customs, conventions, and socially approved standards of behavior that may not be morally significant?',
+        options: ['Folkways', 'Mores', 'Taboos', 'Laws'],
+        answer: 0,
+        explanation: 'Folkways are conventions, customs, and socially approved standards of behavior that may not carry strong moral significance.'
+      },
+      {
+        id: 37,
+        sectionId: 'culture',
+        section: 'Section 2: Culture',
+        question: 'Which norms carry significant implications of right and wrong (morality) and are often injected into legal systems and religious teachings?',
+        options: ['Mores', 'Folkways', 'Casual habits', 'Weather patterns'],
+        answer: 0,
+        explanation: 'Mores are customs with significant implications of right and wrong—norms of morality often injected into legal systems and religious teachings.'
+      },
+      {
+        id: 38,
+        sectionId: 'culture',
+        section: 'Section 2: Culture',
+        question: 'Which of the following is explicitly listed in the notes as a taboo (a norm culture strictly forbids)?',
+        options: ['Incest', 'Greeting parents in the morning', 'Reading a textbook', 'Playing football'],
+        answer: 0,
+        explanation: 'Taboos are norms that culture absolutely forbids; the notes list child abuse, sexual assault, treason, incest, and murder.'
+      },
+      {
+        id: 39,
+        sectionId: 'culture',
+        section: 'Section 2: Culture',
+        question: 'Laws are best described in the notes as:',
+        options: [
+          'Mores of specific importance formalized by the power of the state as rules, with sanctions for violators',
+          'Optional jokes told at parties',
+          'Unenforced wishes with no consequences',
+          'Private family nicknames'
+        ],
+        answer: 0,
+        explanation: 'Laws are mores of specific importance formalized by the power of the state as rules, and violators are treated as suspects/lawbreakers and sanctioned.'
+      },
+      {
+        id: 40,
+        sectionId: 'culture',
+        section: 'Section 2: Culture',
+        question: 'When socialization and internalization fail to produce conformity to cultural norms, what becomes necessary?',
+        options: [
+          'Forms of social control, such as fines, punishments, and confinement',
+          'Abolishing all rules and order',
+          'Ignoring all violations permanently',
+          'Ending all human interaction'
+        ],
+        answer: 0,
+        explanation: 'Where socialization and internalization fail to produce conformity, social control—such as fines, punishments, and even confinement—becomes necessary.'
+      },
+      {
+        id: 41,
+        sectionId: 'culture',
+        section: 'Section 2: Culture',
+        question: 'Learning one\'s own native culture is called ____, whereas learning and adopting a host culture\'s norms, values, and beliefs is called ____.',
+        options: ['Enculturation; acculturation', 'Acculturation; enculturation', 'Re-socialization; folkway', 'Taboo; law'],
+        answer: 0,
+        explanation: 'Enculturation refers to learning one\'s own native culture, while acculturation is learning and adopting host cultural norms, values, and beliefs.'
+      },
+      {
+        id: 42,
+        sectionId: 'culture',
+        section: 'Section 2: Culture',
+        question: 'Varnum & Grossmann (2017) defined cultural change as the modification of society through:',
+        options: [
+          'Innovation, invention, discovery, or contact with other societies',
+          'Complete absence of any new ideas or contact',
+          'Biological sleep cycles alone',
+          'Canceling all education'
+        ],
+        answer: 0,
+        explanation: 'Varnum & Grossmann (2017) defined cultural change as the modification of society through innovation, invention, discovery, or contact with other societies.'
+      },
+      {
+        id: 43,
+        sectionId: 'culture',
+        section: 'Section 2: Culture',
+        question: 'How did Kobiowu (2012) explain when cultural change occurs?',
+        options: [
+          'Whenever new traits and trait complexes appear in a culture and alter its content and structure',
+          'Only when societies stop communicating',
+          'Only through physical weather shifts',
+          'Never in human history'
+        ],
+        answer: 0,
+        explanation: 'Kobiowu (2012) opined that cultural change occurs whenever new traits and trait complexes appear in a culture, altering its content and structure.'
+      },
+      {
+        id: 44,
+        sectionId: 'culture',
+        section: 'Section 2: Culture',
+        question: 'Fafunwa (1975) and Aggarwal (1989) highlight that a central task of education in relation to culture is to:',
+        options: [
+          'Perpetrate, synthesize, and transmit cultural values from one generation to another',
+          'Erase all historical traditions and customs',
+          'Prevent younger generations from learning values',
+          'Keep culture completely secret'
+        ],
+        answer: 0,
+        explanation: 'Fafunwa (1975) noted education aims at perpetrating society\'s culture, and Aggarwal (1989) noted education synthesizes and transmits cultural values across generations.'
+      },
+      {
+        id: 45,
+        sectionId: 'culture',
+        section: 'Section 2: Culture',
+        question: 'According to Edward (1977), the need to regulate and control members to maintain continuous existence through governance prompted teaching subjects such as:',
+        options: [
+          'Government and Political Science',
+          'Fine Art and Theatre Arts only',
+          'Building and Surveying only',
+          'Chemistry and Physics only'
+        ],
+        answer: 0,
+        explanation: 'Edward (1977) linked governance and regulating/controlling members to subjects like Government and Political Science.'
+      },
+      {
+        id: 46,
+        sectionId: 'culture',
+        section: 'Section 2: Culture',
+        question: 'According to Edward (1977), appreciating and preserving aesthetic value and the beauty of nature prompted teaching:',
+        options: [
+          'Fine Art, Theatre Arts, and Cultural and Creative Arts',
+          'Only accounting ledgers',
+          'Only military tactics',
+          'Only traffic signs'
+        ],
+        answer: 0,
+        explanation: 'Edward (1977) stated that appreciating and preserving aesthetic value and beauty of nature prompted Fine Art, Theatre Arts, and Cultural and Creative Arts.'
+      },
+      {
+        id: 47,
+        sectionId: 'culture',
+        section: 'Section 2: Culture',
+        question: 'According to Edward (1977), providing shelter and improving/befitting living in the physical environment relates to subjects like:',
+        options: [
+          'Building and Surveying',
+          'History and Anthropology only',
+          'Religious Studies only',
+          'Foreign Languages only'
+        ],
+        answer: 0,
+        explanation: 'Edward (1977) noted that providing shelter and improving living in the physical environment relates to subjects like Building and Surveying.'
+      },
+
+      // --- Section 3: Socialization (Q48–Q70) ---
+      {
+        id: 48,
+        sectionId: 'socialization',
+        section: 'Section 3: Socialization',
+        question: 'At birth, a human infant is described in the notes as:',
+        options: [
+          'A biological organism with animal needs and impulses, yet having an innate capacity to learn and communicate',
+          'Already possessing full adult social roles and norms',
+          'Unable to learn through social interaction',
+          'Born with complete legal knowledge'
+        ],
+        answer: 0,
+        explanation: 'At birth, the child is a biological organism with animal needs and impulses, knowing nothing about social behavior, but having an innate capacity to learn and communicate.'
+      },
+      {
+        id: 49,
+        sectionId: 'socialization',
+        section: 'Section 3: Socialization',
+        question: 'The innate capacity of a child to learn and internalize culture is referred to as:',
+        options: [
+          'The plasticity of human nature',
+          'Cultural stagnation',
+          'Institutional rigidity',
+          'Social exclusion'
+        ],
+        answer: 0,
+        explanation: 'The notes explicitly call the capacity of a child to learn and internalize culture "the plasticity of human nature".'
+      },
+      {
+        id: 50,
+        sectionId: 'socialization',
+        section: 'Section 3: Socialization',
+        question: 'According to Farayola in the notes, socialization involves:',
+        options: [
+          'Adjusting people to community life through customs, rituals, conventions, expectations, instructions, and examples',
+          'Isolating individuals from community rituals forever',
+          'Replacing all social expectations with genetics',
+          'Ending learning once childhood ends'
+        ],
+        answer: 0,
+        explanation: 'Farayola sees socialization as adjusting people to community life through initiation into customs, beliefs, rituals, conventions, expectations, demands, instructions, and examples.'
+      },
+      {
+        id: 51,
+        sectionId: 'socialization',
+        section: 'Section 3: Socialization',
+        question: 'Why is socialization described as a lifelong process that does not cease in adulthood?',
+        options: [
+          'Because internalization of culture continues across life stages and generations, helping society perpetuate itself',
+          'Because children stop learning after primary school',
+          'Because adults cannot take on new roles',
+          'Because only infants experience socialization'
+        ],
+        answer: 0,
+        explanation: 'Because socialization is continuous, internalization of culture continues across life stages and generations so society perpetuates itself.'
+      },
+      {
+        id: 52,
+        sectionId: 'socialization',
+        section: 'Section 3: Socialization',
+        question: 'Primary socialization takes place primarily in infancy and childhood within:',
+        options: ['The family', 'National parliaments', 'University senates', 'Courtrooms'],
+        answer: 0,
+        explanation: 'Primary socialization occurs in infancy and childhood within the family, where the infant learns language, cognitive skills, and basic behavior patterns and norms.'
+      },
+      {
+        id: 53,
+        sectionId: 'socialization',
+        section: 'Section 3: Socialization',
+        question: 'Secondary socialization typically begins from later childhood and takes place in settings outside the immediate family such as:',
+        options: [
+          'Schools, peer groups, and other formal/institutional settings',
+          'Before conception',
+          'Only in solitary confinement',
+          'Nowhere outside the womb'
+        ],
+        answer: 0,
+        explanation: 'Secondary socialization occurs outside the immediate family in schools, peer groups, and other formal or institutional settings.'
+      },
+      {
+        id: 54,
+        sectionId: 'socialization',
+        section: 'Section 3: Socialization',
+        question: 'How does adult socialization differ from childhood socialization in the notes?',
+        options: [
+          'Adult socialization prepares for new duties and is more likely to change overt behavior, while child socialization moulds basic values',
+          'Child socialization changes overt behavior only, while adult socialization creates instincts',
+          'Adult socialization only happens before age five',
+          'There is no distinction mentioned'
+        ],
+        answer: 0,
+        explanation: 'Adult socialization prepares individuals for new duties (e.g., employee, husband/wife) and is more likely to change overt behavior, whereas child socialization moulds basic values.'
+      },
+      {
+        id: 55,
+        sectionId: 'socialization',
+        section: 'Section 3: Socialization',
+        question: 'Learning the beliefs, values, and norms of a status or group one aspires to join in the future is called:',
+        options: [
+          'Anticipatory socialization',
+          'Re-socialization',
+          'Biological aging',
+          'Cultural extinction'
+        ],
+        answer: 0,
+        explanation: 'Anticipatory socialization is learning the culture, beliefs, values, and norms of a group or status to which a person aspires so they know how to act in the new role.'
+      },
+      {
+        id: 56,
+        sectionId: 'socialization',
+        section: 'Section 3: Socialization',
+        question: 'Re-socialization involves discarding former behavior patterns and accepting new, incompatible ones—for example, when:',
+        options: [
+          'A criminal is rehabilitated and must change their role radically',
+          'A student reads a daily timetable',
+          'A child greets a parent',
+          'A shopper buys groceries'
+        ],
+        answer: 0,
+        explanation: 'Re-socialization is abandoning one way of life for another that is different and incompatible with it, such as when a criminal is rehabilitated.'
+      },
+      {
+        id: 57,
+        sectionId: 'socialization',
+        section: 'Section 3: Socialization',
+        question: 'Saying that "education is a social process" implies all of the following EXCEPT:',
+        options: [
+          'Education occurs in society and is influenced by it',
+          'The social milieu itself educates',
+          'Education has a role in moulding future society',
+          'Education occurs completely outside any social influence'
+        ],
+        answer: 3,
+        explanation: 'Education as a social process means it occurs in society, is influenced by society and other institutions, the social milieu educates, and it helps mould future society.'
+      },
+      {
+        id: 58,
+        sectionId: 'socialization',
+        section: 'Section 3: Socialization',
+        question: 'Why does the notes state that all learning is NOT socialization?',
+        options: [
+          'Because some learned behaviors (like taking drugs or smoking cigarettes in certain groups) may be against norms for participating in social roles',
+          'Because humans never learn anything in life',
+          'Because only reading books counts as learning',
+          'Because schools never teach norms'
+        ],
+        answer: 0,
+        explanation: 'All learning is not socialization because learning things like taking drugs or smoking cigarettes in certain groups can be against norms for participating in social roles.'
+      },
+      {
+        id: 59,
+        sectionId: 'socialization',
+        section: 'Section 3: Socialization',
+        question: 'As an agency of socialization, the family acts as a mini-society and "transmission belt" between the individual and society using:',
+        options: [
+          'Informal methods of social control, including rewards and punishments',
+          'Supreme court decrees only',
+          'Military conscription only',
+          'Automated robots only'
+        ],
+        answer: 0,
+        explanation: 'The family is an intimate primary group acting as a transmission belt between individual and society and uses informal control such as rewards and punishments.'
+      },
+      {
+        id: 60,
+        sectionId: 'socialization',
+        section: 'Section 3: Socialization',
+        question: 'In Talcott Parsons\' (1959) "School Class as a Social System", which four functions does the school class perform simultaneously?',
+        options: [
+          'Emancipation from family, higher-level internalization of values/norms, achievement differentiation, and selection/allocation into adult roles',
+          'Building houses, collecting taxes, printing currency, and policing borders',
+          'Replacing parents, forbidding friendships, banning exams, and ending graduation',
+          'Teaching only sports and ignoring academics'
+        ],
+        answer: 0,
+        explanation: 'Talcott Parsons (1959) identified four functions: (1) emancipation of the child from family, (2) internalization of social values/norms above family level, (3) differentiation of class by achievement, and (4) selection and allocation of human resources into adult roles.'
+      },
+      {
+        id: 61,
+        sectionId: 'socialization',
+        section: 'Section 3: Socialization',
+        question: 'Through the school socialization process, a child acquires values of industrial society such as:',
+        options: [
+          'Achievement orientation, discipline, liberalism, and rationality',
+          'Superstition, lawlessness, and apathy',
+          'Isolation from all rules',
+          'Purely instinctual impulses'
+        ],
+        answer: 0,
+        explanation: 'Going through this process helps the child acquire values of industrial society: achievement orientation, discipline, liberalism, and rationality.'
+      },
+      {
+        id: 62,
+        sectionId: 'socialization',
+        section: 'Section 3: Socialization',
+        question: 'Schools offer two contexts for students: the formal classroom context decided by the prescribed curriculum, and the informal context seen in:',
+        options: [
+          'Interpersonal relationships of students with teachers and among students',
+          'State tax audits',
+          'National census forms',
+          'Foreign embassy treaties'
+        ],
+        answer: 0,
+        explanation: 'The second (informal) context in schools is perceived in interpersonal relationships of students with teachers and among students.'
+      },
+      {
+        id: 63,
+        sectionId: 'socialization',
+        section: 'Section 3: Socialization',
+        question: 'In peer groups, children learn cooperation, adjust needs/desires to peers, and develop:',
+        options: [
+          'A sense of self distinct from the family',
+          'State laws and court procedures',
+          'Biological chromosomes',
+          'Economic inflation'
+        ],
+        answer: 0,
+        explanation: 'Peer groups help children build confidence, learn cooperation, adjust to peers, and develop a sense of self distinct from the family.'
+      },
+      {
+        id: 64,
+        sectionId: 'socialization',
+        section: 'Section 3: Socialization',
+        question: 'In later years, peer groups can become more formally organized groups such as:',
+        options: [
+          'Clubs, societies, fighting gangs, Boys Scouts, and Girls Guides',
+          'Central banks and parliaments',
+          'Supreme courts and treasuries',
+          'Meteorological observatories'
+        ],
+        answer: 0,
+        explanation: 'In later years, peer groups include clubs, societies, fighting gangs, Boys Scouts, Girls Guides, and similar groups, and can have positive or negative impact.'
+      },
+      {
+        id: 65,
+        sectionId: 'socialization',
+        section: 'Section 3: Socialization',
+        question: 'According to the notes, religion in socialization:',
+        options: [
+          'Explains aspects understood through the supernatural, instills fear of hell to deter bad acts, and socializes into the secular order',
+          'Only affects people inside a church building and never shapes attitudes',
+          'Has no role in moral or social behavior',
+          'Replaces family and school completely'
+        ],
+        answer: 0,
+        explanation: 'Religion reflects attempts to explain the supernatural, instills fear of hell to refrain from bad acts, and socializes people into the secular order as well.'
+      },
+      {
+        id: 66,
+        sectionId: 'socialization',
+        section: 'Section 3: Socialization',
+        question: 'In the notes on religion as an agency of socialization, religious leaders like Pastors or Mallams are expected to:',
+        options: [
+          'Demonstrate high morality as role models and preach authentic facts in written liturgies rather than manipulating them for personal interest',
+          'Manipulate liturgies purely for personal desires',
+          'Avoid moral behavior outside ceremonies',
+          'Prevent members from interacting in society'
+        ],
+        answer: 0,
+        explanation: 'Pastors and Mallams should demonstrate high morality as role models and preach authentic facts in written liturgies rather than manipulating them for personal interest.'
+      },
+      {
+        id: 67,
+        sectionId: 'socialization',
+        section: 'Section 3: Socialization',
+        question: 'Which of the following is classified under print mass media in the notes?',
+        options: [
+          'Newspapers, magazines, periodicals, texts, and billboards',
+          'Radio and television',
+          'Video projectors and handset digital devices',
+          'Broadcast satellites'
+        ],
+        answer: 0,
+        explanation: 'Print mass media includes newspapers, magazines, periodicals, texts, and billboards.'
+      },
+      {
+        id: 68,
+        sectionId: 'socialization',
+        section: 'Section 3: Socialization',
+        question: 'Which of the following is classified under electronic mass media in the notes?',
+        options: [
+          'Radio, television, video, projectors, and handset digital devices',
+          'Newspapers and magazines',
+          'Periodicals and billboards',
+          'Printed textbooks'
+        ],
+        answer: 0,
+        explanation: 'Electronic mass media includes radio, television, video, projectors, and handset digital devices.'
+      },
+      {
+        id: 69,
+        sectionId: 'socialization',
+        section: 'Section 3: Socialization',
+        question: 'Mass media performs informative, educational, and entertainment functions in society, and children need guidance in:',
+        options: [
+          'Using their leisure hours and patronizing/utilizing mass media to discourage learning negative ideas',
+          'Avoiding all communication and reading',
+          'Watching media without any parental or adult guidance',
+          'Ignoring all social norms'
+        ],
+        answer: 0,
+        explanation: 'Children need guidance in using their leisure hours and patronizing mass media so they do not cultivate or learn negative ideas.'
+      },
+      {
+        id: 70,
+        sectionId: 'socialization',
+        section: 'Section 3: Socialization',
+        question: 'Formal education differs from casual everyday learning because formal education is socialization with:',
+        options: [
+          'A deliberate purpose and in a desired direction',
+          'Zero structure or curriculum',
+          'No social interaction',
+          'Only accidental outcomes'
+        ],
+        answer: 0,
+        explanation: 'The notes state that formal education is socialization with a deliberate purpose and in a desired direction, taking place through social interaction.'
+      }
+    ];
+
+    // =========================================================================
+    // 5. STATE, PERSISTENCE & HELPERS
+    // =========================================================================
+    const LETTERS = ['A', 'B', 'C', 'D'];
+    const STORAGE = {
+      theme: 'edu202_theme_v1',
+      reviewed: 'edu202_reviewed_sections_v1',
+      bookmarks: 'edu202_bank_bookmarks_v1',
+      knownCards: 'edu202_known_flashcards_v1'
+    };
+
+    const appState = {
+      activeTab: 'notes',
+      reviewedSections: new Set(JSON.parse(localStorage.getItem(STORAGE.reviewed) || '[]')),
+      bookmarkedBankIds: new Set(JSON.parse(localStorage.getItem(STORAGE.bookmarks) || '[]')),
+      knownFlashcards: new Set(JSON.parse(localStorage.getItem(STORAGE.knownCards) || '[]')),
+      flippedFlashcards: new Set(),
+      notesSectionFilter: 'all',
+      bankCategoryFilter: 'All',
+      flashcardSectionFilter: 'all',
+      searchQuery: ''
+    };
+
+    function showToast(message) {
+      const el = document.getElementById('toast-banner');
+      el.textContent = message;
+      el.classList.remove('hidden');
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => el.classList.add('hidden'), 2200);
+    }
+
+    function copyTextSafe(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Copied bank note to clipboard');
+      } catch {
+        showToast('Unable to copy text');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function shuffleArray(list) {
+      const arr = [...list];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function formatClock(secs) {
+      const m = Math.floor(secs / 60);
+      const s = secs % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function highlightHTML(htmlStr, query) {
+      if (!query || query.trim().length < 2) return htmlStr;
+      const escaped = query.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const regex = new RegExp(`(${escaped})(?![^<]*>)`, 'gi');
+      return htmlStr.replace(regex, '<mark class="search-hl">$1</mark>');
+    }
+
+    // Theme Initialization
+    const htmlRoot = document.documentElement;
+    if (localStorage.getItem(STORAGE.theme) === 'dark') {
+      htmlRoot.classList.add('dark');
+    }
+    document.getElementById('theme-toggle-btn').addEventListener('click', () => {
+      const isDark = htmlRoot.classList.toggle('dark');
+      localStorage.setItem(STORAGE.theme, isDark ? 'dark' : 'light');
+    });
+
+    // Tab Navigation
+    function switchTab(tabName) {
+      appState.activeTab = tabName;
+      document.querySelectorAll('.tab-panel').forEach((p) => p.classList.add('hidden'));
+      const activePanel = document.getElementById(`tab-${tabName}`);
+      if (activePanel) activePanel.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-tab').forEach((btn) => {
+        if (btn.dataset.tab === tabName) {
+          btn.className =
+            'nav-tab px-2.5 sm:px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-white dark:bg-slate-900 text-brand-700 dark:text-brand-400 shadow-2xs transition cursor-pointer flex items-center gap-1.5';
+        } else {
+          btn.className =
+            'nav-tab px-2.5 sm:px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition cursor-pointer flex items-center gap-1.5';
+        }
+      });
+
+      if (tabName === 'notes') renderNotesTab();
+      if (tabName === 'study' && studyState.deck.length === 0) initStudyMode('all');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.querySelectorAll('.nav-tab, .tab-trigger').forEach((el) => {
+      el.addEventListener('click', () => {
+        if (el.dataset.tab) switchTab(el.dataset.tab);
+      });
+    });
+
+    // =========================================================================
+    // 6. TAB 1 RENDERING: REVISE & BANK NOTES + 24 3D FLASHCARDS
+    // =========================================================================
+    function updateReadinessUI() {
+      const done = appState.reviewedSections.size;
+      const total = LECTURE_SECTIONS.length;
+      const pct = Math.round((done / total) * 100);
+      document.getElementById('readiness-label').textContent = `${pct}% (${done}/${total} Sections)`;
+      document.getElementById('readiness-bar').style.width = `${pct}%`;
+    }
+
+    function renderSectionFilterTabs() {
+      const bar = document.getElementById('section-filter-tabs');
+      bar.innerHTML = '';
+      const tabs = [
+        { id: 'all', label: 'All 3 Lecture Sections' },
+        ...LECTURE_SECTIONS.map((s) => ({ id: s.id, label: `${s.badge}: ${s.title}` }))
+      ];
+
+      tabs.forEach((t) => {
+        const active = appState.notesSectionFilter === t.id;
+        const reviewed = t.id !== 'all' && appState.reviewedSections.has(t.id);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = active
+          ? 'px-3.5 py-2 rounded-xl bg-brand-600 text-white text-xs font-bold shadow-2xs flex items-center gap-1.5 transition cursor-pointer'
+          : 'px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200/70 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer';
+
+        btn.innerHTML = `<span>${t.label}</span>${
+          reviewed ? '<span class="w-2 h-2 rounded-full bg-emerald-400" title="Reviewed"></span>' : ''
+        }`;
+        btn.addEventListener('click', () => {
+          appState.notesSectionFilter = t.id;
+          renderNotesTab();
+        });
+        bar.appendChild(btn);
+      });
+    }
+
+    function renderBankNotes() {
+      const catBar = document.getElementById('bank-category-tabs');
+      const categories = ['All', 'Bookmarked', 'Scholars & Definitions', 'Core Distinctions', 'Lists & Classifications', 'Exam Traps'];
+      catBar.innerHTML = categories
+        .map((cat) => {
+          const active = appState.bankCategoryFilter === cat;
+          return `<button type="button" data-bcat="${cat}" class="bcat-btn px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${
+            active
+              ? 'bg-brand-600 text-white'
+              : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200/70'
+          }">${cat}${cat === 'Bookmarked' ? ` (${appState.bookmarkedBankIds.size})` : ''}</button>`;
+        })
+        .join('');
+
+      catBar.querySelectorAll('.bcat-btn').forEach((b) => {
+        b.addEventListener('click', () => {
+          appState.bankCategoryFilter = b.dataset.bcat;
+          renderBankNotes();
+        });
+      });
+
+      const q = appState.searchQuery.trim().toLowerCase();
+      const filtered = BANK_NOTES.filter((item) => {
+        if (appState.bankCategoryFilter === 'Bookmarked' && !appState.bookmarkedBankIds.has(item.id)) return false;
+        if (
+          appState.bankCategoryFilter !== 'All' &&
+          appState.bankCategoryFilter !== 'Bookmarked' &&
+          item.category !== appState.bankCategoryFilter
+        )
+          return false;
+        if (!q) return true;
+        return `${item.title} ${item.text} ${item.category}`.toLowerCase().includes(q);
+      });
+
+      const grid = document.getElementById('bank-notes-grid');
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full p-6 text-center text-xs text-slate-500 bg-slate-50 dark:bg-slate-800/60 rounded-2xl">No bank notes match the current filter.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered
+        .map((item) => {
+          const isBookmarked = appState.bookmarkedBankIds.has(item.id);
+          return `
+            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80 flex flex-col justify-between gap-3">
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="px-2 py-0.5 rounded-md bg-brand-100 dark:bg-brand-950 text-brand-700 dark:text-brand-300 text-[10px] font-bold uppercase tracking-wider">${item.category}</span>
+                  <div class="flex items-center gap-1">
+                    <button type="button" data-copy-id="${item.id}" title="Copy note" class="copy-bank-btn p-1.5 rounded-lg hover:bg-slate-200/70 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-400 cursor-pointer">
+                      <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                      </svg>
+                    </button>
+                    <button type="button" data-bm-id="${item.id}" title="Bookmark note" class="bm-bank-btn p-1.5 rounded-lg hover:bg-slate-200/70 dark:hover:bg-slate-700 ${
+                      isBookmarked ? 'text-amber-500' : 'text-slate-400'
+                    } cursor-pointer">
+                      <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="${isBookmarked ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+                <h3 class="font-bold text-sm text-slate-900 dark:text-white">${highlightHTML(item.title, appState.searchQuery)}</h3>
+                <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">${highlightHTML(item.text, appState.searchQuery)}</p>
+              </div>
+              <button type="button" data-practice-sec="${item.section}" class="practice-sec-link self-start text-xs font-bold text-brand-600 dark:text-brand-400 hover:underline cursor-pointer">
+                Practice Section Questions →
+              </button>
+            </div>
+          `;
+        })
+        .join('');
+
+      grid.querySelectorAll('.copy-bank-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const found = BANK_NOTES.find((b) => b.id === btn.dataset.copyId);
+          if (found) copyTextSafe(`${found.title}: ${found.text}`);
+        });
+      });
+
+      grid.querySelectorAll('.bm-bank-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.bmId;
+          if (appState.bookmarkedBankIds.has(id)) appState.bookmarkedBankIds.delete(id);
+          else appState.bookmarkedBankIds.add(id);
+          localStorage.setItem(STORAGE.bookmarks, JSON.stringify([...appState.bookmarkedBankIds]));
+          renderBankNotes();
+        });
+      });
+
+      grid.querySelectorAll('.practice-sec-link').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const sec = btn.dataset.practiceSec;
+          document.getElementById('study-section-select').value = sec;
+          initStudyMode(sec);
+          switchTab('study');
+        });
+      });
+    }
+
+    function renderSectionNotes() {
+      const container = document.getElementById('sections-notes-container');
+      const q = appState.searchQuery.trim().toLowerCase();
+
+      const visibleSections = LECTURE_SECTIONS.filter((sec) => {
+        if (appState.notesSectionFilter !== 'all' && sec.id !== appState.notesSectionFilter) return false;
+        if (!q) return true;
+        const textBlob = [
+          sec.title,
+          sec.summary,
+          ...sec.subtopics.flatMap((st) => [st.heading, ...st.bullets])
+        ]
+          .join(' ')
+          .toLowerCase();
+        return textBlob.includes(q);
+      });
+
+      if (visibleSections.length === 0) {
+        container.innerHTML = `<div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-8 text-center text-sm text-slate-500">No lecture notes matched "${appState.searchQuery}".</div>`;
+        return;
+      }
+
+      container.innerHTML = visibleSections
+        .map((sec) => {
+          const reviewed = appState.reviewedSections.has(sec.id);
+          const subtopicsHtml = sec.subtopics
+            .map(
+              (st) => `
+              <div class="p-4 sm:p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70 space-y-2.5">
+                <h3 class="font-bold text-base text-slate-900 dark:text-white">${highlightHTML(st.heading, appState.searchQuery)}</h3>
+                <ul class="space-y-2">
+                  ${st.bullets
+                    .map(
+                      (b) => `
+                    <li class="flex items-start gap-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                      <span class="w-1.5 h-1.5 rounded-full bg-brand-600 dark:bg-brand-400 mt-2 shrink-0"></span>
+                      <span>${highlightHTML(b, appState.searchQuery)}</span>
+                    </li>`
+                    )
+                    .join('')}
+                </ul>
+              </div>`
+            )
+            .join('');
+
+          return `
+            <article class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-2xs">
+              <div class="p-5 sm:p-7 border-b border-slate-100 dark:border-slate-800 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <div class="space-y-1">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="px-2.5 py-0.5 rounded-lg bg-brand-100 dark:bg-brand-950 text-brand-700 dark:text-brand-300 text-xs font-bold">${sec.badge}</span>
+                    <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">${sec.questionRange}</span>
+                    ${reviewed ? '<span class="px-2.5 py-0.5 rounded-lg bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 text-xs font-bold">Reviewed</span>' : ''}
+                  </div>
+                  <h2 class="text-xl font-extrabold text-slate-900 dark:text-white">${highlightHTML(sec.title, appState.searchQuery)}</h2>
+                  <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">${highlightHTML(sec.summary, appState.searchQuery)}</p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2 shrink-0">
+                  <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border ${
+                    reviewed
+                      ? 'border-emerald-300 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300'
+                      : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200'
+                  } text-xs font-bold cursor-pointer select-none transition">
+                    <input type="checkbox" data-sec-chk="${sec.id}" class="sec-review-chk rounded accent-emerald-600 cursor-pointer" ${reviewed ? 'checked' : ''} />
+                    <span>Mark Section Reviewed</span>
+                  </label>
+
+                  <button type="button" data-sec-prac="${sec.id}" class="sec-practice-btn px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-2xs transition cursor-pointer">
+                    Practice Section Qs
+                  </button>
+                </div>
+              </div>
+
+              <div class="p-5 sm:p-7 space-y-4">${subtopicsHtml}</div>
+            </article>`;
+        })
+        .join('');
+
+      container.querySelectorAll('.sec-review-chk').forEach((chk) => {
+        chk.addEventListener('change', () => {
+          const id = chk.dataset.secChk;
+          if (chk.checked) appState.reviewedSections.add(id);
+          else appState.reviewedSections.delete(id);
+          localStorage.setItem(STORAGE.reviewed, JSON.stringify([...appState.reviewedSections]));
+          renderNotesTab();
+        });
+      });
+
+      container.querySelectorAll('.sec-practice-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const secId = btn.dataset.secPrac;
+          document.getElementById('study-section-select').value = secId;
+          initStudyMode(secId);
+          switchTab('study');
+        });
+      });
+    }
+
+    function renderFlashcards() {
+      document.getElementById('flashcards-stats-label').textContent = `${appState.knownFlashcards.size} of ${FLASHCARDS.length} cards marked as Known`;
+
+      const filterBar = document.getElementById('flashcard-filter-tabs');
+      const filterOpts = [
+        { id: 'all', label: 'All 24 Cards' },
+        { id: 'sociology', label: 'Section 1 (8)' },
+        { id: 'culture', label: 'Section 2 (8)' },
+        { id: 'socialization', label: 'Section 3 (8)' },
+        { id: 'review', label: 'Needs Review' }
+      ];
+      filterBar.innerHTML = filterOpts
+        .map(
+          (f) =>
+            `<button type="button" data-fcfilt="${f.id}" class="fc-filt-btn px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${
+              appState.flashcardSectionFilter === f.id
+                ? 'bg-brand-600 text-white'
+                : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
+            }">${f.label}</button>`
+        )
+        .join('');
+
+      filterBar.querySelectorAll('.fc-filt-btn').forEach((b) => {
+        b.addEventListener('click', () => {
+          appState.flashcardSectionFilter = b.dataset.fcfilt;
+          renderFlashcards();
+        });
+      });
+
+      const q = appState.searchQuery.trim().toLowerCase();
+      const visibleCards = FLASHCARDS.filter((fc) => {
+        if (appState.flashcardSectionFilter === 'review' && appState.knownFlashcards.has(fc.id)) return false;
+        if (
+          appState.flashcardSectionFilter !== 'all' &&
+          appState.flashcardSectionFilter !== 'review' &&
+          fc.section !== appState.flashcardSectionFilter
+        )
+          return false;
+        if (!q) return true;
+        return `${fc.front} ${fc.back}`.toLowerCase().includes(q);
+      });
+
+      const grid = document.getElementById('flashcards-grid');
+      if (visibleCards.length === 0) {
+        grid.innerHTML = `<div class="col-span-full p-6 text-center text-xs text-slate-500 bg-slate-50 dark:bg-slate-800/60 rounded-2xl">No flashcards match this filter.</div>`;
+        return;
+      }
+
+      grid.innerHTML = visibleCards
+        .map((fc) => {
+          const isFlipped = appState.flippedFlashcards.has(fc.id);
+          const isKnown = appState.knownFlashcards.has(fc.id);
+          return `
+            <div class="perspective-1000 h-48">
+              <div data-fcid="${fc.id}" class="fc-card relative w-full h-full preserve-3d cursor-pointer ${isFlipped ? 'rotate-y-180' : ''}">
+                <!-- Front Face -->
+                <div class="absolute inset-0 backface-hidden rounded-2xl border ${
+                  isKnown ? 'border-emerald-300 dark:border-emerald-800' : 'border-brand-200 dark:border-brand-800'
+                } bg-brand-50/60 dark:bg-brand-950/40 p-4 flex flex-col justify-between">
+                  <div class="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-brand-700 dark:text-brand-400">
+                    <span>Prompt • ${fc.id.toUpperCase()}</span>
+                    <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-800 border border-brand-200 dark:border-slate-700">Click to Flip</span>
+                  </div>
+                  <div class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white leading-snug">
+                    ${highlightHTML(fc.front, appState.searchQuery)}
+                  </div>
+                  <div class="flex items-center justify-between">
+                    <span class="text-[11px] font-semibold ${isKnown ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-400'}">
+                      ${isKnown ? '✓ Marked Known' : 'Not yet mastered'}
+                    </span>
+                  </div>
+                </div>
+
+                <!-- Back Face -->
+                <div class="absolute inset-0 backface-hidden rotate-y-180 rounded-2xl border border-emerald-300 dark:border-emerald-700 bg-emerald-50 dark:bg-emerald-950/85 p-4 flex flex-col justify-between">
+                  <div class="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+                    <span>Answer</span>
+                    <span>Click to Flip Back</span>
+                  </div>
+                  <div class="text-xs sm:text-sm font-semibold text-emerald-950 dark:text-emerald-100 leading-snug">
+                    ${highlightHTML(fc.back, appState.searchQuery)}
+                  </div>
+                  <div class="flex items-center gap-2 pt-1" onclick="event.stopPropagation()">
+                    <button type="button" data-know-fc="${fc.id}" class="know-fc-btn flex-1 py-1.5 rounded-xl text-[11px] font-bold transition cursor-pointer ${
+                      isKnown
+                        ? 'bg-emerald-600 text-white'
+                        : 'bg-white dark:bg-slate-800 text-emerald-700 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-700'
+                    }">
+                      ${isKnown ? '✓ Known' : 'Know It'}
+                    </button>
+                    <button type="button" data-rev-fc="${fc.id}" class="rev-fc-btn flex-1 py-1.5 rounded-xl bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 text-[11px] font-bold cursor-pointer">
+                      Review Again
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+
+      grid.querySelectorAll('.fc-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          const id = card.dataset.fcid;
+          if (appState.flippedFlashcards.has(id)) appState.flippedFlashcards.delete(id);
+          else appState.flippedFlashcards.add(id);
+          renderFlashcards();
+        });
+      });
+
+      grid.querySelectorAll('.know-fc-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.knowFc;
+          appState.knownFlashcards.add(id);
+          localStorage.setItem(STORAGE.knownCards, JSON.stringify([...appState.knownFlashcards]));
+          renderFlashcards();
+        });
+      });
+
+      grid.querySelectorAll('.rev-fc-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.revFc;
+          appState.knownFlashcards.delete(id);
+          localStorage.setItem(STORAGE.knownCards, JSON.stringify([...appState.knownFlashcards]));
+          renderFlashcards();
+        });
+      });
+    }
+
+    function renderNotesTab() {
+      updateReadinessUI();
+      renderSectionFilterTabs();
+      renderBankNotes();
+      renderSectionNotes();
+      renderFlashcards();
+    }
+
+    const searchInputEl = document.getElementById('notes-search-input');
+    const clearSearchEl = document.getElementById('clear-search-btn');
+    searchInputEl.addEventListener('input', (e) => {
+      appState.searchQuery = e.target.value;
+      clearSearchEl.classList.toggle('hidden', !appState.searchQuery);
+      renderNotesTab();
+    });
+    clearSearchEl.addEventListener('click', () => {
+      appState.searchQuery = '';
+      searchInputEl.value = '';
+      clearSearchEl.classList.add('hidden');
+      renderNotesTab();
+    });
+
+    // =========================================================================
+    // 7. TAB 2: INSTANT-FEEDBACK STUDY MODE (70 QUESTIONS)
+    // =========================================================================
+    const studyState = {
+      deck: [],
+      index: 0,
+      attempts: {},
+      missedIds: new Set(),
+      streak: 0
+    };
+
+    function initStudyMode(sectionFilter = 'all', customQuestions = null) {
+      let base = [];
+      if (customQuestions) {
+        base = [...customQuestions];
+      } else if (sectionFilter === 'missed') {
+        base = QUESTIONS.filter((q) => studyState.missedIds.has(q.id));
+        if (base.length === 0) {
+          base = [...QUESTIONS];
+          document.getElementById('study-section-select').value = 'all';
+        }
+      } else if (sectionFilter === 'all') {
+        base = [...QUESTIONS];
+      } else {
+        base = QUESTIONS.filter((q) => q.sectionId === sectionFilter);
+      }
+
+      if (document.getElementById('study-shuffle-checkbox').checked) {
+        base = shuffleArray(base);
+      }
+
+      studyState.deck = base;
+      studyState.index = 0;
+      studyState.attempts = {};
+      if (!customQuestions && sectionFilter !== 'missed') {
+        studyState.missedIds = new Set();
+      }
+      studyState.streak = 0;
+
+      document.getElementById('study-summary-card').classList.add('hidden');
+      document.getElementById('study-question-card').classList.remove('hidden');
+      updateStudyStatsUI();
+      renderStudyQuestionUI();
+      renderStudyPaletteUI();
+    }
+
+    function updateStudyStatsUI() {
+      let correct = 0;
+      let missed = 0;
+      Object.entries(studyState.attempts).forEach(([qId, chosen]) => {
+        const q = QUESTIONS.find((item) => item.id === Number(qId));
+        if (q) {
+          if (chosen === q.answer) correct++;
+          else missed++;
+        }
+      });
+      const attempted = correct + missed;
+      const accuracy = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
+
+      document.getElementById('study-streak-badge').textContent = `Streak: ${studyState.streak}`;
+      document.getElementById('study-correct-badge').textContent = `${correct} Correct`;
+      document.getElementById('study-missed-badge').textContent = `${missed} Missed`;
+      document.getElementById('study-accuracy-badge').textContent = `Accuracy: ${accuracy}%`;
+      document.getElementById('study-palette-status').textContent = `${attempted} / ${studyState.deck.length}`;
+    }
+
+    function renderStudyPaletteUI() {
+      const grid = document.getElementById('study-palette-grid');
+      grid.innerHTML = '';
+      studyState.deck.forEach((q, idx) => {
+        const isCurrent = idx === studyState.index;
+        const chosen = studyState.attempts[q.id];
+        const answered = chosen !== undefined;
+        const isRight = answered && chosen === q.answer;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = q.id;
+        let cls = 'h-9 rounded-xl font-bold text-xs flex items-center justify-center transition cursor-pointer ';
+        if (isCurrent) cls += 'bg-brand-600 text-white ring-2 ring-brand-300 dark:ring-brand-700';
+        else if (answered && isRight) cls += 'bg-emerald-500 text-white';
+        else if (answered && !isRight) cls += 'bg-rose-500 text-white';
+        else cls += 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200/70';
+
+        btn.className = cls;
+        btn.addEventListener('click', () => {
+          studyState.index = idx;
+          renderStudyQuestionUI();
+          renderStudyPaletteUI();
+        });
+        grid.appendChild(btn);
+      });
+    }
+
+    function renderStudyQuestionUI() {
+      const total = studyState.deck.length;
+      const q = studyState.deck[studyState.index];
+      const chosen = studyState.attempts[q.id];
+      const answered = chosen !== undefined;
+
+      document.getElementById('study-q-counter').textContent = `Question ${studyState.index + 1} of ${total} (#${q.id})`;
+      document.getElementById('study-q-section').textContent = q.section;
+      document.getElementById('study-progress-bar').style.width = `${Math.round(((studyState.index + 1) / total) * 100)}%`;
+      document.getElementById('study-question-prompt').textContent = q.question;
+
+      const listEl = document.getElementById('study-options-list');
+      listEl.innerHTML = '';
+
+      q.options.forEach((optText, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+
+        let cardCls = 'w-full text-left p-4 rounded-2xl border transition flex items-start gap-3.5 ';
+        let badgeCls = 'w-8 h-8 rounded-xl font-bold text-sm flex items-center justify-center shrink-0 mt-0.5 ';
+        let tagHtml = '';
+
+        if (!answered) {
+          cardCls +=
+            'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/80 hover:border-brand-400 hover:bg-brand-50/40 dark:hover:bg-brand-950/35 cursor-pointer';
+          badgeCls += 'bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200';
+        } else {
+          cardCls += 'cursor-default ';
+          if (idx === q.answer) {
+            cardCls +=
+              'border-2 border-emerald-500 bg-emerald-50 dark:bg-emerald-950/70 text-emerald-950 dark:text-emerald-100 font-semibold';
+            badgeCls += 'bg-emerald-600 text-white';
+            tagHtml =
+              '<span class="ml-auto px-2.5 py-0.5 rounded-lg bg-emerald-600 text-white text-[11px] font-bold shrink-0">Correct Answer</span>';
+          } else if (idx === chosen && chosen !== q.answer) {
+            cardCls +=
+              'border-2 border-rose-500 bg-rose-50 dark:bg-rose-950/70 text-rose-950 dark:text-rose-100 font-semibold';
+            badgeCls += 'bg-rose-600 text-white';
+            tagHtml =
+              '<span class="ml-auto px-2.5 py-0.5 rounded-lg bg-rose-600 text-white text-[11px] font-bold shrink-0">Your Choice</span>';
+          } else {
+            cardCls +=
+              'border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-900/40 text-slate-400 dark:text-slate-500 opacity-75';
+            badgeCls += 'bg-slate-200/70 dark:bg-slate-800 text-slate-500';
+          }
+        }
+
+        btn.className = cardCls;
+        btn.innerHTML = `
+          <span class="${badgeCls}">${LETTERS[idx]}</span>
+          <span class="text-sm sm:text-base leading-snug pt-1">${optText}</span>
+          ${tagHtml}
+        `;
+
+        if (!answered) {
+          btn.addEventListener('click', () => handleStudySelection(idx));
+        }
+        listEl.appendChild(btn);
+      });
+
+      const expPanel = document.getElementById('study-explanation-panel');
+      const expTitle = document.getElementById('study-explanation-title');
+      if (answered) {
+        const isRight = chosen === q.answer;
+        expPanel.classList.remove('hidden');
+        if (isRight) {
+          expPanel.className =
+            'animate-reveal rounded-2xl p-4 sm:p-5 border border-emerald-200 dark:border-emerald-800 bg-emerald-50/80 dark:bg-emerald-950/45 space-y-2.5';
+          expTitle.className =
+            'flex items-center gap-2 font-bold text-sm sm:text-base text-emerald-800 dark:text-emerald-300';
+          expTitle.innerHTML = `
+            <svg class="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+            </svg>
+            <span>Correct! Option ${LETTERS[q.answer]} is right.</span>`;
+        } else {
+          expPanel.className =
+            'animate-reveal rounded-2xl p-4 sm:p-5 border border-rose-200 dark:border-rose-800 bg-rose-50/80 dark:bg-rose-950/45 space-y-2.5';
+          expTitle.className =
+            'flex items-center gap-2 font-bold text-sm sm:text-base text-rose-800 dark:text-rose-300';
+          expTitle.innerHTML = `
+            <svg class="w-5 h-5 text-rose-600 dark:text-rose-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/>
+            </svg>
+            <span>Missed! Correct answer: ${LETTERS[q.answer]} — ${q.options[q.answer]}</span>`;
+        }
+        document.getElementById('study-explanation-body').textContent = q.explanation;
+        document.getElementById('study-explanation-source').textContent = `Reference: ${q.section}`;
+        document.getElementById('study-open-section-note-btn').onclick = () => {
+          appState.notesSectionFilter = q.sectionId;
+          switchTab('notes');
+        };
+      } else {
+        expPanel.classList.add('hidden');
+      }
+
+      document.getElementById('study-prev-btn').disabled = studyState.index === 0;
+      document.getElementById('study-next-label').textContent =
+        studyState.index === total - 1 ? 'Finish Session' : 'Next Question';
+    }
+
+    function handleStudySelection(idx) {
+      const q = studyState.deck[studyState.index];
+      studyState.attempts[q.id] = idx;
+      if (idx === q.answer) {
+        studyState.streak++;
+        studyState.missedIds.delete(q.id);
+      } else {
+        studyState.streak = 0;
+        studyState.missedIds.add(q.id);
+      }
+      updateStudyStatsUI();
+      renderStudyQuestionUI();
+      renderStudyPaletteUI();
+    }
+
+    document.getElementById('study-section-select').addEventListener('change', (e) => initStudyMode(e.target.value));
+    document.getElementById('study-shuffle-checkbox').addEventListener('change', () =>
+      initStudyMode(document.getElementById('study-section-select').value)
+    );
+    document.getElementById('study-reset-btn').addEventListener('click', () =>
+      initStudyMode(document.getElementById('study-section-select').value)
+    );
+    document.getElementById('study-prev-btn').addEventListener('click', () => {
+      if (studyState.index > 0) {
+        studyState.index--;
+        renderStudyQuestionUI();
+        renderStudyPaletteUI();
+      }
+    });
+    document.getElementById('study-next-btn').addEventListener('click', () => {
+      if (studyState.index < studyState.deck.length - 1) {
+        studyState.index++;
+        renderStudyQuestionUI();
+        renderStudyPaletteUI();
+      } else {
+        const total = studyState.deck.length;
+        const missedDeck = studyState.deck.filter(
+          (q) => studyState.attempts[q.id] !== undefined && studyState.attempts[q.id] !== q.answer
+        );
+        const answeredCount = Object.keys(studyState.attempts).length;
+        const correctCount = answeredCount - missedDeck.length;
+
+        document.getElementById('study-summary-text').textContent =
+          `You answered ${correctCount} out of ${total} questions correctly (${missedDeck.length} missed).`;
+
+        const retryBtn = document.getElementById('study-retry-missed-btn');
+        if (missedDeck.length > 0) {
+          retryBtn.classList.remove('hidden');
+          retryBtn.textContent = `Retry Missed Questions Only (${missedDeck.length})`;
+          retryBtn.onclick = () => initStudyMode('missed', missedDeck);
+        } else {
+          retryBtn.classList.add('hidden');
+        }
+
+        document.getElementById('study-question-card').classList.add('hidden');
+        document.getElementById('study-summary-card').classList.remove('hidden');
+      }
+    });
+    document.getElementById('study-restart-btn').addEventListener('click', () =>
+      initStudyMode(document.getElementById('study-section-select').value)
+    );
+
+    // =========================================================================
+    // 8. TAB 3 & MODAL: TIMED CBT EXAM SIMULATOR
+    // =========================================================================
+    const examState = {
+      qCount: 70,
+      durationMins: 45,
+      questions: [],
+      currentIndex: 0,
+      userAnswers: {},
+      flaggedIds: new Set(),
+      timerId: null,
+      secondsLeft: 2700,
+      elapsedSeconds: 0,
+      isSubmitted: false,
+      reviewFilter: 'all'
+    };
+
+    document.querySelectorAll('.exam-count-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.exam-count-btn').forEach((b) => {
+          b.className =
+            'exam-count-btn p-3 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-bold text-sm text-center transition cursor-pointer';
+        });
+        btn.className =
+          'exam-count-btn p-3 rounded-2xl border-2 border-brand-600 bg-brand-50 dark:bg-brand-950/60 text-brand-800 dark:text-brand-300 font-extrabold text-sm text-center transition cursor-pointer';
+        examState.qCount = parseInt(btn.dataset.qcount, 10);
+      });
+    });
+
+    document.querySelectorAll('.exam-time-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.exam-time-btn').forEach((b) => {
+          b.className =
+            'exam-time-btn p-3 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-bold text-sm text-center transition cursor-pointer';
+        });
+        btn.className =
+          'exam-time-btn p-3 rounded-2xl border-2 border-brand-600 bg-brand-50 dark:bg-brand-950/60 text-brand-800 dark:text-brand-300 font-extrabold text-sm text-center transition cursor-pointer';
+        examState.durationMins = parseInt(btn.dataset.mins, 10);
+      });
+    });
+
+    function launchCbtExamModal() {
+      if (examState.timerId) clearInterval(examState.timerId);
+
+      const shuffleQ = document.getElementById('exam-shuffle-q').checked;
+      const shuffleOpt = document.getElementById('exam-shuffle-opt').checked;
+
+      const pool = shuffleQ ? shuffleArray(QUESTIONS) : [...QUESTIONS];
+      const selectedPool = pool.slice(0, examState.qCount);
+
+      examState.questions = selectedPool.map((q) => {
+        const indexed = q.options.map((text, idx) => ({ text, isRight: idx === q.answer }));
+        const finalOpts = shuffleOpt ? shuffleArray(indexed) : indexed;
+        return {
+          ...q,
+          displayOptions: finalOpts.map((o) => o.text),
+          correctDisplayIdx: finalOpts.findIndex((o) => o.isRight)
+        };
+      });
+
+      examState.currentIndex = 0;
+      examState.userAnswers = {};
+      examState.flaggedIds = new Set();
+      examState.isSubmitted = false;
+      examState.elapsedSeconds = 0;
+      examState.secondsLeft = examState.durationMins === 0 ? 0 : examState.durationMins * 60;
+
+      updateModalClockUI();
+      examState.timerId = setInterval(() => {
+        if (examState.isSubmitted) return;
+        examState.elapsedSeconds++;
+        if (examState.durationMins > 0) {
+          examState.secondsLeft--;
+          updateModalClockUI();
+          if (examState.secondsLeft <= 0) {
+            clearInterval(examState.timerId);
+            document.getElementById('confirm-submit-dialog').classList.add('hidden');
+            gradeAndCloseModal();
+          }
+        } else {
+          updateModalClockUI();
+        }
+      }, 1000);
+
+      document.getElementById('cbt-exam-modal').classList.remove('hidden');
+      renderModalQuestion();
+      renderModalPalette();
+    }
+
+    document.getElementById('start-cbt-exam-btn').addEventListener('click', launchCbtExamModal);
+    document.getElementById('open-cbt-launcher-btn').addEventListener('click', () => {
+      switchTab('exam');
+      launchCbtExamModal();
+    });
+    document.getElementById('hero-cbt-modal-btn').addEventListener('click', () => {
+      switchTab('exam');
+      launchCbtExamModal();
+    });
+
+    function updateModalClockUI() {
+      const textEl = document.getElementById('modal-timer-text');
+      const boxEl = document.getElementById('modal-timer-box');
+
+      if (examState.durationMins === 0) {
+        textEl.textContent = `Elapsed ${formatClock(examState.elapsedSeconds)}`;
+        boxEl.className =
+          'flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-brand-50 dark:bg-brand-950 border border-brand-200 dark:border-brand-800 text-brand-800 dark:text-brand-300 font-mono font-bold text-sm';
+        return;
+      }
+
+      textEl.textContent = formatClock(Math.max(0, examState.secondsLeft));
+      if (examState.secondsLeft <= 60) {
+        boxEl.className =
+          'timer-urgent flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-rose-100 dark:bg-rose-950 border border-rose-300 text-rose-800 dark:text-rose-200 font-mono font-bold text-sm';
+      } else if (examState.secondsLeft <= 300) {
+        boxEl.className =
+          'flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-amber-100 dark:bg-amber-950 border border-amber-300 text-amber-800 dark:text-amber-200 font-mono font-bold text-sm';
+      } else {
+        boxEl.className =
+          'flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-brand-50 dark:bg-brand-950 border border-brand-200 dark:border-brand-800 text-brand-800 dark:text-brand-300 font-mono font-bold text-sm';
+      }
+    }
+
+    function renderModalQuestion() {
+      const total = examState.questions.length;
+      const q = examState.questions[examState.currentIndex];
+      const selected = examState.userAnswers[q.id];
+      const flagged = examState.flaggedIds.has(q.id);
+      const answeredTotal = Object.keys(examState.userAnswers).length;
+
+      document.getElementById('modal-answered-counter').textContent = `Answered: ${answeredTotal} / ${total}`;
+      document.getElementById('modal-palette-status').textContent = `${answeredTotal} / ${total}`;
+      document.getElementById('modal-q-badge').textContent = `Question ${examState.currentIndex + 1} of ${total}`;
+      document.getElementById('modal-q-section').textContent = q.section;
+      document.getElementById('modal-q-prompt').textContent = q.question;
+
+      const flagBtn = document.getElementById('modal-flag-btn');
+      const flagText = document.getElementById('modal-flag-text');
+      if (flagged) {
+        flagBtn.className =
+          'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-amber-300 bg-amber-100 dark:bg-amber-950 text-amber-900 dark:text-amber-200 text-xs font-semibold transition cursor-pointer';
+        flagText.textContent = 'Flagged';
+      } else {
+        flagBtn.className =
+          'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-semibold transition cursor-pointer';
+        flagText.textContent = 'Flag for Review';
+      }
+
+      const listEl = document.getElementById('modal-options-list');
+      listEl.innerHTML = '';
+      q.displayOptions.forEach((optText, idx) => {
+        const isSel = selected === idx;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = isSel
+          ? 'w-full text-left p-4 rounded-2xl border-2 border-brand-600 bg-brand-50/80 dark:bg-brand-950/60 flex items-start gap-3.5 transition cursor-pointer'
+          : 'w-full text-left p-4 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/80 hover:border-brand-300 flex items-start gap-3.5 transition cursor-pointer';
+
+        const badgeCls = isSel
+          ? 'w-8 h-8 rounded-xl bg-brand-600 text-white font-bold text-sm flex items-center justify-center shrink-0 mt-0.5'
+          : 'w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-sm flex items-center justify-center shrink-0 mt-0.5';
+
+        btn.innerHTML = `
+          <span class="${badgeCls}">${LETTERS[idx]}</span>
+          <span class="text-sm sm:text-base font-medium leading-snug pt-1">${optText}</span>
+        `;
+        btn.addEventListener('click', () => {
+          examState.userAnswers[q.id] = idx;
+          renderModalQuestion();
+          renderModalPalette();
+        });
+        listEl.appendChild(btn);
+      });
+
+      document.getElementById('modal-prev-btn').disabled = examState.currentIndex === 0;
+      document.getElementById('modal-next-label').textContent =
+        examState.currentIndex === total - 1 ? 'Review & Submit' : 'Next';
+    }
+
+    function renderModalPalette() {
+      const grid = document.getElementById('modal-palette-grid');
+      grid.innerHTML = '';
+      examState.questions.forEach((q, idx) => {
+        const isCurr = idx === examState.currentIndex;
+        const isAns = examState.userAnswers[q.id] !== undefined;
+        const isFlg = examState.flaggedIds.has(q.id);
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = idx + 1;
+        let cls = 'h-9 rounded-xl font-bold text-xs flex items-center justify-center transition cursor-pointer ';
+        if (isCurr) cls += 'bg-brand-600 text-white ring-2 ring-brand-300 dark:ring-brand-700';
+        else if (isFlg) cls += 'bg-amber-400 text-slate-950';
+        else if (isAns) cls += 'bg-emerald-500 text-white';
+        else cls += 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200/70';
+
+        btn.className = cls;
+        btn.addEventListener('click', () => {
+          examState.currentIndex = idx;
+          renderModalQuestion();
+          renderModalPalette();
+        });
+        grid.appendChild(btn);
+      });
+    }
+
+    document.getElementById('modal-flag-btn').addEventListener('click', () => {
+      const q = examState.questions[examState.currentIndex];
+      if (examState.flaggedIds.has(q.id)) examState.flaggedIds.delete(q.id);
+      else examState.flaggedIds.add(q.id);
+      renderModalQuestion();
+      renderModalPalette();
+    });
+
+    document.getElementById('modal-clear-btn').addEventListener('click', () => {
+      const q = examState.questions[examState.currentIndex];
+      delete examState.userAnswers[q.id];
+      renderModalQuestion();
+      renderModalPalette();
+    });
+
+    document.getElementById('modal-prev-btn').addEventListener('click', () => {
+      if (examState.currentIndex > 0) {
+        examState.currentIndex--;
+        renderModalQuestion();
+        renderModalPalette();
+      }
+    });
+
+    document.getElementById('modal-next-btn').addEventListener('click', () => {
+      if (examState.currentIndex < examState.questions.length - 1) {
+        examState.currentIndex++;
+        renderModalQuestion();
+        renderModalPalette();
+      } else {
+        openConfirmSubmitDialog();
+      }
+    });
+
+    document.getElementById('modal-minimize-btn').addEventListener('click', () => {
+      if (examState.timerId) clearInterval(examState.timerId);
+      document.getElementById('cbt-exam-modal').classList.add('hidden');
+    });
+
+    function openConfirmSubmitDialog() {
+      const total = examState.questions.length;
+      const done = Object.keys(examState.userAnswers).length;
+      const unanswered = total - done;
+      const flagged = examState.flaggedIds.size;
+
+      document.getElementById('confirm-submit-summary').textContent = `You have answered ${done} of ${total} questions.`;
+      const warn = document.getElementById('confirm-submit-warning');
+      if (unanswered > 0 || flagged > 0) {
+        warn.textContent = `${unanswered} unanswered question(s) and ${flagged} flagged question(s) remain.`;
+        warn.classList.remove('hidden');
+      } else {
+        warn.classList.add('hidden');
+      }
+      document.getElementById('confirm-submit-dialog').classList.remove('hidden');
+    }
+
+    document.getElementById('modal-submit-exam-btn').addEventListener('click', openConfirmSubmitDialog);
+    document.getElementById('cancel-submit-btn').addEventListener('click', () =>
+      document.getElementById('confirm-submit-dialog').classList.add('hidden')
+    );
+    document.getElementById('final-submit-btn').addEventListener('click', () => {
+      document.getElementById('confirm-submit-dialog').classList.add('hidden');
+      gradeAndCloseModal();
+    });
+
+    function gradeAndCloseModal() {
+      examState.isSubmitted = true;
+      if (examState.timerId) clearInterval(examState.timerId);
+      document.getElementById('cbt-exam-modal').classList.add('hidden');
+
+      const total = examState.questions.length;
+      let correct = 0;
+      let incorrect = 0;
+      let unanswered = 0;
+      const secStats = {};
+      LECTURE_SECTIONS.forEach((s) => {
+        secStats[s.id] = { title: `${s.badge}: ${s.title}`, total: 0, correct: 0 };
+      });
+      const missedOriginals = [];
+
+      examState.questions.forEach((q) => {
+        secStats[q.sectionId].total++;
+        const chosen = examState.userAnswers[q.id];
+        if (chosen === undefined) {
+          unanswered++;
+          missedOriginals.push(QUESTIONS.find((orig) => orig.id === q.id));
+        } else if (chosen === q.correctDisplayIdx) {
+          correct++;
+          secStats[q.sectionId].correct++;
+        } else {
+          incorrect++;
+          missedOriginals.push(QUESTIONS.find((orig) => orig.id === q.id));
+        }
+      });
+
+      const pct = Math.round((correct / total) * 100);
+      document.getElementById('exam-score-fraction').textContent = `${correct} / ${total}`;
+      document.getElementById('exam-score-pct').textContent = `${pct}%`;
+      document.getElementById('res-correct-count').textContent = correct;
+      document.getElementById('res-incorrect-count').textContent = incorrect;
+      document.getElementById('res-unanswered-count').textContent = unanswered;
+      document.getElementById('res-time-used').textContent = formatClock(examState.elapsedSeconds);
+
+      const gradeBadge = document.getElementById('exam-grade-badge');
+      const remark = document.getElementById('exam-grade-remark');
+      if (pct >= 80) {
+        gradeBadge.textContent = 'Distinction (A)';
+        remark.textContent = 'Outstanding mastery of EDU 202! You are ready for the exam.';
+      } else if (pct >= 70) {
+        gradeBadge.textContent = 'Very Good (B)';
+        remark.textContent = 'Strong result! Review any missed items below to reach 100%.';
+      } else if (pct >= 50) {
+        gradeBadge.textContent = 'Credit / Pass (C/D)';
+        remark.textContent = 'Solid start. Send your missed questions to Study Mode for instant explanations.';
+      } else {
+        gradeBadge.textContent = 'Needs Revision';
+        remark.textContent = 'Review the 3 Lecture Sections and flashcards, then practice in Study Mode.';
+      }
+
+      const breakdownEl = document.getElementById('exam-section-breakdown');
+      breakdownEl.innerHTML = Object.values(secStats)
+        .filter((st) => st.total > 0)
+        .map((st) => {
+          const sPct = Math.round((st.correct / st.total) * 100);
+          return `
+            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700">
+              <div class="text-xs font-bold truncate">${st.title}</div>
+              <div class="mt-2 flex items-baseline justify-between">
+                <span class="text-lg font-extrabold">${st.correct}/${st.total}</span>
+                <span class="text-xs font-bold text-brand-600 dark:text-brand-400">${sPct}%</span>
+              </div>
+              <div class="mt-2 w-full h-1.5 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
+                <div class="h-full bg-brand-600 rounded-full" style="width:${sPct}%"></div>
+              </div>
+            </div>`;
+        })
+        .join('');
+
+      const sendMissedBtn = document.getElementById('exam-send-missed-btn');
+      if (missedOriginals.length > 0) {
+        sendMissedBtn.classList.remove('hidden');
+        sendMissedBtn.textContent = `Send ${missedOriginals.length} Missed Questions to Study Mode`;
+        sendMissedBtn.onclick = () => {
+          initStudyMode('missed', missedOriginals);
+          switchTab('study');
+        };
+      } else {
+        sendMissedBtn.classList.add('hidden');
+      }
+
+      examState.reviewFilter = 'all';
+      renderExamReviewItems();
+
+      switchTab('exam');
+      document.getElementById('exam-config-panel').classList.add('hidden');
+      document.getElementById('exam-results-panel').classList.remove('hidden');
+    }
+
+    document.querySelectorAll('.res-filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        examState.reviewFilter = btn.dataset.rfilter;
+        document.querySelectorAll('.res-filter-btn').forEach((b) => {
+          b.className =
+            b.dataset.rfilter === examState.reviewFilter
+              ? 'res-filter-btn px-3.5 py-1.5 rounded-xl bg-brand-600 text-white text-xs font-bold cursor-pointer'
+              : 'res-filter-btn px-3.5 py-1.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-bold cursor-pointer';
+        });
+        renderExamReviewItems();
+      });
+    });
+
+    function renderExamReviewItems() {
+      const container = document.getElementById('exam-review-items');
+      const filtered = examState.questions
+        .map((q, idx) => ({ q, idx }))
+        .filter(({ q }) => {
+          const chosen = examState.userAnswers[q.id];
+          const isRight = chosen === q.correctDisplayIdx;
+          if (examState.reviewFilter === 'correct') return isRight;
+          if (examState.reviewFilter === 'incorrect') return !isRight;
+          if (examState.reviewFilter === 'flagged') return examState.flaggedIds.has(q.id);
+          return true;
+        });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-8 text-center text-sm text-slate-500">No questions match this filter.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered
+        .map(({ q, idx }) => {
+          const chosen = examState.userAnswers[q.id];
+          const isRight = chosen === q.correctDisplayIdx;
+          const optsHtml = q.displayOptions
+            .map((optText, oIdx) => {
+              const rightOpt = oIdx === q.correctDisplayIdx;
+              const userOpt = oIdx === chosen;
+              const cls = rightOpt
+                ? 'bg-emerald-50 dark:bg-emerald-950/60 border-emerald-400 text-emerald-950 dark:text-emerald-100 font-semibold'
+                : userOpt
+                ? 'bg-rose-50 dark:bg-rose-950/60 border-rose-300 text-rose-950 dark:text-rose-100'
+                : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300';
+              return `<div class="p-3 rounded-xl border text-sm flex items-start gap-3 ${cls}"><span class="font-bold">${LETTERS[oIdx]}.</span><span>${optText}</span></div>`;
+            })
+            .join('');
+
+          return `
+            <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 space-y-4 shadow-2xs">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="px-2.5 py-1 rounded-lg bg-brand-50 dark:bg-brand-950 text-brand-700 dark:text-brand-300 text-xs font-bold">Q${idx + 1}</span>
+                  <span class="text-xs text-slate-500">${q.section}</span>
+                </div>
+                <span class="px-2.5 py-1 rounded-lg text-xs font-bold ${
+                  isRight
+                    ? 'bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300'
+                    : 'bg-rose-100 dark:bg-rose-950 text-rose-800 dark:text-rose-300'
+                }">
+                  ${isRight ? 'Correct' : chosen === undefined ? 'Unanswered' : 'Incorrect'}
+                </span>
+              </div>
+              <p class="font-bold text-base">${q.question}</p>
+              <div class="space-y-2">${optsHtml}</div>
+              <div class="p-3.5 rounded-2xl bg-brand-50/70 dark:bg-brand-950/45 border border-brand-100 dark:border-brand-900 text-xs sm:text-sm leading-relaxed">
+                <strong class="text-brand-800 dark:text-brand-300">Note Explanation: </strong>${q.explanation}
+              </div>
+            </div>`;
+        })
+        .join('');
+    }
+
+    document.getElementById('exam-retake-btn').addEventListener('click', launchCbtExamModal);
+    document.getElementById('exam-back-setup-btn').addEventListener('click', () => {
+      document.getElementById('exam-results-panel').classList.add('hidden');
+      document.getElementById('exam-config-panel').classList.remove('hidden');
+    });
+
+    // Global Keyboard Shortcuts (Study Mode + CBT Modal)
+    document.addEventListener('keydown', (e) => {
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
+      const key = e.key.toLowerCase();
+
+      // Active CBT Modal shortcuts
+      if (!document.getElementById('cbt-exam-modal').classList.contains('hidden')) {
+        if (!document.getElementById('confirm-submit-dialog').classList.contains('hidden')) return;
+        const q = examState.questions[examState.currentIndex];
+        if (['a', 'b', 'c', 'd', '1', '2', '3', '4'].includes(key)) {
+          const idx = { a: 0, '1': 0, b: 1, '2': 1, c: 2, '3': 2, d: 3, '4': 3 }[key];
+          examState.userAnswers[q.id] = idx;
+          renderModalQuestion();
+          renderModalPalette();
+        } else if (e.key === 'ArrowRight') {
+          document.getElementById('modal-next-btn').click();
+        } else if (e.key === 'ArrowLeft') {
+          document.getElementById('modal-prev-btn').click();
+        } else if (key === 'f') {
+          document.getElementById('modal-flag-btn').click();
+        }
+        return;
+      }
+
+      // Study Mode shortcuts
+      if (appState.activeTab === 'study' && document.getElementById('study-summary-card').classList.contains('hidden')) {
+        const q = studyState.deck[studyState.index];
+        if (['a', 'b', 'c', 'd', '1', '2', '3', '4'].includes(key) && studyState.attempts[q.id] === undefined) {
+          const idx = { a: 0, '1': 0, b: 1, '2': 1, c: 2, '3': 2, d: 3, '4': 3 }[key];
+          handleStudySelection(idx);
+        } else if (e.key === 'ArrowRight') {
+          document.getElementById('study-next-btn').click();
+        } else if (e.key === 'ArrowLeft') {
+          document.getElementById('study-prev-btn').click();
+        }
+      }
+    });
+
+    // Initialize default view
+    switchTab('notes');
+  </script>
+</body>
+</html>
