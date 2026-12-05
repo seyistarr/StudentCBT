@@ -256,11 +256,14 @@
       deferredPrompt = null;
     });
 
-    // 📋 Course Data - 3 Courses
+    // 📋 Course Data - 4 Courses
+    // `file` = the actual HTML file that will be opened on click
+    // (kept separate from `code` so case-sensitive filenames like edu202.html work correctly)
     const courses = [
-      { code: "COS121", title: "Problem Solving" },
-      { code: "LASUED-CSC124", title: "Learning Theories for ICT Teachers and Pedagogical Applications in the Classroom" },
-      { code: "LASUED-CSC125", title: "Application of Information Systems in Education" }
+      { code: "COS121", title: "Problem Solving", file: "COS121.html" },
+      { code: "LASUED-CSC124", title: "Learning Theories for ICT Teachers and Pedagogical Applications in the Classroom", file: "LASUED-CSC124.html" },
+      { code: "LASUED-CSC125", title: "Application of Information Systems in Education", file: "LASUED-CSC125.html" },
+      { code: "EDU202", title: "Educational Foundations and Management", file: "edu202.html" }
     ];
 
     // 🏗 Generate Course Cards
@@ -269,7 +272,7 @@
     courses.forEach(course => {
       const card = document.createElement('div');
       card.className = "course-card px-4 py-4 flex items-center gap-3 shadow-sm";
-      card.setAttribute('data-href', `${course.code}.html`);
+      card.setAttribute('data-href', course.file);
       
       card.innerHTML = `
         <div class="w-10 h-10 rounded-full bg-purple-100 flex items-center justify-center text-[#5A2D82] flex-shrink-0">
@@ -312,13 +315,13 @@
     // Step 5: QR Share Logic (Before Splash + Service Worker)
     // 📤 QR Share Logic
     const CBT_URL = (() => {
-  const url = window.location.href;
-  // If it's just the domain with no path, return as-is
-  // If Vercel strips the filename, reconstruct it
-  if (url.endsWith('.html') || url.endsWith('/')) return url;
-  // Force full path
-  return window.location.origin + window.location.pathname;
-})();
+      const url = window.location.href;
+      // If it's just the domain with no path, return as-is
+      // If Vercel strips the filename, reconstruct it
+      if (url.endsWith('.html') || url.endsWith('/')) return url;
+      // Force full path
+      return window.location.origin + window.location.pathname;
+    })();
     let qrGenerated = false;
 
     function openQR() {
