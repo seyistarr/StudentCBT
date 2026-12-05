@@ -78,6 +78,25 @@
       border-radius: 4px;
       font-weight: 600;
     }
+    /* Smooth 3D card flip styles for the dedicated Flip Cards study view */
+    .flip-scene {
+      perspective: 1200px;
+    }
+    .flip-card-inner {
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .flip-card-inner.is-flipped {
+      transform: rotateY(180deg);
+    }
+    .flip-card-face {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .flip-card-back {
+      transform: rotateY(180deg);
+    }
   </style>
 </head>
 <body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 font-sans antialiased min-h-screen flex flex-col selection:bg-brand-200 selection:text-brand-900 transition-colors duration-200">
@@ -100,15 +119,15 @@
             EDU 202 — Foundations of Education II
           </div>
           <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400 hidden md:block truncate">
-            Sociology of Education, Culture &amp; Socialization CBT &amp; Revision Hub
+            Sociology of Education, Culture &amp; Socialization CBT &amp; Revision Hub &bull; <span class="font-semibold text-brand-700 dark:text-brand-400">Learning Architect: Archangelstr</span>
           </div>
         </div>
       </button>
 
-      <!-- Core 3-View Navigation Switcher + Theme Toggle -->
+      <!-- Core 4-View Navigation Switcher + Theme Toggle -->
       <div class="flex items-center gap-1.5 sm:gap-2">
-        <nav aria-label="Primary Views" class="flex items-center gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-2xl border border-slate-200/80 dark:border-slate-700">
-          <button type="button" data-nav="notes" class="nav-tab px-3 sm:px-4 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer flex items-center gap-1.5">
+        <nav aria-label="Primary Views" class="flex items-center gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-2xl border border-slate-200/80 dark:border-slate-700 overflow-x-auto max-w-[72vw] sm:max-w-none">
+          <button type="button" data-nav="notes" class="nav-tab px-2.5 sm:px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer flex items-center gap-1.5 shrink-0">
             <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
               <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
               <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
@@ -116,7 +135,7 @@
             <span>Revise Notes</span>
           </button>
 
-          <button type="button" data-nav="study" class="nav-tab px-3 sm:px-4 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer flex items-center gap-1.5">
+          <button type="button" data-nav="study" class="nav-tab px-2.5 sm:px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer flex items-center gap-1.5 shrink-0">
             <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
               <path d="M9 18h6"/>
               <path d="M10 22h4"/>
@@ -125,7 +144,15 @@
             <span>Study Mode</span>
           </button>
 
-          <button type="button" data-nav="exam" class="nav-tab px-3 sm:px-4 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer flex items-center gap-1.5">
+          <button type="button" data-nav="flipcards" class="nav-tab px-2.5 sm:px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer flex items-center gap-1.5 shrink-0">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="5" width="14" height="14" rx="2"/>
+              <path d="M7 3h12a2 2 0 0 1 2 2v12"/>
+            </svg>
+            <span>Flip Cards</span>
+          </button>
+
+          <button type="button" data-nav="exam" class="nav-tab px-2.5 sm:px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer flex items-center gap-1.5 shrink-0">
             <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="10"/>
               <polyline points="12 6 12 12 16 14"/>
@@ -164,13 +191,13 @@
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
         <div class="max-w-2xl space-y-2.5">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-xs font-bold uppercase tracking-wider">
-            <span>EDU 202 • 6 Modules • 28 Flashcards • 70 CBT Questions</span>
+            <span>EDU 202 • 6 Modules • 50 Flip Cards • 70 CBT Questions</span>
           </div>
           <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
             Revise Notes, Bank Key Scholars &amp; Master All 70 CBT Questions
           </h1>
           <p class="text-brand-100 text-xs sm:text-sm leading-relaxed">
-            Study all six detailed modules drawn directly from your EDU 202 lecture notes, inspect the searchable <strong>Exam Bank Notes</strong> and <strong>Rapid Revision Checklist</strong>, flip 28 flashcards, or launch <strong>Study Mode</strong> for instant answers and explanations.
+            Study all six detailed modules drawn directly from your EDU 202 lecture notes, inspect the searchable <strong>Exam Bank Notes</strong> and <strong>Rapid Revision Checklist</strong>, practice with <strong>50 Flip Cards</strong>, or launch <strong>Study Mode</strong> for instant answers and explanations.
           </p>
         </div>
 
@@ -184,8 +211,8 @@
             <div id="readiness-progress-bar" class="h-full bg-emerald-400 rounded-full transition-all duration-300" style="width: 0%"></div>
           </div>
           <div class="grid grid-cols-2 gap-2 pt-1">
-            <button type="button" data-nav="study" class="nav-trigger py-2.5 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs text-center transition cursor-pointer">
-              Study Mode (70 Qs)
+            <button type="button" data-nav="flipcards" class="nav-trigger py-2.5 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs text-center transition cursor-pointer">
+              50 Flip Cards
             </button>
             <button type="button" data-nav="exam" class="nav-trigger py-2.5 px-3 rounded-xl bg-white hover:bg-brand-50 text-brand-900 font-bold text-xs text-center transition cursor-pointer">
               CBT Exam (70 Qs)
@@ -428,7 +455,185 @@
   </section>
 
   <!-- ===================================================================== -->
-  <!-- VIEW 3: CBT EXAM (TIMED MOCK EXAM SIMULATOR)                          -->
+  <!-- VIEW 3: FLIP CARDS STUDY (50 ACTIVE RECALL FLASHCARDS)                -->
+  <!-- ===================================================================== -->
+  <section id="view-flipcards" class="view-section hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-5">
+    <!-- Top Flip Cards Controls & Mastery Bar -->
+    <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/90 dark:border-slate-800 p-4 sm:p-5 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div class="flex flex-wrap items-center gap-2.5">
+        <span class="px-3 py-1.5 rounded-xl bg-brand-100 dark:bg-brand-950 text-brand-800 dark:text-brand-300 text-xs font-extrabold uppercase tracking-wide">
+          50 Active Recall Flip Cards
+        </span>
+
+        <select id="fc-module-select" aria-label="Filter flashcards by module or mastery" class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100 focus:outline-none focus:border-brand-500 cursor-pointer">
+          <option value="all">All 50 Flip Cards (Modules 1–6)</option>
+          <option value="Module 1">Module 1: Foundations of Sociology &amp; Education</option>
+          <option value="Module 2">Module 2: Sociology of Education Concepts</option>
+          <option value="Module 3">Module 3: Scope &amp; Relevance to Teachers</option>
+          <option value="Module 4">Module 4: Culture, Classification &amp; Types</option>
+          <option value="Module 5">Module 5: Norms, Enculturation &amp; Change</option>
+          <option value="Module 6">Module 6: Socialization &amp; Agencies</option>
+          <option value="needs-review">Needs Review (Unmastered)</option>
+          <option value="mastered">Mastered Cards</option>
+        </select>
+
+        <label class="inline-flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-300 cursor-pointer select-none">
+          <input type="checkbox" id="fc-shuffle-toggle" class="rounded accent-brand-600 cursor-pointer" />
+          <span>Shuffle Cards</span>
+        </label>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2.5 text-xs font-bold">
+        <span id="fc-mastery-pill" class="px-3 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/70 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300">
+          Mastered: 0 / 50
+        </span>
+        <span id="fc-position-pill" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+          Card 1 of 50
+        </span>
+        <button type="button" id="fc-reset-mastery-btn" class="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition cursor-pointer">
+          Reset Progress
+        </button>
+      </div>
+    </div>
+
+    <!-- Main 2-Column Flip Card Workspace -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- Left: Interactive Click-to-Flip 3D Card & Action Bar -->
+      <div class="lg:col-span-8 space-y-4">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/90 dark:border-slate-800 shadow-xs p-5 sm:p-7 space-y-5">
+          <!-- Card Header & Mastery Progress Bar -->
+          <div class="space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span id="fc-number-badge" class="px-3 py-1 rounded-xl bg-brand-600 text-white text-xs sm:text-sm font-bold">
+                  Flashcard #1 of 50
+                </span>
+                <span id="fc-module-badge" class="px-3 py-1 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-semibold">
+                  Module 1
+                </span>
+              </div>
+              <span id="fc-side-indicator" class="px-3 py-1 rounded-xl bg-brand-50 dark:bg-brand-950/80 text-brand-700 dark:text-brand-300 text-xs font-bold">
+                Front: Recall Question
+              </span>
+            </div>
+
+            <div class="w-full h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+              <div id="fc-mastery-bar" class="h-full bg-emerald-500 transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <!-- Clickable 3D Flip Card Stage -->
+          <div class="flip-scene">
+            <div
+              id="fc-3d-inner"
+              role="button"
+              tabindex="0"
+              aria-label="Flip flashcard between question and answer"
+              class="flip-card-inner w-full min-h-[290px] sm:min-h-[330px] cursor-pointer select-none"
+            >
+              <!-- Front Face -->
+              <div class="flip-card-face w-full min-h-[290px] sm:min-h-[330px] rounded-3xl border-2 border-brand-200 dark:border-brand-800/80 bg-gradient-to-br from-brand-50/80 via-white to-indigo-50/50 dark:from-slate-800 dark:via-slate-900 dark:to-brand-950/40 p-6 sm:p-9 flex flex-col justify-between shadow-xs hover:border-brand-400 dark:hover:border-brand-600 transition-colors">
+                <div class="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-brand-700 dark:text-brand-400">
+                  <span>Active Recall Prompt</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border border-brand-200 dark:border-slate-700 text-[11px]">
+                    Click Card to Flip
+                  </span>
+                </div>
+
+                <div class="my-auto py-4 text-center space-y-3">
+                  <p id="fc-front-text" class="text-lg sm:text-2xl font-extrabold text-slate-900 dark:text-white leading-snug max-w-2xl mx-auto">
+                    Loading flashcard prompt...
+                  </p>
+                </div>
+
+                <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 pt-2 border-t border-slate-200/60 dark:border-slate-800">
+                  <span id="fc-front-topic">EDU 202 Lecture Notes</span>
+                  <span class="font-semibold text-brand-700 dark:text-brand-400">Tap or Press Space to Reveal Answer &rarr;</span>
+                </div>
+              </div>
+
+              <!-- Back Face -->
+              <div class="flip-card-face flip-card-back absolute inset-0 w-full min-h-[290px] sm:min-h-[330px] rounded-3xl border-2 border-emerald-300 dark:border-emerald-700 bg-gradient-to-br from-emerald-50/90 via-white to-teal-50/60 dark:from-slate-800 dark:via-slate-900 dark:to-emerald-950/50 p-6 sm:p-9 flex flex-col justify-between shadow-xs overflow-y-auto">
+                <div class="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+                  <span>Answer &amp; Note Explanation</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border border-emerald-200 dark:border-emerald-700 text-[11px]">
+                    Click Card for Front
+                  </span>
+                </div>
+
+                <div class="my-auto py-3 text-center space-y-3">
+                  <p id="fc-back-text" class="text-base sm:text-xl font-bold text-slate-900 dark:text-white leading-relaxed max-w-2xl mx-auto">
+                    Loading answer...
+                  </p>
+                  <p id="fc-back-note" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 max-w-xl mx-auto leading-relaxed"></p>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs pt-2 border-t border-emerald-200/70 dark:border-slate-800">
+                  <span id="fc-back-ref" class="font-semibold text-slate-500 dark:text-slate-400">EDU 202 • Module 1</span>
+                  <button type="button" id="fc-open-module-btn" class="font-bold text-brand-700 dark:text-brand-400 hover:underline cursor-pointer">
+                    View Module Notes &rarr;
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card Action Controls: Flip, Mark Mastered, Prev / Next -->
+          <div class="pt-2 border-t border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-2">
+              <button type="button" id="fc-prev-btn" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 disabled:opacity-40 disabled:pointer-events-none text-slate-700 dark:text-slate-200 font-semibold text-sm transition cursor-pointer">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>
+                </svg>
+                <span>Prev</span>
+              </button>
+
+              <button type="button" id="fc-flip-btn" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm shadow-xs transition cursor-pointer">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/>
+                  <polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/>
+                </svg>
+                <span id="fc-flip-btn-label">Flip Card</span>
+              </button>
+
+              <button type="button" id="fc-next-btn" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 disabled:opacity-40 disabled:pointer-events-none text-slate-700 dark:text-slate-200 font-semibold text-sm transition cursor-pointer">
+                <span>Next</span>
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+                </svg>
+              </button>
+            </div>
+
+            <button type="button" id="fc-toggle-mastered-btn" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-emerald-300 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/60 hover:bg-emerald-100 dark:hover:bg-emerald-900/70 text-emerald-800 dark:text-emerald-300 font-bold text-xs sm:text-sm transition cursor-pointer">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+              <span id="fc-mastered-btn-label">Mark as Mastered</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: 1–50 Flashcard Jump Navigator -->
+      <aside class="lg:col-span-4 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/90 dark:border-slate-800 p-5 sticky top-20 shadow-xs space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="font-bold text-slate-900 dark:text-white text-sm">Flashcard Navigator (1–50)</h3>
+          <span id="fc-filtered-count" class="text-xs font-semibold text-slate-500 dark:text-slate-400">50 Cards</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 text-[11px] font-medium text-slate-600 dark:text-slate-400 pb-3 border-b border-slate-100 dark:border-slate-800">
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-brand-600"></span>Current</span>
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-500"></span>Mastered</span>
+          <span class="flex items-center gap-1.5 col-span-2"><span class="w-3 h-3 rounded bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700"></span>Unmastered (Click card to flip)</span>
+        </div>
+
+        <div id="fc-jump-grid" class="grid grid-cols-5 gap-2 max-h-[380px] overflow-y-auto pr-1"></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 4: CBT EXAM (TIMED MOCK EXAM SIMULATOR)                          -->
   <!-- ===================================================================== -->
   <section id="view-exam" class="view-section hidden flex-1 flex flex-col">
     <!-- 3A. Exam Configuration Screen -->
@@ -1901,19 +2106,90 @@
     ];
 
     // =========================================================================
+    // 2B. DEDICATED 50 ACTIVE RECALL FLASHCARDS BANK (EDU 202 MODULES 1–6)
+    // =========================================================================
+    const FLASHCARD_BANK = [
+      // --- Module 1: Foundations of Sociology & Education (Cards 1–9) ---
+      { id: 1, module: "Module 1", section: "Module 1: Foundations of Sociology & Education", front: "What major 19th-century shifts created urgent social problems that prompted sociology's evolution?", back: "Industrialization, modernization, and post-modernization in the early 19th century.", note: "Urgent solutions were needed for emergent social problems erupting rapidly across modernizing societies." },
+      { id: 2, module: "Module 1", section: "Module 1: Foundations of Sociology & Education", front: "How did Auguste Comte (1798–1857) form the word 'Sociology'?", back: "By combining 'Socio' (meaning society) and 'logy' (meaning science) to signify 'science of the society'.", note: "Comte also emphasized analyzing social and political matters sociologically." },
+      { id: 3, module: "Module 1", section: "Module 1: Foundations of Sociology & Education", front: "What role did Herbert Spencer (1820–1903) play in the naming of Sociology?", back: "He conducted scientific studies of society and called them Sociology, making it the permanent name for the science of society.", note: "Spencer's work helped consolidate Sociology as a recognized discipline." },
+      { id: 4, module: "Module 1", section: "Module 1: Foundations of Sociology & Education", front: "How did Émile Durkheim (1858–1917) define sociology?", back: "As 'the science of social institutions'.", note: "Durkheim is a foundational figure in institutional and educational sociology." },
+      { id: 5, module: "Module 1", section: "Module 1: Foundations of Sociology & Education", front: "According to Ross & Haag (1961), what three tendencies arise wherever groups exist?", back: "Participation, cohesion, and conflict.", note: "They focused on group formation, transformation, and inter-group / intra-group relationships." },
+      { id: 6, module: "Module 1", section: "Module 1: Foundations of Sociology & Education", front: "What is Akubukwe's (1997) core definition of sociology?", back: "The study of human groups, social relationships, and social institutions (and scientific study of social life patterns in groups).", note: "Covers social facts across economy, education, law, security, politics, health, religion, family, technology, and sports." },
+      { id: 7, module: "Module 1", section: "Module 1: Foundations of Sociology & Education", front: "List Daramola's (2006) six major institutions representing the structure of society.", back: "Family, religion, education, politics, economics, and health.", note: "Social structure refers to recurring patterns of behavior and ordered interrelationships fulfilling human needs." },
+      { id: 8, module: "Module 1", section: "Module 1: Foundations of Sociology & Education", front: "What do Muhammad-Baba & Abubakar (2012) state sociology examines in human relationships?", back: "How human beings relate with each other and the meanings and implications given to those relationships.", note: "Looks beyond surface contact to social meaning and consequences." },
+      { id: 9, module: "Module 1", section: "Module 1: Foundations of Sociology & Education", front: "What does the Latin word 'Educare' mean, and how do Sharma (2010) and Mahuta (2007) view education?", back: "'Educare' means 'to lead out' of illiteracy; Sharma (2010) sees a lifelong process modifying behavior via socialization, and Mahuta (2007) highlights knowledge, skills, beliefs, attitudes, behavior, and morals.", note: "Aims at developing individual qualities for community and national development." },
+
+      // --- Module 2: Sociology of Education Concepts (Cards 10–17) ---
+      { id: 10, module: "Module 2", section: "Module 2: Sociology of Education Concepts", front: "Name other sub-disciplines that branched out of sociology alongside sociology of education.", back: "Sociology of politics, sociology of law, rural sociology, urban sociology, sociology of mathematics, sociology of religion, and political sociology.", note: "Sociology of education views education as one of society's social institutions." },
+      { id: 11, module: "Module 2", section: "Module 2: Sociology of Education Concepts", front: "What did Manheim & Stewart (1980) argue is essential for understanding education?", back: "Knowing the purpose and societal expectations of education, rather than treating it merely as abstract cultural ideals.", note: "Education operates as a deliberate human-influencing enterprise shaped by society." },
+      { id: 12, module: "Module 2", section: "Module 2: Sociology of Education Concepts", front: "At what analytical levels does sociology of education examine educational structures and practices?", back: "At both the micro level (e.g., classroom interaction) and macro level (e.g., national educational systems).", note: "Uses sociological theories, methods, and questions." },
+      { id: 13, module: "Module 2", section: "Module 2: Sociology of Education Concepts", front: "How did Banks (1968) characterize sociology of education as a field of study?", back: "Applying sociological perspectives to one of society's major institutions—needing no special justification as a student text.", note: "Connects general sociological viewpoints directly to educational institutions." },
+      { id: 14, module: "Module 2", section: "Module 2: Sociology of Education Concepts", front: "How did Swift (1969) and Mahuta (2007) define sociology of education?", back: "Swift (1969): applying sociological knowledge, thinking techniques, and data collection methods to education. Mahuta (2007): applying sociological paradigms or perspectives to the education process.", note: "Both emphasize systematic sociological inquiry into educational phenomena." },
+      { id: 15, module: "Module 2", section: "Module 2: Sociology of Education Concepts", front: "What naming shift did Stewart (1950) note regarding university faculties of education?", back: "Faculties of education initially favored 'educational sociology', whereas today the field is termed 'sociology of education'.", note: "Stewart also noted 'sociological approach to education'." },
+      { id: 16, module: "Module 2", section: "Module 2: Sociology of Education Concepts", front: "How did Kobiowu (2012) distinguish 'educational sociology' from 'sociology of education'?", back: "Educational sociology emphasizes education and social questions; sociology of education emphasizes sociological problems.", note: "A classic exam distinction in EDU 202." },
+      { id: 17, module: "Module 2", section: "Module 2: Sociology of Education Concepts", front: "How do general sociology, sociology of education, and Ballantine & Hammack (2017) frame educational systems?", back: "Sociology studies society as a whole; sociology of education focuses on education-society links; Ballantine & Hammack (2017) stress sociological theories and methods in studying educational systems.", note: "Clarifies disciplinary focus and methodology." },
+
+      // --- Module 3: Scope & Relevance to Teachers (Cards 18–26) ---
+      { id: 18, module: "Module 3", section: "Module 3: Scope & Relevance to Teachers", front: "How does sociology of education approach education's relationship with other social institutions?", back: "It examines how education influences political, economic, religious, and family institutions and how they influence education.", note: "Institutional influence is reciprocal." },
+      { id: 19, module: "Module 3", section: "Module 3: Scope & Relevance to Teachers", front: "Contrast formal classroom interaction with informal interaction under the hidden curriculum.", back: "Formal interaction follows the official curriculum/manual; hidden curriculum interaction fosters socialization unconsciously.", note: "Sociologists pay close attention to unconscious socialization in schools." },
+      { id: 20, module: "Module 3", section: "Module 3: Scope & Relevance to Teachers", front: "What are the first three of the six core issues raised in the scope of sociology of education?", back: "(1) School and community relationship, (2) social stratification and educational life chances ('who gets what?'), and (3) gender differences in education.", note: "Highlights equity and access questions in schooling." },
+      { id: 21, module: "Module 3", section: "Module 3: Scope & Relevance to Teachers", front: "What are the remaining three core issues in the scope of sociology of education?", back: "(4) Social change and education, (5) plight of educationally disadvantaged groups, and (6) education of minority groups in society.", note: "Completes the six socially relevant scope issues." },
+      { id: 22, module: "Module 3", section: "Module 3: Scope & Relevance to Teachers", front: "Which social conditions affecting pupil academic performance should teachers understand?", back: "Socio-economic status (SES), gender, and variations in cultural background.", note: "Helps teachers respond fairly and effectively to diverse learners." },
+      { id: 23, module: "Module 3", section: "Module 3: Scope & Relevance to Teachers", front: "Name the four interaction theories highlighted for teacher-pupil relationships.", back: "Labelling, self-fulfilling prophecy, self-theory, and looking-glass-self.", note: "Teacher expectations and labels can shape learner identity and outcomes." },
+      { id: 24, module: "Module 3", section: "Module 3: Scope & Relevance to Teachers", front: "How does sociology of education promote objectivity for teachers and researchers?", back: "By employing scientific methods to gather information and conduct investigations.", note: "Reduces bias in classroom observation and school administration." },
+      { id: 25, module: "Module 3", section: "Module 3: Scope & Relevance to Teachers", front: "How does it help teachers prepare learners for life and respond to social change?", back: "It prepares learners for meaningful social living after school and guides teachers to adopt appropriate pedagogy during social change.", note: "Bridges classroom learning with wider societal realities." },
+      { id: 26, module: "Module 3", section: "Module 3: Scope & Relevance to Teachers", front: "Who benefits from sociology of education in teacher training, and what role awareness does it build?", back: "Both pre-service and in-service teachers, helping them appreciate their human worth and social/professional roles alongside others.", note: "Applicable across Nigerian teacher education programmes." },
+
+      // --- Module 4: Culture, Classification & Types (Cards 27–34) ---
+      { id: 27, module: "Module 4", section: "Module 4: Culture, Classification & Types", front: "Why is culture central to human beings compared with animals?", back: "Humans are social and cultural animals; culture distinguishes humans from animals and shapes greeting, food, clothing, hairstyles, naming, and burial practices.", note: "Culture makes human social life meaningful." },
+      { id: 28, module: "Module 4", section: "Module 4: Culture, Classification & Types", front: "How did Kobiowu (2012) describe human uniqueness and culture?", back: "Human behavior is not instinctual; culture is an accumulated deposit of knowledge, experience, beliefs, values, attitudes, religion, time/space ideas, roles, and objects.", note: "Passed across generations through individual and group striving." },
+      { id: 29, module: "Module 4", section: "Module 4: Culture, Classification & Types", front: "How did Hammond (2005) and Ogunbameru (2009) define culture?", back: "Hammond (2005): enabling adaptation and maximizing physical capabilities without highly specialized equipment. Ogunbameru (2009): learned ways of behaving acquired through socialization.", note: "Both highlight learned adaptability for societal participation." },
+      { id: 30, module: "Module 4", section: "Module 4: Culture, Classification & Types", front: "Is anyone 'uncultured' from a sociological standpoint?", back: "No—claiming some people are 'cultured' and others 'uncultured' is a misconception; sociologically, all human beings have culture.", note: "Every human society/group has a way of life." },
+      { id: 31, module: "Module 4", section: "Module 4: Culture, Classification & Types", front: "What are the two main categories of culture, and what defines Material Culture?", back: "Material and non-material culture. Material culture consists of physical objects, resources, and spaces (homes, schools, mosques, churches, factories, tools, goods).", note: "Tangible artifacts and built/natural environments used to express culture." },
+      { id: 32, module: "Module 4", section: "Module 4: Culture, Classification & Types", front: "What constitutes Non-Material Culture?", back: "Non-physical ideas—beliefs, values, rules, norms, morals, languages, symbols, organizations, and institutions.", note: "Includes religious beliefs, worship practices, and shared ethical standards." },
+      { id: 33, module: "Module 4", section: "Module 4: Culture, Classification & Types", front: "How does Global Culture spread across national borders?", back: "Through the internet, popular culture, mass media, tourism, international travel, commodity trade/exchange, and historical contact.", note: "Expands social relations beyond single nations." },
+      { id: 34, module: "Module 4", section: "Module 4: Culture, Classification & Types", front: "Distinguish High Culture, Low Culture, and Subculture.", back: "High culture = exemplary aesthetic/intellectual/upper-status works; Low culture = popular culture of less-educated social classes; Subculture = distinct norms/values within a larger culture while often retaining core parent principles.", note: "Other types in the notes include folk, popular, mass, and Islamic culture." },
+
+      // --- Module 5: Norms, Enculturation & Change (Cards 35–42) ---
+      { id: 35, module: "Module 5", section: "Module 5: Norms, Enculturation & Change", front: "What are Folkways?", back: "Everyday customs, conventions, and socially approved standards of behavior that may not carry strong moral significance.", note: "First of the four cultural norm types in the notes." },
+      { id: 36, module: "Module 5", section: "Module 5: Norms, Enculturation & Change", front: "How do Mores differ from folkways?", back: "Mores carry significant moral implications of right and wrong and are frequently woven into legal systems and religious teachings.", note: "Stronger moral weight than everyday folkways." },
+      { id: 37, module: "Module 5", section: "Module 5: Norms, Enculturation & Change", front: "What are Taboos and Laws in cultural norms?", back: "Taboos are norms culture strictly forbids (e.g., child abuse, sexual assault, treason, incest, murder). Laws are mores of specific importance formalized by state power with sanctions.", note: "Most taboos are also codified into law." },
+      { id: 38, module: "Module 5", section: "Module 5: Norms, Enculturation & Change", front: "What happens when socialization fails to produce conformity to norms?", back: "Social control mechanisms—such as fines, punishments, and confinement—are applied.", note: "Internalization is primary; social control backs it up." },
+      { id: 39, module: "Module 5", section: "Module 5: Norms, Enculturation & Change", front: "Distinguish Cultural Transmission, Enculturation, and Acculturation.", back: "Cultural transmission = teaching norms/habits (e.g., greeting, eating); Enculturation = learning one's own native culture; Acculturation = learning and adopting a host culture's norms, values, and beliefs.", note: "Key process terms in Module 5." },
+      { id: 40, module: "Module 5", section: "Module 5: Norms, Enculturation & Change", front: "How did Varnum & Grossmann (2017), Kingsley Davis, and Kobiowu (2012) explain cultural change?", back: "Varnum & Grossmann (2017): societal modification via innovation, invention, discovery, or contact with other societies; Kingsley Davis: changes in cultural branches and social organization; Kobiowu (2012): new traits/trait complexes altering cultural content and structure.", note: "Culture is dynamic rather than static." },
+      { id: 41, module: "Module 5", section: "Module 5: Norms, Enculturation & Change", front: "What roles do Fafunwa (1975) and Aggarwal (1989) assign to education regarding culture?", back: "Perpetrating society's culture (Fafunwa, 1975) and synthesizing and transmitting cultural values across generations (Aggarwal, 1989).", note: "Links schooling directly to cultural continuity." },
+      { id: 42, module: "Module 5", section: "Module 5: Norms, Enculturation & Change", front: "Which school subjects did Edward (1977) connect to governance, aesthetic beauty, and shelter?", back: "Governance -> Government & Political Science; Aesthetic beauty/nature -> Fine, Theatre & Cultural/Creative Arts; Shelter/physical environment -> Building & Surveying.", note: "Edward (1977) also linked History/Social Studies/Anthropology to social living, Religion to morality, Languages to communication, and Sciences/Geography to mastering the physical environment." },
+
+      // --- Module 6: Socialization & Agencies (Cards 43–50) ---
+      { id: 43, module: "Module 6", section: "Module 6: Socialization & Agencies", front: "What is an infant's initial state at birth, and what is 'the plasticity of human nature'?", back: "At birth, a child is a biological organism with animal needs/impulses; 'plasticity of human nature' is the innate capacity to learn and internalize culture.", note: "Lifelong socialization (Farayola) adjusts individuals to community life across generations." },
+      { id: 44, module: "Module 6", section: "Module 6: Socialization & Agencies", front: "Contrast Primary Socialization, Secondary Socialization, and Adult Socialization.", back: "Primary = infancy/childhood in the family (language, basic values); Secondary = later childhood in schools/peers/institutions; Adult = new roles (spouse, worker), more likely to change overt behavior.", note: "Child socialization shapes foundational values more deeply." },
+      { id: 45, module: "Module 6", section: "Module 6: Socialization & Agencies", front: "Define Anticipatory Socialization and Re-socialization with examples.", back: "Anticipatory = learning norms of a future group one aspires to join; Re-socialization = discarding old incompatible patterns for new ones (e.g., rehabilitating a criminal).", note: "Two of the five socialization types in Module 6." },
+      { id: 46, module: "Module 6", section: "Module 6: Socialization & Agencies", front: "Why does the EDU 202 course note that all learning is NOT socialization?", back: "Because learning behaviors like taking drugs or smoking cigarettes in certain groups can violate norms for participating in social roles.", note: "Distinguishes general learning from normative socialization." },
+      { id: 47, module: "Module 6", section: "Module 6: Socialization & Agencies", front: "How does the Family function as an agency of socialization?", back: "As an intimate primary group and 'transmission belt' meeting biological/economic needs (food, clothing, shelter, health) and applying informal control (rewards and punishments).", note: "First and most intimate socializing agency." },
+      { id: 48, module: "Module 6", section: "Module 6: Socialization & Agencies", front: "What four school class functions did Talcott Parsons (1959) identify, and what industrial values does school instill?", back: "Functions: (1) emancipation from family, (2) higher value internalization, (3) achievement differentiation, (4) role allocation. Values: achievement orientation, discipline, liberalism, and rationality.", note: "From Parsons' (1959) 'School Class as a Social System'." },
+      { id: 49, module: "Module 6", section: "Module 6: Socialization & Agencies", front: "How do Peer Groups socialize young people?", back: "Through age-mates, playgroups, cliques, clubs, societies, gangs, Boys Scouts, and Girls Guides—fostering cooperation, confidence, and a sense of self distinct from family.", note: "Influence can be positive or negative." },
+      { id: 50, module: "Module 6", section: "Module 6: Socialization & Agencies", front: "What are the roles of Religion and Mass Media (Print vs. Electronic) as agencies of socialization?", back: "Religion explains the supernatural, instills fear of hell, and guides secular conduct (leaders like Pastors/Mallams should model morality and authentic liturgies). Mass media—Print (newspapers, magazines, periodicals, texts, billboards) & Electronic (radio, TV, video, projectors, digital handsets)—informs, educates, and entertains.", note: "Children benefit from guidance on leisure-time media use." }
+    ];
+
+    // =========================================================================
     // 3. GLOBAL THEME, NAVIGATION & PERSISTENT STORAGE
     // =========================================================================
     const OPTION_LETTERS = ['A', 'B', 'C', 'D'];
     const STORAGE_KEYS = {
       reviewedModules: 'edu202_reviewed_modules_v1',
-      theme: 'edu202_color_theme_v1'
+      theme: 'edu202_color_theme_v1',
+      masteredCards: 'edu202_mastered_flashcards_v1'
     };
 
     let reviewedModules = new Set();
+    let masteredCardIds = new Set();
     try {
       reviewedModules = new Set(JSON.parse(localStorage.getItem(STORAGE_KEYS.reviewedModules) || '[]'));
+      masteredCardIds = new Set(JSON.parse(localStorage.getItem(STORAGE_KEYS.masteredCards) || '[]'));
     } catch (err) {
       reviewedModules = new Set();
+      masteredCardIds = new Set();
     }
 
     const htmlRoot = document.documentElement;
@@ -1943,15 +2219,16 @@
       document.querySelectorAll('.nav-tab').forEach((tab) => {
         if (tab.dataset.nav === viewName) {
           tab.className =
-            'nav-tab px-3 sm:px-4 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-white dark:bg-slate-900 text-brand-700 dark:text-brand-400 shadow-xs transition cursor-pointer flex items-center gap-1.5';
+            'nav-tab px-2.5 sm:px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-white dark:bg-slate-900 text-brand-700 dark:text-brand-400 shadow-xs transition cursor-pointer flex items-center gap-1.5 shrink-0';
         } else {
           tab.className =
-            'nav-tab px-3 sm:px-4 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition cursor-pointer flex items-center gap-1.5';
+            'nav-tab px-2.5 sm:px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition cursor-pointer flex items-center gap-1.5 shrink-0';
         }
       });
 
       if (viewName === 'notes') renderNotesHub();
       if (viewName === 'study' && studyState.deck.length === 0) initStudyMode('all');
+      if (viewName === 'flipcards' && flipCardState.deck.length === 0) initFlipCards('all');
 
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -2596,6 +2873,231 @@
     });
 
     // =========================================================================
+    // 5B. DEDICATED 50-CARD FLIP CARDS STUDY LOGIC
+    // =========================================================================
+    const flipCardState = {
+      filter: 'all',
+      deck: [],
+      index: 0,
+      isFlipped: false
+    };
+
+    const fcModuleSelect = document.getElementById('fc-module-select');
+    const fcShuffleToggle = document.getElementById('fc-shuffle-toggle');
+    const fc3dInner = document.getElementById('fc-3d-inner');
+
+    function saveMasteredCards() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.masteredCards, JSON.stringify([...masteredCardIds]));
+      } catch (err) {
+        // Ignore storage errors
+      }
+    }
+
+    function initFlipCards(filter = 'all', keepIndex = false) {
+      flipCardState.filter = filter;
+      let list = [];
+
+      if (filter === 'all') {
+        list = [...FLASHCARD_BANK];
+      } else if (filter === 'mastered') {
+        list = FLASHCARD_BANK.filter((c) => masteredCardIds.has(c.id));
+        if (list.length === 0) {
+          list = [...FLASHCARD_BANK];
+          flipCardState.filter = 'all';
+          fcModuleSelect.value = 'all';
+        }
+      } else if (filter === 'needs-review') {
+        list = FLASHCARD_BANK.filter((c) => !masteredCardIds.has(c.id));
+        if (list.length === 0) {
+          list = [...FLASHCARD_BANK];
+          flipCardState.filter = 'all';
+          fcModuleSelect.value = 'all';
+        }
+      } else {
+        list = FLASHCARD_BANK.filter((c) => c.module === filter);
+      }
+
+      if (fcShuffleToggle.checked) {
+        list = shuffleList(list);
+      }
+
+      flipCardState.deck = list;
+      if (!keepIndex || flipCardState.index >= list.length) {
+        flipCardState.index = 0;
+      }
+      flipCardState.isFlipped = false;
+      renderFlipCard();
+      renderFlipCardPalette();
+      updateFlipCardMasteryUI();
+    }
+
+    function updateFlipCardMasteryUI() {
+      const totalBank = FLASHCARD_BANK.length;
+      const masteredCount = masteredCardIds.size;
+      const pct = Math.round((masteredCount / totalBank) * 100);
+      document.getElementById('fc-mastery-pill').textContent = `Mastered: ${masteredCount} / ${totalBank}`;
+      document.getElementById('fc-mastery-bar').style.width = `${pct}%`;
+    }
+
+    function toggleCardFlip(forceState = null) {
+      flipCardState.isFlipped = forceState !== null ? forceState : !flipCardState.isFlipped;
+      fc3dInner.classList.toggle('is-flipped', flipCardState.isFlipped);
+
+      const sideIndicator = document.getElementById('fc-side-indicator');
+      const flipBtnLabel = document.getElementById('fc-flip-btn-label');
+      if (flipCardState.isFlipped) {
+        sideIndicator.textContent = 'Back: Answer & Explanation';
+        sideIndicator.className =
+          'px-3 py-1 rounded-xl bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 text-xs font-bold';
+        flipBtnLabel.textContent = 'Show Front';
+      } else {
+        sideIndicator.textContent = 'Front: Recall Question';
+        sideIndicator.className =
+          'px-3 py-1 rounded-xl bg-brand-50 dark:bg-brand-950/80 text-brand-700 dark:text-brand-300 text-xs font-bold';
+        flipBtnLabel.textContent = 'Flip Card';
+      }
+    }
+
+    function renderFlipCard() {
+      const total = flipCardState.deck.length;
+      const card = flipCardState.deck[flipCardState.index];
+      if (!card) return;
+
+      toggleCardFlip(false);
+
+      document.getElementById('fc-position-pill').textContent = `Card ${flipCardState.index + 1} of ${total}`;
+      document.getElementById('fc-number-badge').textContent = `Flashcard #${card.id} of ${FLASHCARD_BANK.length}`;
+      document.getElementById('fc-module-badge').textContent = card.section;
+      document.getElementById('fc-front-text').textContent = card.front;
+      document.getElementById('fc-front-topic').textContent = `EDU 202 • ${card.module}`;
+      document.getElementById('fc-back-text').textContent = card.back;
+      document.getElementById('fc-back-note').textContent = card.note;
+      document.getElementById('fc-back-ref').textContent = `Reference: ${card.section}`;
+
+      document.getElementById('fc-open-module-btn').onclick = (e) => {
+        e.stopPropagation();
+        notesState.activeModuleFilter = card.module;
+        switchView('notes');
+      };
+
+      const isMastered = masteredCardIds.has(card.id);
+      const masterBtn = document.getElementById('fc-toggle-mastered-btn');
+      const masterLabel = document.getElementById('fc-mastered-btn-label');
+      if (isMastered) {
+        masterBtn.className =
+          'inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm transition cursor-pointer';
+        masterLabel.textContent = 'Mastered ✓';
+      } else {
+        masterBtn.className =
+          'inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-emerald-300 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/60 hover:bg-emerald-100 dark:hover:bg-emerald-900/70 text-emerald-800 dark:text-emerald-300 font-bold text-xs sm:text-sm transition cursor-pointer';
+        masterLabel.textContent = 'Mark as Mastered';
+      }
+
+      document.getElementById('fc-prev-btn').disabled = flipCardState.index === 0;
+      document.getElementById('fc-next-btn').disabled = flipCardState.index === total - 1;
+    }
+
+    function renderFlipCardPalette() {
+      const grid = document.getElementById('fc-jump-grid');
+      grid.innerHTML = '';
+      document.getElementById('fc-filtered-count').textContent = `${flipCardState.deck.length} Cards`;
+
+      flipCardState.deck.forEach((card, idx) => {
+        const isCurrent = idx === flipCardState.index;
+        const isMastered = masteredCardIds.has(card.id);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = card.id;
+
+        let cls = 'h-9 rounded-xl font-bold text-xs flex items-center justify-center transition cursor-pointer ';
+        if (isCurrent) {
+          cls += 'bg-brand-600 text-white ring-2 ring-brand-300 dark:ring-brand-700';
+        } else if (isMastered) {
+          cls += 'bg-emerald-500 text-white';
+        } else {
+          cls +=
+            'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-200/70';
+        }
+
+        btn.className = cls;
+        btn.addEventListener('click', () => {
+          flipCardState.index = idx;
+          renderFlipCard();
+          renderFlipCardPalette();
+        });
+        grid.appendChild(btn);
+      });
+    }
+
+    fc3dInner.addEventListener('click', () => toggleCardFlip());
+    fc3dInner.addEventListener('keydown', (e) => {
+      if (e.key === ' ' || e.key === 'Enter') {
+        e.preventDefault();
+        toggleCardFlip();
+      }
+    });
+
+    document.getElementById('fc-flip-btn').addEventListener('click', () => toggleCardFlip());
+
+    document.getElementById('fc-prev-btn').addEventListener('click', () => {
+      if (flipCardState.index > 0) {
+        flipCardState.index--;
+        renderFlipCard();
+        renderFlipCardPalette();
+      }
+    });
+
+    document.getElementById('fc-next-btn').addEventListener('click', () => {
+      if (flipCardState.index < flipCardState.deck.length - 1) {
+        flipCardState.index++;
+        renderFlipCard();
+        renderFlipCardPalette();
+      }
+    });
+
+    document.getElementById('fc-toggle-mastered-btn').addEventListener('click', () => {
+      const card = flipCardState.deck[flipCardState.index];
+      if (!card) return;
+      if (masteredCardIds.has(card.id)) {
+        masteredCardIds.delete(card.id);
+      } else {
+        masteredCardIds.add(card.id);
+      }
+      saveMasteredCards();
+      updateFlipCardMasteryUI();
+      renderFlipCard();
+      renderFlipCardPalette();
+    });
+
+    document.getElementById('fc-reset-mastery-btn').addEventListener('click', () => {
+      masteredCardIds.clear();
+      saveMasteredCards();
+      initFlipCards(fcModuleSelect.value);
+    });
+
+    fcModuleSelect.addEventListener('change', (e) => {
+      initFlipCards(e.target.value);
+    });
+
+    fcShuffleToggle.addEventListener('change', () => {
+      initFlipCards(fcModuleSelect.value);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (document.getElementById('view-flipcards').classList.contains('hidden')) return;
+      if (e.target.tagName === 'SELECT' || e.target.tagName === 'INPUT') return;
+      if (e.code === 'Space') {
+        e.preventDefault();
+        toggleCardFlip();
+      } else if (e.key === 'ArrowRight') {
+        document.getElementById('fc-next-btn').click();
+      } else if (e.key === 'ArrowLeft') {
+        document.getElementById('fc-prev-btn').click();
+      }
+    });
+
+    // =========================================================================
     // 6. CBT EXAM SIMULATOR LOGIC (70 QUESTIONS)
     // =========================================================================
     const examState = {
@@ -3087,5 +3589,13 @@
 
     switchView('notes');
   </script>
+
+  <!-- Global Portal Attribution Footer -->
+  <footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 py-4 px-4 sm:px-6 text-xs text-slate-500 dark:text-slate-400">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
+      <span>EDU 202: Foundations of Education II &mdash; Study Notes, 50 Flip Cards &amp; 70-Question CBT Portal</span>
+      <span class="font-bold text-slate-800 dark:text-slate-200">Learning Architect: Archangelstr</span>
+    </div>
+  </footer>
 </body>
 </html>
