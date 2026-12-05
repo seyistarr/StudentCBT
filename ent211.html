@@ -1,0 +1,2449 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ENT 211: Entrepreneurship and Innovation — Study Notes, Flip Cards &amp; CBT Portal</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brand: {
+              50: '#f5f3ff',
+              100: '#ede9fe',
+              200: '#ddd6fe',
+              300: '#c4b5fd',
+              400: '#a78bfa',
+              500: '#8b5cf6',
+              600: '#7c3aed',
+              700: '#6d28d9',
+              800: '#5b21b6',
+              900: '#4c1d95',
+              950: '#2e1065',
+            }
+          },
+          boxShadow: {
+            'soft': '0 4px 20px -2px rgba(15, 23, 42, 0.06), 0 2px 6px -1px rgba(15, 23, 42, 0.04)',
+            'card': '0 12px 32px -12px rgba(124, 58, 237, 0.16), 0 4px 12px -4px rgba(15, 23, 42, 0.05)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    mark.search-highlight {
+      background-color: #fde047;
+      color: #0f172a;
+      padding: 0.05em 0.25em;
+      border-radius: 0.25rem;
+      font-weight: 600;
+    }
+    .dark mark.search-highlight {
+      background-color: #eab308;
+      color: #090d16;
+    }
+
+    /* 3D Flip Card Styling */
+    .perspective-1200 {
+      perspective: 1200px;
+    }
+    .transform-style-3d {
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .backface-hidden {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .rotate-y-180 {
+      transform: rotateY(180deg);
+    }
+    .flip-card-inner.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    @keyframes urgentPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+    .timer-urgent {
+      animation: urgentPulse 1s infinite ease-in-out;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col antialiased selection:bg-brand-600 selection:text-white">
+
+  <!-- ===================================================================== -->
+  <!-- STICKY TOP HEADER (EDU 202 FLOW: BRAND + 4-VIEW SWITCHER + THEME)    -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-center justify-between gap-3 py-3">
+        <!-- Course Brand Button + Credit -->
+        <button
+          type="button"
+          onclick="switchView('notes')"
+          class="flex items-center gap-3 text-left min-w-0 group cursor-pointer"
+        >
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-600 to-violet-800 text-white flex items-center justify-center font-extrabold text-sm shadow-md group-hover:scale-105 transition shrink-0">
+            211
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="font-extrabold text-sm sm:text-base tracking-tight text-slate-900 dark:text-white truncate">
+                ENT 211 Portal
+              </span>
+              <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-brand-50 text-brand-700 dark:bg-brand-950 dark:text-brand-300 border border-brand-200/70 dark:border-brand-800/70">
+                6 Modules · 70 Qs · 50 Cards
+              </span>
+            </div>
+            <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 truncate">
+              Entrepreneurship &amp; Innovation · <span class="font-semibold text-brand-700 dark:text-brand-300">Learning Architect: Archangelstr</span>
+            </p>
+          </div>
+        </button>
+
+        <!-- Segmented 4-View Nav Switcher (Desktop/Tablet inline + Mobile scroll) -->
+        <nav aria-label="Primary Views" class="flex items-center gap-1 bg-slate-100 dark:bg-slate-800/90 p-1 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 overflow-x-auto no-scrollbar max-w-full">
+          <button
+            id="nav-notes"
+            type="button"
+            onclick="switchView('notes')"
+            class="nav-tab flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer"
+          >
+            <span>📘</span>
+            <span>Revise Notes</span>
+          </button>
+          <button
+            id="nav-study"
+            type="button"
+            onclick="switchView('study')"
+            class="nav-tab flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer"
+          >
+            <span>⚡</span>
+            <span>Study Mode</span>
+          </button>
+          <button
+            id="nav-cbt"
+            type="button"
+            onclick="switchView('cbt')"
+            class="nav-tab flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer"
+          >
+            <span>⏱️</span>
+            <span>CBT Exam</span>
+          </button>
+          <button
+            id="nav-flip"
+            type="button"
+            onclick="switchView('flip')"
+            class="nav-tab flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer"
+          >
+            <span>🃏</span>
+            <span>Flip Cards</span>
+          </button>
+        </nav>
+
+        <!-- Theme Toggle -->
+        <button
+          id="themeToggleBtn"
+          type="button"
+          onclick="toggleDarkMode()"
+          aria-label="Toggle Dark or Light Theme"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition cursor-pointer shrink-0"
+        >
+          <span id="themeIcon" class="text-sm">🌙</span>
+          <span id="themeLabel" class="hidden sm:inline">Dark</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN CONTENT                                                          -->
+  <!-- ===================================================================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- =================================================================== -->
+    <!-- VIEW 1: REVISE NOTES                                                -->
+    <!-- =================================================================== -->
+    <section id="view-notes" class="view-panel space-y-6">
+      <!-- Gradient Hero Banner + Study Readiness -->
+      <div class="rounded-3xl bg-gradient-to-br from-brand-700 via-brand-600 to-violet-900 text-white p-5 sm:p-8 shadow-card relative overflow-hidden">
+        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-7 space-y-3">
+            <div class="inline-flex flex-wrap items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm text-xs font-semibold">
+              <span>ENT 211 · Entrepreneurship and Innovation</span>
+              <span>•</span>
+              <span>Learning Architect: Archangelstr</span>
+            </div>
+            <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight leading-tight">
+              ENT 211: Entrepreneurship and Innovation — Study Notes, Flip Cards &amp; CBT Portal
+            </h1>
+            <p class="text-violet-100 text-sm sm:text-base max-w-2xl leading-relaxed">
+              Concept &amp; Intrapreneurship, Classical &amp; Modern Theories, GEM Necessity vs. Opportunity &amp; Creative Destruction, 6 Risk Dimensions, Rationale &amp; Relevance, and Course Scope &amp; Enterprise Formation.
+            </p>
+            <div class="flex flex-wrap items-center gap-2.5 pt-2">
+              <button
+                type="button"
+                onclick="switchView('study')"
+                class="px-4 py-2.5 rounded-xl bg-white text-brand-800 hover:bg-violet-50 font-bold text-xs sm:text-sm shadow-sm transition cursor-pointer"
+              >
+                ⚡ Start Study Mode
+              </button>
+              <button
+                type="button"
+                onclick="switchView('cbt')"
+                class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs sm:text-sm shadow-sm transition cursor-pointer"
+              >
+                ⏱️ Take CBT Exam (70 Qs)
+              </button>
+              <button
+                type="button"
+                onclick="switchView('flip')"
+                class="px-4 py-2.5 rounded-xl bg-brand-950/60 hover:bg-brand-950/80 text-white border border-white/25 font-bold text-xs sm:text-sm transition cursor-pointer"
+              >
+                🃏 50 Flip Cards
+              </button>
+            </div>
+          </div>
+
+          <!-- Study Readiness Meter -->
+          <div class="lg:col-span-5 bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-4 sm:p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-violet-100">Study Readiness</span>
+              <span id="readinessScoreText" class="font-mono text-xl sm:text-2xl font-extrabold text-emerald-300">0%</span>
+            </div>
+            <div class="w-full h-3 rounded-full bg-brand-950/60 overflow-hidden p-0.5">
+              <div id="readinessBarFill" class="h-full rounded-full bg-gradient-to-r from-emerald-400 to-teal-300 transition-all duration-500" style="width: 0%;"></div>
+            </div>
+            <div class="grid grid-cols-3 gap-2 pt-1 text-center">
+              <div class="rounded-xl bg-brand-950/45 p-2.5">
+                <div id="statModulesReviewed" class="font-mono font-bold text-sm sm:text-base">0/6</div>
+                <div class="text-[11px] text-violet-200">Modules Done</div>
+              </div>
+              <div class="rounded-xl bg-brand-950/45 p-2.5">
+                <div id="statCardsMastered" class="font-mono font-bold text-sm sm:text-base">0/50</div>
+                <div class="text-[11px] text-violet-200">Cards Mastered</div>
+              </div>
+              <div class="rounded-xl bg-brand-950/45 p-2.5">
+                <div id="statQuizAccuracy" class="font-mono font-bold text-sm sm:text-base">0%</div>
+                <div class="text-[11px] text-violet-200">Study Accuracy</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Search Bar + Bank Notes & Quick Revision Toggle + Module Filter Tabs -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200/90 dark:border-slate-800 shadow-soft space-y-4">
+        <div class="flex flex-col sm:flex-row gap-3">
+          <div class="relative flex-1">
+            <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400">🔍</span>
+            <input
+              id="notesSearchInput"
+              type="search"
+              oninput="handleNotesSearch(this.value)"
+              placeholder="Search Schumpeter, Knight, Kirzner, Weber, risk, intrapreneurship, SMEs, Nigeria..."
+              class="w-full pl-10 pr-10 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500"
+            />
+            <button
+              id="clearSearchBtn"
+              type="button"
+              onclick="clearNotesSearch()"
+              title="Clear Search"
+              class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
+            >
+              ✕
+            </button>
+          </div>
+
+          <button
+            id="bankNotesToggleBtn"
+            type="button"
+            onclick="toggleBankNotesPanel()"
+            class="px-4 py-2.5 rounded-xl bg-brand-50 hover:bg-brand-100 dark:bg-brand-950/60 dark:hover:bg-brand-900/60 text-brand-800 dark:text-brand-200 border border-brand-200 dark:border-brand-800 text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition cursor-pointer shrink-0"
+          >
+            <span>📋</span>
+            <span>Bank Notes &amp; Quick Revision:</span>
+            <span id="bankNotesStateBadge" class="px-2 py-0.5 rounded-md font-mono text-xs font-extrabold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300">OFF</span>
+          </button>
+        </div>
+
+        <!-- Module Filter Tabs (All 6 + Modules 1-6) -->
+        <div id="noteModuleTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+          <button type="button" data-mod="all" onclick="filterNotesModule('all')" class="note-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition cursor-pointer">
+            All Modules (6)
+          </button>
+          <button type="button" data-mod="1" onclick="filterNotesModule('1')" class="note-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition cursor-pointer">
+            M1: Concept &amp; Traits
+          </button>
+          <button type="button" data-mod="2" onclick="filterNotesModule('2')" class="note-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition cursor-pointer">
+            M2: Theories
+          </button>
+          <button type="button" data-mod="3" onclick="filterNotesModule('3')" class="note-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition cursor-pointer">
+            M3: GEM &amp; Destruction
+          </button>
+          <button type="button" data-mod="4" onclick="filterNotesModule('4')" class="note-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition cursor-pointer">
+            M4: Risk-Taking
+          </button>
+          <button type="button" data-mod="5" onclick="filterNotesModule('5')" class="note-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition cursor-pointer">
+            M5: Rationale &amp; Relevance
+          </button>
+          <button type="button" data-mod="6" onclick="filterNotesModule('6')" class="note-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition cursor-pointer">
+            M6: Scope &amp; Formation
+          </button>
+        </div>
+      </div>
+
+      <!-- Toggleable Bank Notes & Quick Revision Checklist Panel -->
+      <div id="bankNotesPanel" class="hidden bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-6 border-2 border-brand-200 dark:border-brand-800/70 shadow-card space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-3">
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+              <span>🎯</span>
+              <span>Bank Notes &amp; Numbered Quick Revision Checklist</span>
+            </h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">
+              High-yield exam checkpoints covering the ENT 211 DOCX and handwritten lecture notes.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" data-chk="all" onclick="filterChecklist('all')" class="chk-filter-btn px-3 py-1 rounded-lg text-xs font-bold cursor-pointer">All</button>
+            <button type="button" data-chk="scholars" onclick="filterChecklist('scholars')" class="chk-filter-btn px-3 py-1 rounded-lg text-xs font-bold cursor-pointer">Scholars &amp; Theories</button>
+            <button type="button" data-chk="distinctions" onclick="filterChecklist('distinctions')" class="chk-filter-btn px-3 py-1 rounded-lg text-xs font-bold cursor-pointer">Key Contrasts</button>
+            <button type="button" data-chk="traps" onclick="filterChecklist('traps')" class="chk-filter-btn px-3 py-1 rounded-lg text-xs font-bold cursor-pointer">Exam Traps</button>
+          </div>
+        </div>
+        <div id="checklistItemsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      </div>
+
+      <!-- Search Status Banner -->
+      <div id="searchStatusBanner" class="hidden items-center justify-between bg-brand-50 dark:bg-brand-950/50 border border-brand-200 dark:border-brand-800 rounded-xl px-4 py-2.5 text-xs sm:text-sm text-brand-900 dark:text-brand-200">
+        <span id="searchMatchCount">Showing matching sections</span>
+        <button type="button" onclick="clearNotesSearch()" class="font-bold underline hover:opacity-80 cursor-pointer">Reset search</button>
+      </div>
+
+      <!-- 6 Module Cards Container -->
+      <div id="modulesContainer" class="space-y-6"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 2: STUDY MODE (2-COLUMN INSTANT FEEDBACK PRACTICE)              -->
+    <!-- =================================================================== -->
+    <section id="view-study" class="view-panel hidden space-y-6">
+      <!-- Top Control Bar -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-soft space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <label for="studyModuleFilter" class="sr-only">Select Module or Filter</label>
+            <select
+              id="studyModuleFilter"
+              onchange="applyStudyFilterSelect(this.value)"
+              class="px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500 cursor-pointer"
+            >
+              <option value="all">All 70 Questions</option>
+              <option value="1">Module 1: Concept &amp; Traits</option>
+              <option value="2">Module 2: Theories</option>
+              <option value="3">Module 3: GEM &amp; Destruction</option>
+              <option value="4">Module 4: Risk-Taking</option>
+              <option value="5">Module 5: Rationale &amp; Relevance</option>
+              <option value="6">Module 6: Scope &amp; Formation</option>
+              <option value="missed">Missed Questions Only</option>
+            </select>
+
+            <label class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 cursor-pointer">
+              <input
+                id="studyShuffleCheckbox"
+                type="checkbox"
+                onchange="toggleStudyShuffle(this.checked)"
+                class="w-4 h-4 accent-brand-600 rounded cursor-pointer"
+              />
+              <span>Shuffle Deck</span>
+            </label>
+          </div>
+
+          <!-- Live Streak / Correct / Missed / Accuracy Pills + Reset -->
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-3 py-1.5 rounded-full text-xs font-mono font-bold bg-amber-100 text-amber-800 dark:bg-amber-950/70 dark:text-amber-300">
+              🔥 Streak: <span id="studyStreak">0</span>
+            </span>
+            <span class="px-3 py-1.5 rounded-full text-xs font-mono font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300">
+              ✓ <span id="studyCorrect">0</span>
+            </span>
+            <span class="px-3 py-1.5 rounded-full text-xs font-mono font-bold bg-rose-100 text-rose-800 dark:bg-rose-950/70 dark:text-rose-300">
+              ✗ <span id="studyMissed">0</span>
+            </span>
+            <span class="px-3 py-1.5 rounded-full text-xs font-mono font-bold bg-brand-100 text-brand-800 dark:bg-brand-950/70 dark:text-brand-300">
+              Acc: <span id="studyAccuracy">0%</span>
+            </span>
+            <button
+              type="button"
+              onclick="resetStudyStats()"
+              class="px-3 py-1.5 rounded-xl text-xs font-bold text-slate-500 hover:text-rose-600 dark:text-slate-400 dark:hover:text-rose-400 border border-slate-200 dark:border-slate-700 transition cursor-pointer"
+            >
+              Reset
+            </button>
+          </div>
+        </div>
+
+        <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400">
+          Shortcuts: <kbd class="px-1.5 py-0.5 font-mono bg-slate-100 dark:bg-slate-800 rounded border border-slate-300 dark:border-slate-700">A–D</kbd> or <kbd class="px-1.5 py-0.5 font-mono bg-slate-100 dark:bg-slate-800 rounded border border-slate-300 dark:border-slate-700">1–4</kbd> to answer · <kbd class="px-1.5 py-0.5 font-mono bg-slate-100 dark:bg-slate-800 rounded border border-slate-300 dark:border-slate-700">← / →</kbd> to navigate.
+        </p>
+      </div>
+
+      <!-- 2-Column Layout: 8-Col Question Card + 4-Col Sticky Palette -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div id="studyCardContainer" class="lg:col-span-8 bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-7 border border-slate-200 dark:border-slate-800 shadow-card space-y-6"></div>
+
+        <aside class="lg:col-span-4 bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-soft space-y-4 lg:sticky lg:top-24">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-extrabold text-slate-900 dark:text-white">Question Palette (1–70)</h3>
+            <span class="text-xs font-mono text-slate-400">70 Qs</span>
+          </div>
+          <div class="flex flex-wrap gap-3 text-[11px] font-semibold text-slate-500 dark:text-slate-400 pb-2 border-b border-slate-100 dark:border-slate-800">
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-emerald-500 inline-block"></span> Correct</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-rose-500 inline-block"></span> Missed</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-slate-200 dark:bg-slate-700 inline-block"></span> Unseen</span>
+          </div>
+          <div id="studyJumpPalette" class="grid grid-cols-7 gap-1.5 max-h-[420px] overflow-y-auto pr-1"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 3: CBT EXAM (SETUP, ACTIVE TIMED EXAM, RESULTS & REVIEW)       -->
+    <!-- =================================================================== -->
+    <section id="view-cbt" class="view-panel hidden space-y-6">
+      <!-- CBT Setup Screen -->
+      <div id="cbtSetupPanel" class="bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-card max-w-4xl mx-auto space-y-6">
+        <div class="space-y-2">
+          <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-brand-50 text-brand-700 dark:bg-brand-950 dark:text-brand-300">
+            ENT 211 Mock Simulator · 70 Multiple-Choice Questions
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
+            CBT Exam Configuration
+          </h2>
+          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            Choose your exam timer, randomization settings, and launch a full 70-question ENT 211 exam across Modules 1–6.
+          </p>
+        </div>
+
+        <!-- Duration Buttons -->
+        <div class="space-y-2.5">
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            Exam Duration
+          </label>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <button type="button" data-mins="45" onclick="selectCbtDuration(45)" class="cbt-dur-btn px-4 py-3 rounded-xl text-xs sm:text-sm font-bold border transition cursor-pointer">45 Mins</button>
+            <button type="button" data-mins="60" onclick="selectCbtDuration(60)" class="cbt-dur-btn px-4 py-3 rounded-xl text-xs sm:text-sm font-bold border transition cursor-pointer">60 Mins</button>
+            <button type="button" data-mins="90" onclick="selectCbtDuration(90)" class="cbt-dur-btn px-4 py-3 rounded-xl text-xs sm:text-sm font-bold border transition cursor-pointer">90 Mins</button>
+            <button type="button" data-mins="0" onclick="selectCbtDuration(0)" class="cbt-dur-btn px-4 py-3 rounded-xl text-xs sm:text-sm font-bold border transition cursor-pointer">Untimed</button>
+          </div>
+        </div>
+
+        <!-- Shuffle Toggles -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <label class="flex items-center justify-between p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 cursor-pointer">
+            <div>
+              <div class="text-sm font-bold text-slate-800 dark:text-slate-100">Shuffle Question Order</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400">Randomize all 70 questions</div>
+            </div>
+            <input id="cbtShuffleQuestions" type="checkbox" checked class="w-4 h-4 accent-brand-600 rounded cursor-pointer" />
+          </label>
+          <label class="flex items-center justify-between p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 cursor-pointer">
+            <div>
+              <div class="text-sm font-bold text-slate-800 dark:text-slate-100">Shuffle Options</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400">Randomize A–D choices per item</div>
+            </div>
+            <input id="cbtShuffleOptions" type="checkbox" checked class="w-4 h-4 accent-brand-600 rounded cursor-pointer" />
+          </label>
+        </div>
+
+        <!-- Keyboard Shortcut Legend -->
+        <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-800 text-xs text-slate-600 dark:text-slate-300 flex flex-wrap items-center gap-x-5 gap-y-2">
+          <span class="font-bold text-slate-800 dark:text-white">Keyboard Shortcuts:</span>
+          <span><kbd class="px-1.5 py-0.5 font-mono bg-white dark:bg-slate-900 rounded border border-slate-300 dark:border-slate-700">A–D</kbd> / <kbd class="px-1.5 py-0.5 font-mono bg-white dark:bg-slate-900 rounded border border-slate-300 dark:border-slate-700">1–4</kbd> Select Option</span>
+          <span><kbd class="px-1.5 py-0.5 font-mono bg-white dark:bg-slate-900 rounded border border-slate-300 dark:border-slate-700">← / →</kbd> Prev / Next</span>
+          <span><kbd class="px-1.5 py-0.5 font-mono bg-white dark:bg-slate-900 rounded border border-slate-300 dark:border-slate-700">F</kbd> Flag Question</span>
+        </div>
+
+        <div class="pt-1 flex flex-wrap items-center justify-between gap-3">
+          <div id="lastCbtSummary" class="text-xs text-slate-500 dark:text-slate-400"></div>
+          <button
+            type="button"
+            onclick="startCbtExam()"
+            class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow-md transition cursor-pointer"
+          >
+            🚀 Start 70-Question CBT Exam
+          </button>
+        </div>
+      </div>
+
+      <!-- Active Timed CBT Screen -->
+      <div id="cbtActivePanel" class="hidden space-y-5">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-soft flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3 flex-wrap">
+            <span class="px-3 py-1 rounded-lg bg-brand-50 dark:bg-brand-950 text-brand-700 dark:text-brand-300 text-xs font-bold">
+              Q <span id="cbtCurrentNum">1</span> / 70
+            </span>
+            <span id="cbtAnsweredCount" class="text-xs font-mono font-bold text-slate-600 dark:text-slate-300">
+              Answered: 0/70
+            </span>
+          </div>
+
+          <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
+            <div id="cbtTimerBox" class="px-3.5 py-1.5 rounded-xl font-mono font-extrabold text-xs sm:text-sm bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white border border-slate-200 dark:border-slate-700">
+              ⏱️ <span id="cbtTimerDisplay">60:00</span>
+            </div>
+
+            <button
+              type="button"
+              onclick="toggleMobileCbtPalette()"
+              class="lg:hidden px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 text-xs font-bold cursor-pointer"
+            >
+              🧭 Grid (<span id="mobileGridBtnLabel">Show</span>)
+            </button>
+
+            <button
+              type="button"
+              onclick="openSubmitConfirmModal()"
+              class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition cursor-pointer"
+            >
+              Submit Exam
+            </button>
+          </div>
+        </div>
+
+        <!-- Collapsible Mobile Grid -->
+        <div id="cbtMobilePaletteWrapper" class="hidden lg:hidden bg-white dark:bg-slate-900 rounded-2xl p-3.5 border border-slate-200 dark:border-slate-800">
+          <div id="cbtMobilePalette" class="grid grid-cols-7 gap-1.5"></div>
+        </div>
+
+        <!-- 2-Column Active Exam Arena -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div id="cbtQuestionCard" class="lg:col-span-8 bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-7 border border-slate-200 dark:border-slate-800 shadow-card space-y-6"></div>
+
+          <aside class="hidden lg:block lg:col-span-4 bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-soft space-y-4 sticky top-24">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-extrabold text-slate-900 dark:text-white">Question Navigator (1–70)</h3>
+              <span class="text-xs font-mono text-slate-400">70 Items</span>
+            </div>
+            <div class="flex flex-wrap gap-3 text-[11px] font-semibold text-slate-500 dark:text-slate-400 pb-2 border-b border-slate-100 dark:border-slate-800">
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-brand-600 inline-block"></span> Answered</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-amber-400 inline-block"></span> Flagged</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-slate-200 dark:bg-slate-700 inline-block"></span> Unanswered</span>
+            </div>
+            <div id="cbtDesktopPalette" class="grid grid-cols-7 gap-1.5 max-h-[420px] overflow-y-auto pr-1"></div>
+          </aside>
+        </div>
+      </div>
+
+      <!-- CBT Score Report & Review Screen -->
+      <div id="cbtResultsPanel" class="hidden space-y-6"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 4: FLIP CARDS (50 ACTIVE RECALL FLASHCARDS)                    -->
+    <!-- =================================================================== -->
+    <section id="view-flip" class="view-panel hidden space-y-6">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-soft space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+              <span>🃏</span>
+              <span>Active Recall Flip Cards (50 Cards)</span>
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+              Press <kbd class="px-1.5 py-0.5 text-[11px] font-mono bg-slate-100 dark:bg-slate-800 rounded border border-slate-300 dark:border-slate-700">Space</kbd> or <kbd class="px-1.5 py-0.5 text-[11px] font-mono bg-slate-100 dark:bg-slate-800 rounded border border-slate-300 dark:border-slate-700">Enter</kbd> to flip · <kbd class="px-1.5 py-0.5 text-[11px] font-mono bg-slate-100 dark:bg-slate-800 rounded border border-slate-300 dark:border-slate-700">← / →</kbd> to navigate.
+            </p>
+          </div>
+
+          <div class="w-full md:w-72 space-y-1.5">
+            <div class="flex items-center justify-between text-xs font-bold">
+              <span class="text-slate-600 dark:text-slate-300">Mastery Progress</span>
+              <span id="flipMasteryLabel" class="font-mono text-emerald-700 dark:text-emerald-300">0 / 50 (0%)</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+              <div id="flipMasteryBar" class="h-full rounded-full bg-gradient-to-r from-brand-600 to-emerald-500 transition-all duration-300" style="width: 0%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-100 dark:border-slate-800">
+          <div class="flex flex-wrap items-center gap-2">
+            <select
+              id="flipModuleFilter"
+              onchange="applyFlipFilters()"
+              class="px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500 cursor-pointer"
+            >
+              <option value="all">All Modules (50 Cards)</option>
+              <option value="1">Module 1: Concept &amp; Traits</option>
+              <option value="2">Module 2: Theories</option>
+              <option value="3">Module 3: GEM &amp; Destruction</option>
+              <option value="4">Module 4: Risk-Taking</option>
+              <option value="5">Module 5: Rationale &amp; Relevance</option>
+              <option value="6">Module 6: Scope &amp; Formation</option>
+            </select>
+
+            <div class="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1 border border-slate-200 dark:border-slate-700">
+              <button type="button" data-mastery="all" onclick="setFlipMasteryFilter('all')" class="flip-m-btn px-3 py-1 rounded-lg text-xs font-bold cursor-pointer">All</button>
+              <button type="button" data-mastery="review" onclick="setFlipMasteryFilter('review')" class="flip-m-btn px-3 py-1 rounded-lg text-xs font-bold cursor-pointer">Unseen / Need Review</button>
+              <button type="button" data-mastery="mastered" onclick="setFlipMasteryFilter('mastered')" class="flip-m-btn px-3 py-1 rounded-lg text-xs font-bold cursor-pointer">Mastered</button>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onclick="shuffleFlipDeck()"
+            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-brand-50 hover:bg-brand-100 dark:bg-brand-950/60 dark:hover:bg-brand-900/60 text-brand-700 dark:text-brand-300 border border-brand-200 dark:border-brand-800 transition cursor-pointer"
+          >
+            🔀 Shuffle
+          </button>
+        </div>
+      </div>
+
+      <div id="flipStageContainer" class="max-w-3xl mx-auto space-y-5"></div>
+    </section>
+
+  </main>
+
+  <!-- Custom Modal & Toast -->
+  <div id="customModalBackdrop" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full p-6 border border-slate-200 dark:border-slate-800 shadow-2xl space-y-4">
+      <h3 id="modalTitle" class="text-lg font-extrabold text-slate-900 dark:text-white">Confirm</h3>
+      <p id="modalMessage" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+      <div id="modalActions" class="flex items-center justify-end gap-2.5 pt-2"></div>
+    </div>
+  </div>
+
+  <div id="toastBanner" class="hidden fixed bottom-5 right-5 z-50 bg-slate-900 dark:bg-white text-white dark:text-slate-900 px-4 py-2.5 rounded-xl shadow-lg text-xs sm:text-sm font-bold"></div>
+
+  <!-- Footer -->
+  <footer class="bg-white dark:bg-slate-900 border-t border-slate-200/80 dark:border-slate-800/80 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
+      <div>
+        <span class="font-bold text-slate-800 dark:text-slate-200">ENT 211: Entrepreneurship and Innovation</span> — Study Notes, Flip Cards &amp; CBT Portal
+      </div>
+      <div>
+        <span class="font-bold text-brand-700 dark:text-brand-300">Learning Architect: Archangelstr</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* =====================================================================
+     * 1. 6 MODULES DATA + INLINE MODULE FLASHCARDS
+     * ===================================================================== */
+    const MODULES_DATA = [
+      {
+        id: 1,
+        badge: "Module 1",
+        title: "Concept of Entrepreneurship, Intrapreneurship & Characteristics",
+        summary: "Core definition of entrepreneurship, contrast with intrapreneurship/corporate entrepreneurship, key differences, and core entrepreneurial characteristics.",
+        sections: [
+          {
+            heading: "Concept of Entrepreneurship",
+            bullets: [
+              "Entrepreneurship is the process of identifying business opportunities, mobilizing resources (capital, skills, information, networks), taking calculated risks, and establishing or expanding business ventures to create value and generate profits.",
+              "Entrepreneurs spot gaps, needs, trends, and problems—distinguishing a mere idea from a genuine opportunity (attractive, timely, durable, and anchored in real customer needs)—and act quickly and decisively."
+            ]
+          },
+          {
+            heading: "Intrapreneurship (Corporate Entrepreneurship) & Key Differences",
+            bullets: [
+              "Intrapreneurship is the practice of applying entrepreneurial skills, creativity, innovation, and risk-taking within an existing organization.",
+              "Intrapreneur traits include workplace innovation and creativity, willingness to develop new products/services, solving organizational problems and capturing opportunities, calculated risk-taking, commitment to organizational growth, problem-solving skills, and working effectively with available organizational resources."
+            ],
+            table: {
+              headers: ["Aspect", "Entrepreneurship (Independent)", "Intrapreneurship (Within Existing Firm)"],
+              rows: [
+                ["Venture Creation", "Involves establishing a new, independent business venture.", "Involves developing new initiatives within an existing organization."],
+                ["Ownership & Role", "Usually owns or promotes the business.", "Usually an employee of the organization."],
+                ["Resource Mobilization", "Mobilizes personal or external resources.", "Generally utilizes existing organizational resources."],
+                ["Risk Bearing", "Bears direct ownership and financial/business risk.", "The organization generally bears the financial risk of approved projects."],
+                ["Rewards", "Enjoys ownership rights and business profits.", "Enjoys salaries and may also receive bonuses or rewards."]
+              ]
+            }
+          },
+          {
+            heading: "Characteristics of Entrepreneurs & Born vs. Made Consensus",
+            bullets: [
+              "Opportunity seeker & decisive actor: continuously scans environment (technology, demographics, regulation, customer tastes, market inefficiencies, unmet needs) and acts quickly and decisively.",
+              "Risk taker & resilient learner: accepts uncertainty in pursuit of reward, takes calculated moderate risks (not reckless), shows tolerance for ambiguity and manageable fear of failure, and treats failure as a learning experience.",
+              "Natural (Born) vs. Nurture (Made): Natural view stresses inherited traits (drive, creativity, risk tolerance); Nurture view stresses learning via education, training, mentorship, experience, and exposure. Modern consensus combines both—innate traits provide a foundation while skills, knowledge, and mindset develop through family background, education, role models, work experience, networks, and environment.",
+              "Problem solvers & change agents: view problems as business opportunities and deliver practical solutions that improve people's lives, alongside innovation, creativity, persistence, and leadership."
+            ]
+          }
+        ],
+        inlineCards: [
+          { front: "Define entrepreneurship in ENT 211.", back: "The process of identifying business opportunities, mobilizing resources, taking calculated risks, and establishing or expanding ventures to create value and generate profits." },
+          { front: "How does an intrapreneur differ from an independent entrepreneur on risk and ownership?", back: "An entrepreneur usually owns/promotes a new venture and bears direct ownership risk & profits; an intrapreneur is typically an employee innovating inside an existing firm where the organization generally bears financial risk for approved projects." },
+          { front: "What is the modern consensus on 'Born vs. Made' entrepreneurs?", back: "A combination of both: innate traits (drive, creativity, risk tolerance) provide a foundation, while skills, knowledge, and mindset develop through family background, education, role models, work experience, networks, and environment." }
+        ]
+      },
+      {
+        id: 2,
+        badge: "Module 2",
+        title: "Theories of Entrepreneurship",
+        summary: "Schumpeterian innovation, Cantillon & Knight risk-bearing, Kirznerian alertness/arbitrage, psychological, sociological, economic, resource-based, displacement & Drucker theories.",
+        sections: [
+          {
+            heading: "Schumpeterian (Innovation) Theory — Joseph Schumpeter",
+            bullets: [
+              "The entrepreneur is an innovator and driver of economic development who disturbs market equilibrium through 'creative destruction.'",
+              "Five types of innovation: (1) new product or new quality of a product; (2) new method of production; (3) opening of a new market; (4) discovery of a new source of raw materials or supply; (5) new organisation of an industry (e.g., creating or breaking a monopoly).",
+              "Defining act is commercialising innovation (not necessarily being the capital owner or inventor). Limitation: overemphasises innovation and ignores imitative or small-scale entrepreneurs."
+            ]
+          },
+          {
+            heading: "Risk-Bearing Theory (Cantillon & Knight) and Kirznerian Theory",
+            bullets: [
+              "Richard Cantillon: entrepreneur bears uncertainty by buying at known prices and selling at unknown future prices.",
+              "Frank Knight (1921): profit is the reward for bearing uninsurable uncertainty, distinct from calculable/insurable risk. Limitation: ignores innovation and managerial skill.",
+              "Israel Kirzner: entrepreneur is alert to existing opportunities (price differences and market gaps) overlooked by others, restoring equilibrium through arbitrage."
+            ]
+          },
+          {
+            heading: "Psychological, Sociological, Economic, Resource-Based, Displacement & Drucker Theories",
+            bullets: [
+              "Psychological: McClelland's Need for Achievement (n-Ach: moderate risk, feedback, personal responsibility); Rotter's internal locus of control (believing one controls their destiny); plus risk-taking propensity and tolerance for ambiguity.",
+              "Sociological (Max Weber, Thomas Cochran): shaped by social, cultural, and religious factors—Weber linked the Protestant ethic (thrift, hard work, discipline) to capitalist entrepreneurship; family, networks, and community values also matter.",
+              "Economic & Resource-Based: Economic responds to incentives, capital availability, and demand; Resource-Based emphasizes access to capital, skills, information, and networks.",
+              "Marginalisation/Displacement (Everett Hagen): marginalised or displaced individuals (migration, minority status, job loss) turn to entrepreneurship. Drucker's Systematic Innovation: entrepreneurship is a learnable discipline built on systematic search for innovation opportunities."
+            ]
+          }
+        ],
+        inlineCards: [
+          { front: "List Joseph Schumpeter's 5 types of innovation.", back: "1) New product/quality, 2) New production method, 3) New market, 4) New source of raw materials/supply, 5) New organisation of an industry." },
+          { front: "Frank Knight's distinction between risk and uncertainty?", back: "Calculable risk can be insured against, whereas true uncertainty is uninsurable—and profit rewards bearing uninsurable uncertainty." },
+          { front: "Schumpeter vs. Kirzner on equilibrium?", back: "Schumpeter disrupts equilibrium via creative destruction; Kirzner restores equilibrium by spotting overlooked gaps/price differences via arbitrage." }
+        ]
+      },
+      {
+        id: 3,
+        badge: "Module 3",
+        title: "Necessity vs. Opportunity Entrepreneurship & Creative Destruction",
+        summary: "GEM necessity ('push') vs. opportunity ('pull') entrepreneurship and creative destruction mechanics, examples, and short/long-term impacts.",
+        sections: [
+          {
+            heading: "Necessity-Based vs. Opportunity-Based Entrepreneurship (GEM)",
+            bullets: [
+              "Necessity entrepreneurship: forced by lack of better options (unemployment, poverty); driven by 'push' factors; mostly survival, informal, low-growth; low job creation; more prevalent in developing economies such as Nigeria.",
+              "Opportunity entrepreneurship: voluntary pursuit of perceived opportunity; driven by 'pull' factors; growth-oriented and innovative; higher job creation; higher in developed economies. Note: necessity ventures can grow into opportunity ventures with support."
+            ]
+          },
+          {
+            heading: "Creative Destruction: Examples & Trade-Offs",
+            bullets: [
+              "Creative destruction is Schumpeter's process where innovations destroy existing products, firms, and industries while creating new ones.",
+              "Examples: digital cameras replacing film (Kodak's decline), smartphones replacing basic phones and cameras, mobile money and fintech disrupting traditional banking, ride-hailing (Uber, Bolt) disrupting traditional taxis, and streaming displacing video rental.",
+              "Significance: drives productivity, growth, and long-term wealth, but causes short-term job losses and business failures."
+            ]
+          }
+        ],
+        inlineCards: [
+          { front: "Necessity vs. Opportunity entrepreneurship drivers and prevalence?", back: "Necessity uses 'push' factors (survival/informal, higher in developing economies like Nigeria); Opportunity uses 'pull' factors (growth-oriented, higher in developed economies)." },
+          { front: "Name 3 creative destruction examples from ENT 211.", back: "Digital cameras replacing film (Kodak's decline), smartphones replacing basic phones/cameras, mobile money/fintech, Uber/Bolt, or streaming displacing video rentals." },
+          { front: "What is the short-term downside of creative destruction?", back: "Short-term job losses and business failures in displaced industries, even as it drives long-term productivity, growth, and wealth." }
+        ]
+      },
+      {
+        id: 4,
+        badge: "Module 4",
+        title: "Risk-Taking in Entrepreneurship",
+        summary: "Six categories of entrepreneurial risk, calculated vs. reckless risk assessment, and risk-reduction strategies.",
+        sections: [
+          {
+            heading: "Six Types of Risk & Calculated Risk-Taking",
+            bullets: [
+              "1) Financial risk (loss of capital); 2) Career risk (leaving a stable job); 3) Social/family risk; 4) Psychological risk (stress and fear of failure); 5) Market and competitive risk; 6) Technological risk.",
+              "Entrepreneurs take calculated—not reckless—risks by assessing probabilities, weighing potential gains and losses, and applying risk-reduction strategies: market research, diversification, insurance, and partnerships."
+            ]
+          }
+        ],
+        inlineCards: [
+          { front: "Name the 6 types of risk in ENT 211.", back: "Financial (loss of capital), career (leaving a stable job), social/family, psychological (stress & fear of failure), market & competitive, and technological risk." },
+          { front: "Name 4 risk-reduction strategies used by entrepreneurs.", back: "Market research, diversification, insurance, and partnerships (alongside assessing probabilities and weighing gains vs. losses)." }
+        ]
+      },
+      {
+        id: 5,
+        badge: "Module 5",
+        title: "Rationale & Relevance / Importance of Entrepreneurship",
+        summary: "Why entrepreneurship matters (rationale, including Nigeria's diversification) and its economic and social contributions.",
+        sections: [
+          {
+            heading: "Rationale (Why Entrepreneurship Matters)",
+            bullets: [
+              "Addresses unemployment and underemployment (especially among youths); reduces poverty and promotes self-reliance.",
+              "Encourages economic diversification (e.g., away from oil dependence in Nigeria), promotes innovation & technological advancement, encourages local resource use, develops rural areas & reduces rural-urban migration, provides an alternative to white-collar job dependence, and fosters self-actualisation & independence."
+            ]
+          },
+          {
+            heading: "Economic & Social Relevance (Importance)",
+            bullets: [
+              "Job creation (SMEs are the largest employers in most economies), economic growth (GDP and national income), wealth creation & distribution, innovation & new technology, government revenue (taxes), foreign exchange earnings (exports and import substitution), balanced regional development, industrial linkages (SMEs supplying large firms/value chains), improved standard of living, social change (empowering women & youths, community development), and capital formation (mobilising idle savings into productive investments)."
+            ]
+          }
+        ],
+        inlineCards: [
+          { front: "Why is economic diversification a key rationale in Nigeria?", back: "It reduces over-dependence on oil while broadening sources of growth, employment, and resilience." },
+          { front: "How do SMEs contribute to job creation and industrial linkages?", back: "SMEs are the largest employers in most economies and form industrial linkages/value chains by supplying larger firms." },
+          { front: "How does entrepreneurship generate foreign exchange and capital formation?", back: "Foreign exchange comes via exports and import substitution; capital formation mobilises idle savings into productive investments." }
+        ]
+      },
+      {
+        id: 6,
+        badge: "Module 6",
+        title: "Course Scope, Enterprise Formation & Contemporary Issues",
+        summary: "Full ENT 211 course outline structure covering foundational concepts, enterprise formation, contemporary issues, Nigeria context, and e-commerce.",
+        sections: [
+          {
+            heading: "ENT 211 Course Outline & Core Themes",
+            bullets: [
+              "1) Concept of entrepreneurship; intrapreneurship or corporate entrepreneurship.",
+              "2) Theories, rationale and relevance of entrepreneurship.",
+              "3) Risk-taking; 4) Characteristics of entrepreneurs; 5) Entrepreneurial thinking (intrapreneurial thinking); 6) Innovation.",
+              "7) Enterprise formation; 8) Contemporary entrepreneurship issues; 9) Entrepreneurship in Nigeria; 10) Basic principles of E-commerce."
+            ]
+          }
+        ],
+        inlineCards: [
+          { front: "Which practical topics conclude the ENT 211 course outline?", back: "Enterprise formation, contemporary entrepreneurship issues, entrepreneurship in Nigeria, and basic principles of E-commerce." },
+          { front: "How do entrepreneurial thinking and innovation connect in the syllabus?", back: "They build on concept, theories, rationale/relevance, risk-taking, and entrepreneur characteristics to shape enterprise formation and modern digital/Nigerian ventures." }
+        ]
+      }
+    ];
+
+    const QUICK_REVISION_ITEMS = [
+      { id: "r1", cat: "scholars", text: "Joseph Schumpeter: Creative destruction, 5 innovations, commercialising innovation; limitation = ignores imitative/small-scale entrepreneurs." },
+      { id: "r2", cat: "scholars", text: "Richard Cantillon & Frank Knight: Buying at known vs. unknown future prices; Knight (1921) profit rewards uninsurable uncertainty vs. insurable risk." },
+      { id: "r3", cat: "scholars", text: "Israel Kirzner: Alertness to overlooked gaps/price differences; restores equilibrium via arbitrage." },
+      { id: "r4", cat: "scholars", text: "McClelland (n-Ach), Rotter (Internal Locus of Control), Weber (Protestant ethic), Hagen (Displacement), Drucker (Systematic innovation)." },
+      { id: "r5", cat: "distinctions", text: "Entrepreneur vs. Intrapreneur: New independent venture & direct ownership risk vs. existing firm, employee status & organizational risk/resources." },
+      { id: "r6", cat: "distinctions", text: "Necessity ('push', survival, higher in developing economies like Nigeria) vs. Opportunity ('pull', growth-oriented, higher job creation)." },
+      { id: "r7", cat: "distinctions", text: "6 Risk Types: Financial, career, social/family, psychological (stress & fear of failure), market/competitive, technological." },
+      { id: "r8", cat: "traps", text: "Trap: Schumpeter disrupts equilibrium; Kirzner restores equilibrium." },
+      { id: "r9", cat: "traps", text: "Trap: 'Reduction of taxes' is NOT one of Schumpeter's five innovations." },
+      { id: "r10", cat: "traps", text: "Trap: Creative destruction brings long-term growth/productivity but short-term job losses and business failures." }
+    ];
+
+    /* =====================================================================
+     * 2. 70 MULTIPLE-CHOICE QUESTIONS ACROSS MODULES 1-6
+     * ===================================================================== */
+    const QUESTIONS_BANK = [
+      // Module 1 (Q1 - Q12)
+      { id: 1, module: 1, q: "Entrepreneurship in ENT 211 refers to the process of:", options: ["Identifying business opportunities, mobilizing resources, taking calculated risks, and establishing/expanding ventures to create value and generate profits", "Only managing existing government ministries", "Eliminating all financial and market uncertainty", "Importing finished goods without value creation"], answer: 0, explanation: "Entrepreneurship involves opportunity identification, resource mobilization, calculated risk-taking, and venture creation/expansion to create value and profit." },
+      { id: 2, module: 1, q: "Intrapreneurship (corporate entrepreneurship) occurs:", options: ["Within an existing organization", "Only outside all corporations", "Exclusively in agricultural cooperatives", "Without any innovation or creativity"], answer: 0, explanation: "Intrapreneurship applies entrepreneurial skills, creativity, innovation, and risk-taking inside an existing organization." },
+      { id: 3, module: 1, q: "Who generally bears the financial risk of approved intrapreneurial projects?", options: ["The existing organization", "External venture angels only", "The customer alone", "No one bears risk"], answer: 0, explanation: "In intrapreneurship, the host organization generally bears financial risk for approved projects while the employee earns salary plus possible bonuses/rewards." },
+      { id: 4, module: 1, q: "How does an independent entrepreneur typically differ from an intrapreneur?", options: ["The entrepreneur usually owns/promotes a new independent venture and bears direct ownership risk, while the intrapreneur is typically an employee", "The intrapreneur always owns 100% of company equity", "Independent entrepreneurs never mobilize external resources", "There is no difference in ownership or risk"], answer: 0, explanation: "Independent entrepreneurs typically own or promote new ventures and bear direct ownership risk, whereas intrapreneurs operate as employees within an existing organization." },
+      { id: 5, module: 1, q: "Which of the following is a characteristic of an intrapreneur?", options: ["Willingness to develop new products/services and solve organizational problems", "Refusal to use organizational resources", "Avoiding all workplace creativity", "Ignoring organizational growth"], answer: 0, explanation: "Intrapreneurs display workplace innovation/creativity, willingness to develop new products/services, problem-solving, commitment to growth, and use of organizational resources." },
+      { id: 6, module: 1, q: "A genuine opportunity differs from a mere idea because a genuine opportunity is:", options: ["Attractive, timely, durable, and anchored in real customer needs", "Always free of competition", "Based solely on guesswork", "Unrelated to customer problems"], answer: 0, explanation: "The notes state a genuine opportunity is attractive, timely, durable, and anchored in real customer needs." },
+      { id: 7, module: 1, q: "Which set lists sources of business opportunity in the ENT 211 notes?", options: ["Changes in technology, demographics, regulation, customer tastes, market inefficiencies, and unmet needs", "Fixed laws with zero social change", "Absence of customer needs", "Only currency devaluation"], answer: 0, explanation: "Opportunities arise from technological, demographic, regulatory, and taste shifts as well as market inefficiencies and unmet needs." },
+      { id: 8, module: 1, q: "How should an entrepreneur respond once a genuine opportunity is identified?", options: ["Act quickly and decisively", "Delay action indefinitely", "Ignore market timing", "Avoid making decisions"], answer: 0, explanation: "Entrepreneurs act quickly and decisively on opportunities." },
+      { id: 9, module: 1, q: "What is the modern consensus on whether entrepreneurs are born or made?", options: ["A combination of both: innate traits provide a foundation while skills, knowledge, and mindset develop over time", "Strictly born with zero learning possible", "Strictly made with no innate traits", "Determined purely by chance"], answer: 0, explanation: "Modern consensus blends innate traits with skills, knowledge, and mindset shaped by family background, education, role models, work experience, networks, and environment." },
+      { id: 10, module: 1, q: "The 'Nurture (Made)' view holds that entrepreneurship can be learned through:", options: ["Education, training, mentorship, experience, and exposure", "Inherited genes alone", "Avoiding practical work", "Isolation from mentors"], answer: 0, explanation: "The nurture perspective emphasizes learning and development via education, training, mentorship, experience, and exposure." },
+      { id: 11, module: 1, q: "How should an entrepreneur treat failure according to the notes?", options: ["As a learning experience", "As a permanent dead end", "As something to hide and ignore", "As proof that adaptation is impossible"], answer: 0, explanation: "Entrepreneurs treat failure as a learning experience and maintain a manageable fear of failure." },
+      { id: 12, module: 1, q: "As problem solvers and change agents, entrepreneurs:", options: ["See problems as business opportunities and provide practical solutions that improve lives", "Only complain about problems", "Resist positive change", "Avoid customer pain points"], answer: 0, explanation: "Entrepreneurs treat problems as opportunities and provide practical solutions that improve people's lives." },
+
+      // Module 2 (Q13 - Q26) — includes DOCX Q1-Q9 + 5 extra
+      { id: 13, module: 2, q: 'The concept of "creative destruction" is associated with:', options: ["Frank Knight", "Israel Kirzner", "Max Weber", "Joseph Schumpeter"], answer: 3, explanation: "Joseph Schumpeter associated economic development and equilibrium disruption with 'creative destruction'." },
+      { id: 14, module: 2, q: "Which of the following is NOT one of Schumpeter's five types of innovation?", options: ["A new product", "A new market", "A new source of raw materials", "Reduction of taxes"], answer: 3, explanation: "Schumpeter's five innovations are new product/quality, new production method, new market, new source of raw materials/supply, and new organisation of an industry." },
+      { id: 15, module: 2, q: "Profit as a reward for bearing uninsurable uncertainty was propounded by:", options: ["Frank Knight", "Joseph Schumpeter", "Albert Hagen", "Peter Drucker"], answer: 0, explanation: "Frank Knight (1921) distinguished calculable/insurable risk from uninsurable uncertainty, linking profit to bearing true uncertainty." },
+      { id: 16, module: 2, q: "Israel Kirzner's theory emphasises:", options: ["need for achievement", "creative destruction", "alertness to existing opportunities", "the Protestant ethic"], answer: 2, explanation: "Kirzner's theory focuses on alertness to existing opportunities such as price differences and market gaps." },
+      { id: 17, module: 2, q: "In Kirzner's view, entrepreneurs through arbitrage:", options: ["disrupt equilibrium", "destroy industries", "avoid all risk", "restore equilibrium"], answer: 3, explanation: "Kirznerian entrepreneurs restore equilibrium by spotting overlooked price differences/gaps and engaging in arbitrage." },
+      { id: 18, module: 2, q: 'The "Need for Achievement (n-Ach)" theory was developed by:', options: ["McClelland", "Rotter", "Weber", "Cochran"], answer: 0, explanation: "David McClelland developed Need for Achievement (n-Ach), emphasizing moderate risk, feedback, and personal responsibility." },
+      { id: 19, module: 2, q: "Entrepreneurs are said to have an internal locus of control according to:", options: ["Hagen", "Rotter", "Knight", "Cantillon"], answer: 1, explanation: "Julian Rotter's locus of control theory explains an internal belief in controlling one's own destiny and outcomes." },
+      { id: 20, module: 2, q: "Max Weber linked entrepreneurship to:", options: ["displacement", "need for achievement", "the Protestant ethic", "arbitrage"], answer: 2, explanation: "Max Weber connected the Protestant ethic (thrift, hard work, discipline) to capitalist entrepreneurship." },
+      { id: 21, module: 2, q: "The theory that people who feel marginalised turn to entrepreneurship is the:", options: ["Kirznerian theory", "Schumpeterian theory", "Resource-based theory", "Marginalisation/Displacement theory"], answer: 3, explanation: "Marginalisation/Displacement theory (Hagen) holds that displaced or marginalised groups turn to entrepreneurship." },
+      { id: 22, module: 2, q: "According to Schumpeter, what is the defining act of the entrepreneur?", options: ["Commercialising innovation", "Inventing in isolation without market entry", "Holding a civil service post", "Preventing competition"], answer: 0, explanation: "Schumpeter states the entrepreneur need not be the capital owner or inventor; commercialising innovation is the defining act." },
+      { id: 23, module: 2, q: "What is a key limitation of Schumpeter's innovation theory?", options: ["It overemphasises innovation and ignores imitative or small-scale entrepreneurs", "It ignores economic growth", "It denies any role for new products", "It applies only to non-profits"], answer: 0, explanation: "Schumpeter's theory overemphasises radical innovation and overlooks imitative or small-scale entrepreneurs." },
+      { id: 24, module: 2, q: "Richard Cantillon described entrepreneurial uncertainty as:", options: ["Buying at known prices and selling at unknown future prices", "Guaranteed fixed prices in all markets", "Zero exposure to price changes", "Purely government taxation"], answer: 0, explanation: "Cantillon noted entrepreneurs buy at known prices and sell at uncertain future prices." },
+      { id: 25, module: 2, q: "Resource-Based Theory emphasizes that entrepreneurial success depends on access to:", options: ["Capital, skills, information, and networks", "Only luck and superstition", "Monopolistic laws alone", "Zero external contacts"], answer: 0, explanation: "Resource-Based Theory highlights access to key resources including capital, skills, information, and networks." },
+      { id: 26, module: 2, q: "Peter Drucker's systematic innovation theory views entrepreneurship as:", options: ["A learnable discipline built on a systematic search for innovation opportunities", "Strictly an inherited genetic trait", "Unrelated to systematic search", "Impossible to practice deliberately"], answer: 0, explanation: "Drucker views entrepreneurship as a discipline that can be learned through systematic search for innovation opportunities." },
+
+      // Module 3 (Q27 - Q38) — includes DOCX Q10-Q12, Q15 + 8 extra
+      { id: 27, module: 3, q: "Necessity-based entrepreneurship is driven by:", options: ["pull factors", "push factors", "high-growth ambitions", "venture capital"], answer: 1, explanation: "Necessity entrepreneurship is driven by 'push' factors such as unemployment, poverty, or lack of better options." },
+      { id: 28, module: 3, q: "Necessity entrepreneurship is more prevalent in:", options: ["developed economies", "developing economies", "only oil-rich nations", "none of these"], answer: 1, explanation: "GEM notes necessity entrepreneurship is higher in developing economies such as Nigeria." },
+      { id: 29, module: 3, q: "Which of the following is an example of creative destruction?", options: ["Digital cameras replacing film", "A new tax law", "A bank merger", "A price increase"], answer: 0, explanation: "Digital cameras replacing film (and Kodak's decline) is a classic example of creative destruction." },
+      { id: 30, module: 3, q: "A short-term negative effect of creative destruction is:", options: ["increased productivity", "long-term growth", "job losses and business failures", "new innovation"], answer: 2, explanation: "Creative destruction drives long-term growth and productivity, but causes short-term job losses and business failures." },
+      { id: 31, module: 3, q: "Opportunity-based entrepreneurship (GEM) is characterized by:", options: ["Voluntary pursuit of a perceived opportunity driven by 'pull' factors", "Forced survival due to unemployment", "Informal street hawking only", "Absence of growth focus"], answer: 0, explanation: "Opportunity entrepreneurship involves voluntary pursuit of perceived opportunities ('pull' factors) and tends to be growth-oriented and innovative." },
+      { id: 32, module: 3, q: "According to the GEM notes in ENT 211, necessity ventures:", options: ["Can grow into opportunity ventures with support", "Can never expand or innovate", "Exist only in developed economies", "Create zero value"], answer: 0, explanation: "The notes highlight that necessity ventures can grow into opportunity ventures with appropriate support." },
+      { id: 33, module: 3, q: "Comparing job creation in GEM categories, opportunity entrepreneurship generally has:", options: ["Higher job creation than necessity entrepreneurship", "Lower job creation than necessity entrepreneurship", "Zero job creation", "Identical growth rates"], answer: 0, explanation: "Opportunity entrepreneurship is more growth-oriented and innovative, leading to higher job creation than survival-oriented necessity ventures." },
+      { id: 34, module: 3, q: "Which set of examples reflects creative destruction in the ENT 211 notes?", options: ["Smartphones, mobile money/fintech, Uber/Bolt ride-hailing, and streaming", "Fixed landlines replacing mobile phones", "Paper ledgers replacing digital banking", "None of these"], answer: 0, explanation: "The notes cite digital cameras/Kodak, smartphones, mobile money/fintech, Uber/Bolt, and streaming disrupting video rentals." },
+      { id: 35, module: 3, q: "Ride-hailing apps (such as Uber and Bolt) illustrate creative destruction by:", options: ["Disrupting traditional taxi operations", "Increasing paper map sales", "Eliminating urban transport", "Lowering fuel octane"], answer: 0, explanation: "Ride-hailing platforms disrupt traditional taxi models through digital matching and convenience." },
+      { id: 36, module: 3, q: "Streaming services exemplify creative destruction by displacing:", options: ["Traditional video rentals", "Public libraries only", "Agricultural subsidies", "Central bank reserves"], answer: 0, explanation: "Streaming displaced physical video rental businesses." },
+      { id: 37, module: 3, q: "In the long run, creative destruction contributes to:", options: ["Productivity, economic growth, and long-term wealth", "Permanent economic stagnation", "Elimination of all new industries", "Zero technological progress"], answer: 0, explanation: "Despite short-term disruption, creative destruction drives productivity, growth, and long-term wealth." },
+      { id: 38, module: 3, q: "Street vending or petty trading started due to lack of better options illustrates:", options: ["Necessity-based entrepreneurship", "Corporate intrapreneurship", "Venture capital syndication", "Central bank arbitrage"], answer: 0, explanation: "The GEM table lists street vending, petty trading, or a retrenched worker starting a small shop as necessity entrepreneurship examples." },
+
+      // Module 4 (Q39 - Q48) — includes DOCX Q13 + 9 extra
+      { id: 39, module: 4, q: "Entrepreneurs are best described as taking:", options: ["reckless risks", "no risks", "calculated risks", "only insured risks"], answer: 2, explanation: "Entrepreneurs assess probabilities, weigh potential gains and losses, and take calculated—not reckless—risks." },
+      { id: 40, module: 4, q: "Loss of invested capital falls under:", options: ["Financial risk", "Career risk", "Psychological risk", "Social risk"], answer: 0, explanation: "Financial risk refers to potential loss of capital." },
+      { id: 41, module: 4, q: "Leaving a stable salaried job to start a business represents:", options: ["Career risk", "Technological risk", "Market risk", "Tax risk"], answer: 0, explanation: "Career risk involves giving up a stable job or traditional career path." },
+      { id: 42, module: 4, q: "Stress and fear of failure are examples of:", options: ["Psychological risk", "Financial risk", "Market risk", "Supply risk"], answer: 0, explanation: "Psychological risk captures stress, emotional strain, and fear of failure." },
+      { id: 43, module: 4, q: "Strain on family relationships or social standing relates to:", options: ["Social and family risk", "Career risk", "Technological risk", "Inventory risk"], answer: 0, explanation: "Social and family risk reflects interpersonal, family, and social pressures tied to entrepreneurship." },
+      { id: 44, module: 4, q: "Changing customer preferences and rival actions represent:", options: ["Market and competitive risk", "Psychological risk", "Career risk", "Insurance risk"], answer: 0, explanation: "Market and competitive risk arises from shifting customer demand and competition." },
+      { id: 45, module: 4, q: "Equipment or processes becoming obsolete due to new tech is:", options: ["Technological risk", "Social risk", "Career risk", "Financial risk"], answer: 0, explanation: "Technological risk stems from technological changes rendering existing methods or products outdated." },
+      { id: 46, module: 4, q: "Which of the following is a risk-reduction strategy in ENT 211?", options: ["Market research, diversification, insurance, and partnerships", "Reckless gambling without data", "Ignoring competitors and customers", "Refusing to weigh gains and losses"], answer: 0, explanation: "Entrepreneurs reduce risk via market research, diversification, insurance, and partnerships." },
+      { id: 47, module: 4, q: "How do entrepreneurs approach risk evaluation?", options: ["By assessing probabilities and weighing potential gains and losses", "By tossing coins without analysis", "By assuming zero downside exists", "By avoiding all planning"], answer: 0, explanation: "Calculated risk-taking involves assessing probabilities and weighing potential gains against losses." },
+      { id: 48, module: 4, q: "How many categories of risk are explicitly listed in the Risk-Taking section of ENT 211?", options: ["Six (financial, career, social/family, psychological, market/competitive, technological)", "Two", "Three", "Ten"], answer: 0, explanation: "Six risk types are listed: financial, career, social/family, psychological, market and competitive, and technological." },
+
+      // Module 5 (Q49 - Q60) — includes DOCX Q14 + 11 extra
+      { id: 49, module: 5, q: "Which of the following is a rationale for promoting entrepreneurship in Nigeria?", options: ["Increasing dependence on oil", "Economic diversification", "Increasing white-collar dependence", "Encouraging rural-urban migration"], answer: 1, explanation: "Economic diversification (e.g., away from oil dependence in Nigeria) is a core rationale in ENT 211." },
+      { id: 50, module: 5, q: "Entrepreneurship helps address which employment challenge, especially among youths?", options: ["Unemployment and underemployment", "Excessive labor shortages in all sectors", "Zero need for skills", "Elimination of self-reliance"], answer: 0, explanation: "A key rationale for entrepreneurship is addressing youth unemployment and underemployment." },
+      { id: 51, module: 5, q: "How does entrepreneurship affect rural-urban migration?", options: ["It develops rural areas and reduces rural-urban migration", "It accelerates rural depopulation without alternatives", "It blocks rural infrastructure", "It discourages local resource use"], answer: 0, explanation: "Entrepreneurship develops rural areas and encourages local resource use, reducing rural-urban migration." },
+      { id: 52, module: 5, q: "Personal independence and self-actualisation are listed under:", options: ["Rationale (why entrepreneurship matters)", "Risk-bearing limitations", "Schumpeter's 5 innovations", "Only necessity entrepreneurship"], answer: 0, explanation: "Fostering self-actualisation and independence is one of the rationale points in the notes." },
+      { id: 53, module: 5, q: "In most economies, Small and Medium Enterprises (SMEs) are:", options: ["The largest employers", "The smallest source of jobs", "Banned from hiring", "Unrelated to GDP"], answer: 0, explanation: "The relevance section notes that SMEs are the largest employers in most economies." },
+      { id: 54, module: 5, q: "How does entrepreneurship contribute to economic growth?", options: ["By contributing to GDP and national income", "By shrinking national output", "By stopping tax collection", "By reducing goods and services"], answer: 0, explanation: "Entrepreneurship drives economic growth by contributing to GDP and national income." },
+      { id: 55, module: 5, q: "Entrepreneurship earns or saves foreign exchange through:", options: ["Exports and import substitution", "Importing luxury items exclusively", "Printing extra banknotes", "Halting exports"], answer: 0, explanation: "Foreign exchange earnings are generated through exports and import substitution." },
+      { id: 56, module: 5, q: "Industrial linkages in the relevance of entrepreneurship refer to:", options: ["SMEs supplying large firms and building value chains", "Isolating SMEs from all larger firms", "Preventing regional spread", "Eliminating supply chains"], answer: 0, explanation: "SMEs supply large firms and create value chains, establishing industrial linkages." },
+      { id: 57, module: 5, q: "Capital formation in entrepreneurship relevance means:", options: ["Mobilising idle savings into productive investments", "Keeping all cash idle", "Discouraging savings", "Consuming all capital immediately"], answer: 0, explanation: "Entrepreneurship aids capital formation by mobilising idle savings into productive investments." },
+      { id: 58, module: 5, q: "Social change contributed by entrepreneurship includes:", options: ["Empowerment of women and youths and community development", "Suppressing youth participation", "Reducing consumer choices", "Preventing regional development"], answer: 0, explanation: "Social change includes empowering women and youths and fostering community development." },
+      { id: 59, module: 5, q: "Balanced / regional development through entrepreneurship means:", options: ["Industries spread beyond major cities", "All businesses cluster in one street", "Rural areas remain excluded", "Manufacturing stops outside capitals"], answer: 0, explanation: "Regional/balanced development spreads economic activity and industries beyond major cities." },
+      { id: 60, module: 5, q: "Government revenue benefits from entrepreneurship primarily through:", options: ["Taxes", "Seizing private savings without law", "Eliminating public services", "Banning small businesses"], answer: 0, explanation: "Enterprises and economic activity generate government revenue through taxes." },
+
+      // Module 6 (Q61 - Q70)
+      { id: 61, module: 6, q: "Which topic is listed in the ENT 211 course outline?", options: ["Basic principles of E-commerce", "Submarine acoustics", "Medieval feudalism", "Astronomical spectroscopy"], answer: 0, explanation: "Basic principles of E-commerce is item 10 on the ENT 211 course outline." },
+      { id: 62, module: 6, q: "Enterprise formation appears in the ENT 211 course outline alongside:", options: ["Contemporary entrepreneurship issues and Entrepreneurship in Nigeria", "Only maritime law", "Purely abstract topology", "None of the above"], answer: 0, explanation: "Items 7–9 of the course outline cover enterprise formation, contemporary entrepreneurship issues, and entrepreneurship in Nigeria." },
+      { id: 63, module: 6, q: "Entrepreneurial thinking (intrapreneurial thinking) and innovation sit between characteristics and:", options: ["Enterprise formation", "Ancient history", "Pure calculus", "None of these"], answer: 0, explanation: "In the ENT 211 outline, entrepreneurial thinking (4/5) and innovation (6) lead into enterprise formation (7)." },
+      { id: 64, module: 6, q: "Which pair of topics is explicitly named in the ENT 211 syllabus?", options: ["Entrepreneurship in Nigeria and Basic principles of E-commerce", "Cryptocurrency mining rigs only and space tourism", "Railroad engineering and textile chemistry", "None of these"], answer: 0, explanation: "The syllabus explicitly includes 'Entrepreneurship in Nigeria' and 'Basic principles of E-commerce'." },
+      { id: 65, module: 6, q: "How many main topics are numbered on the ENT 211 handwritten course outline?", options: ["10 topics", "3 topics", "25 topics", "5 topics"], answer: 0, explanation: "The handwritten ENT 211 course outline lists 10 numbered topics." },
+      { id: 66, module: 6, q: "Contemporary entrepreneurship issues in ENT 211 address:", options: ["Modern challenges and developments facing entrepreneurs today", "Only 18th-century guilds", "Zero market changes", "None of these"], answer: 0, explanation: "Contemporary entrepreneurship issues focus on current real-world challenges and dynamics in entrepreneurship." },
+      { id: 67, module: 6, q: "Studying 'Entrepreneurship in Nigeria' within ENT 211 helps connect theories and concepts to:", options: ["Local economic realities such as diversification, SMEs, and youth self-reliance", "Only foreign economies with no local relevance", "Avoiding local resources", "Ignoring domestic markets"], answer: 0, explanation: "Applying ENT 211 to Nigeria contextualizes diversification, local resource use, SMEs, and youth employment." },
+      { id: 68, module: 6, q: "Enterprise formation focuses on:", options: ["Establishing and structuring a business venture", "Closing all existing firms", "Avoiding legal/operational setup", "Ignoring business models"], answer: 0, explanation: "Enterprise formation deals with bringing a business venture into structured existence." },
+      { id: 69, module: 6, q: "Intrapreneurship or corporate entrepreneurship appears right at the start of the ENT 211 outline under:", options: ["The concept of entrepreneurship", "E-commerce logistics only", "Taxation law only", "None of these"], answer: 0, explanation: "Topic 1 of the ENT 211 outline covers the concept of entrepreneurship and intrapreneurship/corporate entrepreneurship." },
+      { id: 70, module: 6, q: "Theories, rationale, and relevance of entrepreneurship form:", options: ["Topic 2 of the ENT 211 course outline", "Topic 10 of the ENT 211 course outline", "An unrelated course", "None of these"], answer: 0, explanation: "Theories, rationale, and relevance of entrepreneurship constitute Topic 2 of the ENT 211 outline." }
+    ];
+
+    /* =====================================================================
+     * 3. 50 ACTIVE RECALL FLIP CARDS ACROSS MODULES 1-6
+     * ===================================================================== */
+    const FLIP_CARDS_DATA = [
+      // M1 (1-9)
+      { id: 1, mod: 1, tag: "Concept", front: "What is entrepreneurship according to ENT 211?", back: "The process of identifying business opportunities, mobilizing resources, taking calculated risks, and establishing or expanding ventures to create value and generate profits." },
+      { id: 2, mod: 1, tag: "Intrapreneurship", front: "Define intrapreneurship (corporate entrepreneurship).", back: "Applying entrepreneurial skills, creativity, innovation, and risk-taking within an existing organization." },
+      { id: 3, mod: 1, tag: "Contrast", front: "Who bears financial risk in intrapreneurship vs. independent entrepreneurship?", back: "Independent entrepreneurs bear direct ownership/business risk; in intrapreneurship, the organization generally bears financial risk for approved projects." },
+      { id: 4, mod: 1, tag: "Contrast", front: "Compare rewards in entrepreneurship vs. intrapreneurship.", back: "Independent entrepreneurs enjoy ownership rights and business profits; intrapreneurs earn salaries and may receive bonuses or rewards." },
+      { id: 5, mod: 1, tag: "Intrapreneur Traits", front: "Name 3 characteristics of an intrapreneur.", back: "Workplace innovation & creativity, willingness to develop new products/services, solving organizational problems, commitment to growth, or working with organizational resources." },
+      { id: 6, mod: 1, tag: "Opportunity", front: "What defines a genuine opportunity vs. a mere idea?", back: "A genuine opportunity is attractive, timely, durable, and anchored in real customer needs." },
+      { id: 7, mod: 1, tag: "Opportunity Sources", front: "List 4 sources of business opportunity from the notes.", back: "Changes in technology, demographics, regulation, customer tastes, market inefficiencies, and unmet needs." },
+      { id: 8, mod: 1, tag: "Born vs. Made", front: "Explain the modern consensus on Natural (Born) vs. Nurture (Made).", back: "It combines both: innate traits provide a foundation, while skills, knowledge, and mindset develop through family background, education, role models, work experience, networks, and environment." },
+      { id: 9, mod: 1, tag: "Change Agents", front: "How do entrepreneurs act as problem solvers and change agents?", back: "They view problems as business opportunities and provide practical solutions that improve people's lives." },
+
+      // M2 (10-19)
+      { id: 10, mod: 2, tag: "Schumpeter", front: "What is Joseph Schumpeter's view of the entrepreneur?", back: "An innovator and driver of economic development who disrupts market equilibrium via 'creative destruction.'" },
+      { id: 11, mod: 2, tag: "Schumpeter 5", front: "List Schumpeter's 5 types of innovation.", back: "1) New product/quality, 2) New production method, 3) New market, 4) New source of raw materials/supply, 5) New organisation of an industry." },
+      { id: 12, mod: 2, tag: "Schumpeter Caveat", front: "What is the defining act in Schumpeter's theory and its main limitation?", back: "Commercialising innovation (not necessarily inventing or owning all capital). Limitation: overemphasises innovation and ignores imitative/small-scale entrepreneurs." },
+      { id: 13, mod: 2, tag: "Cantillon", front: "How did Richard Cantillon describe entrepreneurial uncertainty?", back: "Buying at known prices and selling at unknown future prices." },
+      { id: 14, mod: 2, tag: "Knight", front: "What is Frank Knight's (1921) distinction between risk and uncertainty?", back: "Calculable risk can be insured against, whereas true uncertainty is uninsurable—and profit rewards bearing uninsurable uncertainty. Limitation: ignores innovation and managerial skill." },
+      { id: 15, mod: 2, tag: "Kirzner", front: "What is Kirzner's Opportunity/Alertness theory and how does arbitrage work?", back: "Entrepreneurs stay alert to overlooked opportunities (price differences and market gaps) and restore equilibrium through arbitrage." },
+      { id: 16, mod: 2, tag: "McClelland", front: "What characterizes Need for Achievement (n-Ach)?", back: "Strong drive to achieve, taking moderate risks, wanting feedback, and taking personal responsibility." },
+      { id: 17, mod: 2, tag: "Rotter", front: "What is an internal locus of control?", back: "Believing one controls their own destiny and outcomes rather than leaving everything to external forces." },
+      { id: 18, mod: 2, tag: "Sociological", front: "How do Weber and sociological theories explain entrepreneurship?", back: "Social, cultural, and religious factors shape entrepreneurship—including Weber's Protestant ethic (thrift, hard work, discipline) plus family, social support, and community values." },
+      { id: 19, mod: 2, tag: "Hagen & Drucker", front: "Contrast Hagen's Displacement theory and Drucker's Systematic Innovation.", back: "Hagen: marginalised/displaced groups turn to entrepreneurship. Drucker: entrepreneurship is a learnable discipline built on systematic search for innovation opportunities." },
+
+      // M3 (20-27)
+      { id: 20, mod: 3, tag: "GEM Necessity", front: "What drives Necessity Entrepreneurship and where is it more prevalent?", back: "Forced by lack of better options (unemployment, poverty) via 'push' factors; survival/informal/low-growth; higher in developing economies like Nigeria." },
+      { id: 21, mod: 3, tag: "GEM Opportunity", front: "What characterizes Opportunity Entrepreneurship?", back: "Voluntary pursuit of perceived opportunity via 'pull' factors; growth-oriented, innovative, with higher job creation; higher in developed economies." },
+      { id: 22, mod: 3, tag: "GEM Transition", front: "Can necessity-based ventures change over time?", back: "Yes—necessity ventures can grow into opportunity ventures with support." },
+      { id: 23, mod: 3, tag: "Creative Destruction", front: "Define creative destruction.", back: "Schumpeter's concept that economic progress comes from innovations destroying existing products, firms, and industries while creating new ones." },
+      { id: 24, mod: 3, tag: "Examples", front: "Give 3 examples of creative destruction from the notes.", back: "Digital cameras replacing film (Kodak's decline), smartphones replacing basic phones/cameras, mobile money/fintech, Uber/Bolt, or streaming displacing video rentals." },
+      { id: 25, mod: 3, tag: "Long-Term Effect", front: "What long-term economic benefits come from creative destruction?", back: "Higher productivity, economic growth, and long-term wealth." },
+      { id: 26, mod: 3, tag: "Short-Term Cost", front: "What short-term negative effects can creative destruction cause?", back: "Short-term job losses and business failures in displaced sectors." },
+      { id: 27, mod: 3, tag: "Push vs Pull", front: "Match 'push' and 'pull' factors to GEM entrepreneurship types.", back: "'Push' factors drive necessity entrepreneurship; 'pull' factors drive opportunity entrepreneurship." },
+
+      // M4 (28-34)
+      { id: 28, mod: 4, tag: "Risk Posture", front: "Do entrepreneurs take reckless or calculated risks?", back: "Calculated risks—assessing probabilities and weighing potential gains and losses rather than acting recklessly." },
+      { id: 29, mod: 4, tag: "Risk Types 1-3", front: "Name the first 3 of the 6 risk types in ENT 211.", back: "1) Financial risk (loss of capital), 2) Career risk (leaving a stable job), 3) Social/family risk." },
+      { id: 30, mod: 4, tag: "Risk Types 4-6", front: "Name the remaining 3 of the 6 risk types in ENT 211.", back: "4) Psychological risk (stress and fear of failure), 5) Market and competitive risk, 6) Technological risk." },
+      { id: 31, mod: 4, tag: "Mitigation", front: "Name 4 risk-reduction strategies listed in ENT 211.", back: "Market research, diversification, insurance, and partnerships." },
+      { id: 32, mod: 4, tag: "Psychological Risk", front: "What is psychological risk in entrepreneurship?", back: "Stress, emotional strain, and fear of failure." },
+      { id: 33, mod: 4, tag: "Technological Risk", front: "What causes technological risk?", back: "Rapid technological shifts making existing equipment, software, or business methods obsolete." },
+      { id: 34, mod: 4, tag: "Market Risk", front: "What is market and competitive risk?", back: "Risk stemming from changing customer demand, market acceptance, and competition." },
+
+      // M5 (35-43)
+      { id: 35, mod: 5, tag: "Nigeria Rationale", front: "How does entrepreneurship support economic diversification in Nigeria?", back: "By encouraging alternatives beyond oil dependence and broadening productive sectors." },
+      { id: 36, mod: 5, tag: "Youth & Poverty", front: "How does entrepreneurship address unemployment and poverty?", back: "It tackles youth unemployment/underemployment, reduces poverty, promotes self-reliance, and offers an alternative to white-collar job dependence." },
+      { id: 37, mod: 5, tag: "Rural & Resources", front: "How does entrepreneurship affect local resources and rural areas?", back: "It encourages use of local resources and develops rural areas, reducing rural-urban migration." },
+      { id: 38, mod: 5, tag: "Self-Actualisation", front: "What personal outcomes are listed under rationale?", back: "Fostering self-actualisation and independence." },
+      { id: 39, mod: 5, tag: "SMEs & GDP", front: "What is the role of SMEs and economic growth?", back: "SMEs are the largest employers in most economies, and entrepreneurship contributes to GDP and national income." },
+      { id: 40, mod: 5, tag: "Foreign Exchange", front: "How does entrepreneurship generate foreign exchange?", back: "Through exports and import substitution." },
+      { id: 41, mod: 5, tag: "Linkages & Tax", front: "Explain industrial linkages and government revenue.", back: "SMEs create industrial linkages/value chains by supplying large firms, while business activity expands government revenue through taxes." },
+      { id: 42, mod: 5, tag: "Capital Formation", front: "Define capital formation in entrepreneurship relevance.", back: "Mobilising idle savings into productive investments." },
+      { id: 43, mod: 5, tag: "Social Change", front: "What social changes does entrepreneurship promote?", back: "Empowerment of women and youths, community development, wealth distribution, and improved standard of living." },
+
+      // M6 (44-50)
+      { id: 44, mod: 6, tag: "Syllabus 1-3", front: "List Topics 1–3 of the ENT 211 course outline.", back: "1) Concept of entrepreneurship & intrapreneurship/corporate entrepreneurship; 2) Theories, rationale & relevance; 3) Risk-taking." },
+      { id: 45, mod: 6, tag: "Syllabus 4-6", front: "List Topics 4–6 of the ENT 211 course outline.", back: "4) Characteristics of entrepreneurs; 5) Entrepreneurial/intrapreneurial thinking; 6) Innovation." },
+      { id: 46, mod: 6, tag: "Syllabus 7-10", front: "List Topics 7–10 of the ENT 211 course outline.", back: "7) Enterprise formation; 8) Contemporary entrepreneurship issues; 9) Entrepreneurship in Nigeria; 10) Basic principles of E-commerce." },
+      { id: 47, mod: 6, tag: "Enterprise Formation", front: "What does enterprise formation focus on?", back: "Establishing and structuring a business venture from opportunity and plan into operation." },
+      { id: 48, mod: 6, tag: "E-Commerce", front: "Why is 'Basic principles of E-commerce' included in ENT 211?", back: "Digital commerce is a core modern channel for reaching customers, scaling ventures, and innovating." },
+      { id: 49, mod: 6, tag: "Nigeria Context", front: "Why is 'Entrepreneurship in Nigeria' a dedicated outline topic?", back: "It grounds entrepreneurial theories, risk, and enterprise formation in Nigeria's economic opportunities and challenges." },
+      { id: 50, mod: 6, tag: "Contemporary Issues", front: "What do 'Contemporary entrepreneurship issues' cover?", back: "Current trends, disruptions, and modern business challenges shaping entrepreneurial ventures." }
+    ];
+
+    /* =====================================================================
+     * 4. STATE & PERSISTENCE (localStorage)
+     * ===================================================================== */
+    const STORAGE_KEY = "ent211_edu202_flow_v1";
+
+    const defaultState = {
+      darkMode: false,
+      activeView: "notes",
+      reviewedModules: [],
+      noteModuleFilter: "all",
+      notesSearchQuery: "",
+      bankNotesPanelOpen: false,
+      checklistFilter: "all",
+      checkedItems: [],
+      // Study Mode
+      studySelectFilter: "all", // 'all', '1'..'6', 'missed'
+      studyShuffle: false,
+      studyOrder: QUESTIONS_BANK.map(q => q.id),
+      studyIndex: 0,
+      studyResults: {}, // { [qId]: 'correct' | 'incorrect' }
+      studyStreak: 0,
+      // CBT
+      cbtDurationMins: 60,
+      cbtLastSummary: null,
+      // Flip Cards
+      flipModule: "all",
+      flipMasteryFilter: "all", // 'all', 'review', 'mastered'
+      flipOrder: FLIP_CARDS_DATA.map(c => c.id),
+      flipIndex: 0,
+      flipFlipped: false,
+      masteredCards: []
+    };
+
+    let appState = loadState();
+
+    let cbtSession = {
+      active: false,
+      questions: [],
+      currentIndex: 0,
+      answers: {},
+      flagged: {},
+      remainingSeconds: 0,
+      timerInterval: null,
+      isTimed: true
+    };
+
+    let lastCbtReviewItems = [];
+    let lastCbtReviewFilter = "all";
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(defaultState);
+        const parsed = JSON.parse(raw);
+        return {
+          ...structuredClone(defaultState),
+          ...parsed,
+          studyOrder: Array.isArray(parsed.studyOrder) && parsed.studyOrder.length === QUESTIONS_BANK.length
+            ? parsed.studyOrder
+            : QUESTIONS_BANK.map(q => q.id),
+          flipOrder: Array.isArray(parsed.flipOrder) && parsed.flipOrder.length === FLIP_CARDS_DATA.length
+            ? parsed.flipOrder
+            : FLIP_CARDS_DATA.map(c => c.id)
+        };
+      } catch (e) {
+        return structuredClone(defaultState);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        // Ignore storage quota errors
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toastBanner");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.add("hidden"), 2200);
+    }
+
+    function openModal({ title, message, buttons }) {
+      const backdrop = document.getElementById("customModalBackdrop");
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalMessage").textContent = message;
+      const actions = document.getElementById("modalActions");
+      actions.innerHTML = "";
+      buttons.forEach(btn => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.textContent = btn.label;
+        b.className = btn.className || "px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 cursor-pointer";
+        b.onclick = () => {
+          closeModal();
+          if (btn.onClick) btn.onClick();
+        };
+        actions.appendChild(b);
+      });
+      backdrop.classList.remove("hidden");
+    }
+
+    function closeModal() {
+      document.getElementById("customModalBackdrop").classList.add("hidden");
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function highlightText(text, query) {
+      const safe = escapeHtml(text);
+      const trimmed = (query || "").trim();
+      if (!trimmed) return safe;
+      const escaped = trimmed.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      return safe.replace(new RegExp(`(${escaped})`, "gi"), `<mark class="search-highlight">$1</mark>`);
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    /* =====================================================================
+     * 5. THEME, VIEW SWITCHER & STUDY READINESS
+     * ===================================================================== */
+    function applyTheme() {
+      const html = document.documentElement;
+      if (appState.darkMode) {
+        html.classList.add("dark");
+        document.getElementById("themeIcon").textContent = "☀️";
+        document.getElementById("themeLabel").textContent = "Light";
+      } else {
+        html.classList.remove("dark");
+        document.getElementById("themeIcon").textContent = "🌙";
+        document.getElementById("themeLabel").textContent = "Dark";
+      }
+    }
+
+    function toggleDarkMode() {
+      appState.darkMode = !appState.darkMode;
+      applyTheme();
+      saveState();
+    }
+
+    function switchView(viewName, options = {}) {
+      const valid = ["notes", "study", "cbt", "flip"];
+      if (!valid.includes(viewName)) viewName = "notes";
+      appState.activeView = viewName;
+      saveState();
+
+      document.querySelectorAll(".view-panel").forEach(p => p.classList.add("hidden"));
+      document.getElementById(`view-${viewName}`).classList.remove("hidden");
+
+      document.querySelectorAll(".nav-tab").forEach(tab => {
+        const active = tab.id === `nav-${viewName}`;
+        tab.className = active
+          ? "nav-tab flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer bg-brand-600 text-white shadow-sm"
+          : "nav-tab flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer text-slate-600 dark:text-slate-300 hover:bg-white/70 dark:hover:bg-slate-700/70";
+      });
+
+      if (viewName === "notes") {
+        renderNotesView();
+        if (options.scrollToModule) {
+          setTimeout(() => {
+            const el = document.getElementById(`module-card-${options.scrollToModule}`);
+            if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+          }, 80);
+        }
+      } else if (viewName === "study") {
+        renderStudyMode();
+      } else if (viewName === "cbt") {
+        renderCbtSetup();
+      } else if (viewName === "flip") {
+        renderFlipCardsView();
+      }
+
+      if (!options.scrollToModule) {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+
+    function updateReadinessDashboard() {
+      const modPct = (appState.reviewedModules.length / MODULES_DATA.length) * 35;
+      const cardPct = (appState.masteredCards.length / FLIP_CARDS_DATA.length) * 30;
+      const attempted = Object.keys(appState.studyResults);
+      const correct = attempted.filter(id => appState.studyResults[id] === "correct").length;
+      const acc = attempted.length > 0 ? Math.round((correct / attempted.length) * 100) : 0;
+      const quizPct = (acc / 100) * 35;
+      const readiness = Math.min(100, Math.round(modPct + cardPct + quizPct));
+
+      document.getElementById("readinessScoreText").textContent = `${readiness}%`;
+      document.getElementById("readinessBarFill").style.width = `${readiness}%`;
+      document.getElementById("statModulesReviewed").textContent = `${appState.reviewedModules.length}/${MODULES_DATA.length}`;
+      document.getElementById("statCardsMastered").textContent = `${appState.masteredCards.length}/${FLIP_CARDS_DATA.length}`;
+      document.getElementById("statQuizAccuracy").textContent = `${acc}%`;
+    }
+
+    /* =====================================================================
+     * 6. VIEW 1: REVISE NOTES (SEARCH, BANK NOTES, MODULES & INLINE CARDS)
+     * ===================================================================== */
+    function handleNotesSearch(val) {
+      appState.notesSearchQuery = val;
+      saveState();
+      const clearBtn = document.getElementById("clearSearchBtn");
+      if (val.trim()) clearBtn.classList.remove("hidden");
+      else clearBtn.classList.add("hidden");
+      renderModulesList();
+    }
+
+    function clearNotesSearch() {
+      appState.notesSearchQuery = "";
+      const input = document.getElementById("notesSearchInput");
+      if (input) input.value = "";
+      document.getElementById("clearSearchBtn").classList.add("hidden");
+      saveState();
+      renderModulesList();
+    }
+
+    function filterNotesModule(modKey) {
+      appState.noteModuleFilter = modKey;
+      saveState();
+      renderNoteModuleTabs();
+      renderModulesList();
+    }
+
+    function renderNoteModuleTabs() {
+      document.querySelectorAll(".note-filter-btn").forEach(btn => {
+        const active = btn.getAttribute("data-mod") === String(appState.noteModuleFilter);
+        btn.className = active
+          ? "note-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition cursor-pointer bg-brand-600 text-white shadow-sm"
+          : "note-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition cursor-pointer bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700";
+      });
+    }
+
+    function toggleBankNotesPanel() {
+      appState.bankNotesPanelOpen = !appState.bankNotesPanelOpen;
+      saveState();
+      renderBankNotesPanel();
+    }
+
+    function filterChecklist(cat) {
+      appState.checklistFilter = cat;
+      saveState();
+      renderBankNotesPanel();
+    }
+
+    function toggleChecklistItem(itemId) {
+      const idx = appState.checkedItems.indexOf(itemId);
+      if (idx === -1) appState.checkedItems.push(itemId);
+      else appState.checkedItems.splice(idx, 1);
+      saveState();
+      renderBankNotesPanel();
+    }
+
+    function renderBankNotesPanel() {
+      const panel = document.getElementById("bankNotesPanel");
+      const badge = document.getElementById("bankNotesStateBadge");
+      if (appState.bankNotesPanelOpen) {
+        panel.classList.remove("hidden");
+        badge.textContent = "ON";
+        badge.className = "px-2 py-0.5 rounded-md font-mono text-xs font-extrabold bg-emerald-500 text-slate-950";
+      } else {
+        panel.classList.add("hidden");
+        badge.textContent = "OFF";
+        badge.className = "px-2 py-0.5 rounded-md font-mono text-xs font-extrabold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300";
+        return;
+      }
+
+      document.querySelectorAll(".chk-filter-btn").forEach(btn => {
+        const active = btn.getAttribute("data-chk") === appState.checklistFilter;
+        btn.className = active
+          ? "chk-filter-btn px-3 py-1 rounded-lg text-xs font-bold cursor-pointer bg-brand-600 text-white"
+          : "chk-filter-btn px-3 py-1 rounded-lg text-xs font-bold cursor-pointer bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700";
+      });
+
+      const filtered = QUICK_REVISION_ITEMS.filter(item =>
+        appState.checklistFilter === "all" ? true : item.cat === appState.checklistFilter
+      );
+
+      document.getElementById("checklistItemsContainer").innerHTML = filtered.map((item, idx) => {
+        const checked = appState.checkedItems.includes(item.id);
+        return `
+          <label class="flex items-start gap-3 p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700 cursor-pointer hover:border-brand-400 transition">
+            <input
+              type="checkbox"
+              ${checked ? "checked" : ""}
+              onchange="toggleChecklistItem('${item.id}')"
+              class="mt-1 w-4 h-4 accent-brand-600 rounded cursor-pointer shrink-0"
+            />
+            <span class="text-xs sm:text-sm ${checked ? "line-through text-slate-400 dark:text-slate-500" : "text-slate-700 dark:text-slate-200"} leading-relaxed">
+              <strong class="font-mono text-brand-700 dark:text-brand-300 mr-1">${idx + 1}.</strong>
+              ${escapeHtml(item.text)}
+            </span>
+          </label>
+        `;
+      }).join("");
+    }
+
+    function toggleModuleReviewed(modId) {
+      const idx = appState.reviewedModules.indexOf(modId);
+      if (idx === -1) {
+        appState.reviewedModules.push(modId);
+        showToast(`Module ${modId} marked as reviewed`);
+      } else {
+        appState.reviewedModules.splice(idx, 1);
+        showToast(`Module ${modId} unmarked`);
+      }
+      saveState();
+      updateReadinessDashboard();
+      renderModulesList();
+    }
+
+    function practiceModuleQuestions(modId) {
+      appState.studySelectFilter = String(modId);
+      appState.studyIndex = 0;
+      const firstIdx = appState.studyOrder.findIndex(qId => {
+        const q = QUESTIONS_BANK.find(item => item.id === qId);
+        return q && q.module === modId;
+      });
+      if (firstIdx !== -1) appState.studyIndex = firstIdx;
+      saveState();
+      switchView("study");
+    }
+
+    function toggleInlineCard(cardDomId) {
+      const ansEl = document.getElementById(cardDomId);
+      if (ansEl) ansEl.classList.toggle("hidden");
+    }
+
+    function renderModulesList() {
+      const container = document.getElementById("modulesContainer");
+      const query = (appState.notesSearchQuery || "").trim().toLowerCase();
+      const modFilter = appState.noteModuleFilter;
+      const banner = document.getElementById("searchStatusBanner");
+      const matchCountEl = document.getElementById("searchMatchCount");
+
+      let visibleMods = 0;
+      let matchingSectionsTotal = 0;
+
+      const htmlParts = MODULES_DATA.filter(mod =>
+        modFilter === "all" ? true : String(mod.id) === String(modFilter)
+      ).map(mod => {
+        const modHeaderMatch = mod.title.toLowerCase().includes(query) || mod.summary.toLowerCase().includes(query);
+        const matchingSections = mod.sections.filter(sec => {
+          if (!query || modHeaderMatch) return true;
+          const inHeading = sec.heading.toLowerCase().includes(query);
+          const inBullets = (sec.bullets || []).some(b => b.toLowerCase().includes(query));
+          const inTable = sec.table
+            ? sec.table.headers.some(h => h.toLowerCase().includes(query)) ||
+              sec.table.rows.some(r => r.some(cell => cell.toLowerCase().includes(query)))
+            : false;
+          return inHeading || inBullets || inTable;
+        });
+
+        if (query && matchingSections.length === 0) return "";
+        visibleMods++;
+        matchingSectionsTotal += matchingSections.length;
+
+        const isReviewed = appState.reviewedModules.includes(mod.id);
+        const qCount = QUESTIONS_BANK.filter(q => q.module === mod.id).length;
+
+        const sectionsHtml = matchingSections.map(sec => {
+          const bulletsHtml = (sec.bullets || []).map(b => `
+            <li class="flex items-start gap-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+              <span class="mt-2 w-1.5 h-1.5 rounded-full bg-brand-600 shrink-0"></span>
+              <span>${highlightText(b, query)}</span>
+            </li>
+          `).join("");
+
+          let tableHtml = "";
+          if (sec.table) {
+            const ths = sec.table.headers.map(h =>
+              `<th class="px-3.5 py-2.5 text-left text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700">${highlightText(h, query)}</th>`
+            ).join("");
+            const trs = sec.table.rows.map(row => `
+              <tr class="border-b last:border-b-0 border-slate-100 dark:border-slate-800">
+                ${row.map((cell, cIdx) => `
+                  <td class="px-3.5 py-2.5 text-xs sm:text-sm ${cIdx === 0 ? "font-bold text-slate-900 dark:text-white" : "text-slate-600 dark:text-slate-300"} leading-relaxed">
+                    ${highlightText(cell, query)}
+                  </td>
+                `).join("")}
+              </tr>
+            `).join("");
+            tableHtml = `
+              <div class="mt-3 overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+                <table class="w-full border-collapse min-w-[520px]">
+                  <thead><tr>${ths}</tr></thead>
+                  <tbody>${trs}</tbody>
+                </table>
+              </div>
+            `;
+          }
+
+          return `
+            <div class="p-4 sm:p-5 rounded-2xl bg-slate-50/80 dark:bg-slate-800/40 border border-slate-200/70 dark:border-slate-800 space-y-2.5">
+              <h4 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">${highlightText(sec.heading, query)}</h4>
+              ${bulletsHtml ? `<ul class="space-y-2">${bulletsHtml}</ul>` : ""}
+              ${tableHtml}
+            </div>
+          `;
+        }).join("");
+
+        const inlineCardsHtml = (mod.inlineCards || []).map((ic, i) => {
+          const domId = `inline-ans-${mod.id}-${i}`;
+          return `
+            <div
+              onclick="toggleInlineCard('${domId}')"
+              class="p-3.5 rounded-xl bg-brand-50/60 dark:bg-brand-950/30 border border-brand-200/80 dark:border-brand-800/60 hover:border-brand-400 transition cursor-pointer space-y-1.5"
+            >
+              <div class="flex items-center justify-between gap-2 text-[11px] font-bold text-brand-700 dark:text-brand-300">
+                <span>INLINE CARD ${i + 1}</span>
+                <span>Tap to reveal</span>
+              </div>
+              <div class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">${highlightText(ic.front, query)}</div>
+              <div id="${domId}" class="hidden pt-1.5 border-t border-brand-200/60 dark:border-brand-800/60 text-xs sm:text-sm text-emerald-800 dark:text-emerald-300 font-medium leading-relaxed">
+                ${highlightText(ic.back, query)}
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        return `
+          <article id="module-card-${mod.id}" class="bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-7 border ${isReviewed ? "border-emerald-400 dark:border-emerald-700" : "border-slate-200 dark:border-slate-800"} shadow-soft space-y-5">
+            <div class="flex flex-col md:flex-row md:items-start justify-between gap-4 border-b border-slate-100 dark:border-slate-800 pb-4">
+              <div class="space-y-1.5">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-brand-50 dark:bg-brand-950 text-brand-700 dark:text-brand-300">${escapeHtml(mod.badge)}</span>
+                  ${isReviewed ? `<span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300">✓ Reviewed</span>` : ""}
+                </div>
+                <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">${highlightText(mod.title, query)}</h3>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">${highlightText(mod.summary, query)}</p>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+                <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200 cursor-pointer hover:bg-slate-100 dark:hover:bg-slate-700 transition">
+                  <input
+                    type="checkbox"
+                    ${isReviewed ? "checked" : ""}
+                    onchange="toggleModuleReviewed(${mod.id})"
+                    class="w-4 h-4 accent-emerald-600 rounded cursor-pointer"
+                  />
+                  <span>Mark Module Reviewed</span>
+                </label>
+
+                <button
+                  type="button"
+                  onclick="practiceModuleQuestions(${mod.id})"
+                  class="px-3.5 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold shadow-sm transition cursor-pointer"
+                >
+                  Practice Module ${mod.id} Questions (${qCount})
+                </button>
+              </div>
+            </div>
+
+            <div class="space-y-4">${sectionsHtml}</div>
+
+            ${inlineCardsHtml ? `
+              <div class="pt-2 space-y-2.5">
+                <div class="text-xs font-extrabold uppercase tracking-wider text-brand-700 dark:text-brand-300">
+                  Inline Module Flashcards
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                  ${inlineCardsHtml}
+                </div>
+              </div>
+            ` : ""}
+          </article>
+        `;
+      });
+
+      if (query) {
+        banner.classList.remove("hidden");
+        banner.classList.add("flex");
+        matchCountEl.textContent = `Showing ${matchingSectionsTotal} matching section(s) across ${visibleMods} module(s) for "${appState.notesSearchQuery.trim()}"`;
+      } else {
+        banner.classList.add("hidden");
+        banner.classList.remove("flex");
+      }
+
+      if (visibleMods === 0) {
+        container.innerHTML = `
+          <div class="bg-white dark:bg-slate-900 rounded-2xl p-8 text-center border border-slate-200 dark:border-slate-800 space-y-3">
+            <div class="text-3xl">🔎</div>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">No matching notes found</h3>
+            <button type="button" onclick="clearNotesSearch()" class="px-4 py-2 rounded-xl bg-brand-600 text-white text-xs font-bold cursor-pointer">Clear Search</button>
+          </div>
+        `;
+      } else {
+        container.innerHTML = htmlParts.join("");
+      }
+    }
+
+    function renderNotesView() {
+      const inp = document.getElementById("notesSearchInput");
+      if (inp && inp.value !== appState.notesSearchQuery) inp.value = appState.notesSearchQuery;
+      if (appState.notesSearchQuery.trim()) document.getElementById("clearSearchBtn").classList.remove("hidden");
+      renderNoteModuleTabs();
+      renderBankNotesPanel();
+      renderModulesList();
+      updateReadinessDashboard();
+    }
+
+    /* =====================================================================
+     * 7. VIEW 2: STUDY MODE
+     * ===================================================================== */
+    function getFilteredStudyQueue() {
+      const f = appState.studySelectFilter;
+      return appState.studyOrder
+        .map(id => QUESTIONS_BANK.find(q => q.id === id))
+        .filter(q => {
+          if (!q) return false;
+          if (f === "missed") return appState.studyResults[q.id] === "incorrect";
+          if (f !== "all") return String(q.module) === String(f);
+          return true;
+        });
+    }
+
+    function updateStudyPills() {
+      const attempted = Object.keys(appState.studyResults);
+      const correct = attempted.filter(id => appState.studyResults[id] === "correct").length;
+      const missed = attempted.filter(id => appState.studyResults[id] === "incorrect").length;
+      const acc = attempted.length > 0 ? Math.round((correct / attempted.length) * 100) : 0;
+
+      document.getElementById("studyStreak").textContent = String(appState.studyStreak || 0);
+      document.getElementById("studyCorrect").textContent = String(correct);
+      document.getElementById("studyMissed").textContent = String(missed);
+      document.getElementById("studyAccuracy").textContent = `${acc}%`;
+      updateReadinessDashboard();
+    }
+
+    function applyStudyFilterSelect(val) {
+      if (val === "missed") {
+        const missedCount = Object.keys(appState.studyResults).filter(id => appState.studyResults[id] === "incorrect").length;
+        if (missedCount === 0) {
+          showToast("No missed questions recorded yet");
+          document.getElementById("studyModuleFilter").value = appState.studySelectFilter;
+          return;
+        }
+      }
+      appState.studySelectFilter = val;
+      appState.studyIndex = 0;
+      saveState();
+      renderStudyMode();
+    }
+
+    function toggleStudyShuffle(checked) {
+      appState.studyShuffle = checked;
+      appState.studyOrder = checked ? shuffleArray(QUESTIONS_BANK.map(q => q.id)) : QUESTIONS_BANK.map(q => q.id);
+      appState.studyIndex = 0;
+      saveState();
+      showToast(checked ? "Study deck shuffled" : "Study deck ordered 1–70");
+      renderStudyMode();
+    }
+
+    function resetStudyStats() {
+      openModal({
+        title: "Reset Study Mode?",
+        message: "This resets your streak, correct/missed counts, and accuracy in Study Mode.",
+        buttons: [
+          { label: "Cancel" },
+          {
+            label: "Reset",
+            className: "px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-rose-600 hover:bg-rose-700 text-white cursor-pointer",
+            onClick: () => {
+              appState.studyResults = {};
+              appState.studyStreak = 0;
+              appState.studySelectFilter = "all";
+              appState.studyIndex = 0;
+              saveState();
+              showToast("Study Mode reset");
+              renderStudyMode();
+            }
+          }
+        ]
+      });
+    }
+
+    function jumpToStudyQuestionById(qId) {
+      const qObj = QUESTIONS_BANK.find(item => item.id === qId);
+      if (!qObj) return;
+      if (appState.studySelectFilter !== "all" && String(qObj.module) !== String(appState.studySelectFilter)) {
+        appState.studySelectFilter = "all";
+        document.getElementById("studyModuleFilter").value = "all";
+      }
+      const queue = getFilteredStudyQueue();
+      const idx = queue.findIndex(item => item.id === qId);
+      appState.studyIndex = idx >= 0 ? idx : 0;
+      saveState();
+      renderStudyMode();
+    }
+
+    function selectStudyOption(qId, optIdx) {
+      const qObj = QUESTIONS_BANK.find(item => item.id === qId);
+      if (!qObj) return;
+      const isCorrect = optIdx === qObj.answer;
+      appState.studyResults[qId] = isCorrect ? "correct" : "incorrect";
+      appState.studyStreak = isCorrect ? (appState.studyStreak || 0) + 1 : 0;
+      saveState();
+      updateStudyPills();
+      renderStudyJumpPalette();
+
+      const letters = ["A", "B", "C", "D"];
+      document.querySelectorAll(".study-opt-btn").forEach((btn, idx) => {
+        btn.classList.remove(
+          "border-emerald-500", "bg-emerald-50", "dark:bg-emerald-950/50", "text-emerald-900", "dark:text-emerald-200",
+          "border-rose-500", "bg-rose-50", "dark:bg-rose-950/50", "text-rose-900", "dark:text-rose-200"
+        );
+        if (idx === qObj.answer) {
+          btn.classList.add("border-emerald-500", "bg-emerald-50", "dark:bg-emerald-950/50", "text-emerald-900", "dark:text-emerald-200");
+        } else if (idx === optIdx && !isCorrect) {
+          btn.classList.add("border-rose-500", "bg-rose-50", "dark:bg-rose-950/50", "text-rose-900", "dark:text-rose-200");
+        }
+      });
+
+      const fb = document.getElementById("studyFeedbackBox");
+      fb.classList.remove("hidden");
+      fb.className = `p-4 sm:p-5 rounded-2xl border space-y-2.5 ${
+        isCorrect
+          ? "bg-emerald-50/80 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-800/70"
+          : "bg-rose-50/80 dark:bg-rose-950/30 border-rose-200 dark:border-rose-800/70"
+      }`;
+      fb.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-sm font-extrabold ${isCorrect ? "text-emerald-800 dark:text-emerald-300" : "text-rose-800 dark:text-rose-300"}">
+            ${isCorrect ? "✓ Correct!" : `✗ Incorrect — Answer: ${letters[qObj.answer]}`}
+          </span>
+          <button
+            type="button"
+            onclick="switchView('notes', { scrollToModule: ${qObj.module} })"
+            class="text-xs font-bold text-brand-700 dark:text-brand-300 underline hover:opacity-80 cursor-pointer"
+          >
+            Open Module in Revise Notes →
+          </button>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed">${escapeHtml(qObj.explanation)}</p>
+      `;
+    }
+
+    function stepStudyQuestion(delta) {
+      const queue = getFilteredStudyQueue();
+      if (queue.length === 0) return;
+      appState.studyIndex = (appState.studyIndex + delta + queue.length) % queue.length;
+      saveState();
+      renderStudyCard();
+    }
+
+    function renderStudyCard() {
+      const container = document.getElementById("studyCardContainer");
+      const queue = getFilteredStudyQueue();
+      if (queue.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-8 space-y-3">
+            <div class="text-3xl">✨</div>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">No questions match this filter</h3>
+            <button type="button" onclick="appState.studySelectFilter = 'all'; document.getElementById('studyModuleFilter').value = 'all'; saveState(); renderStudyMode();" class="px-4 py-2 rounded-xl bg-brand-600 text-white text-xs font-bold cursor-pointer">Show All 70 Questions</button>
+          </div>
+        `;
+        return;
+      }
+
+      if (appState.studyIndex >= queue.length) appState.studyIndex = 0;
+      const qObj = queue[appState.studyIndex];
+      const letters = ["A", "B", "C", "D"];
+      const prior = appState.studyResults[qObj.id];
+
+      const optionsHtml = qObj.options.map((opt, idx) => {
+        let cls = "border-slate-200 dark:border-slate-700 hover:border-brand-400 hover:bg-slate-50 dark:hover:bg-slate-800/70 text-slate-800 dark:text-slate-100";
+        if (prior && idx === qObj.answer) {
+          cls = "border-emerald-500 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-900 dark:text-emerald-200";
+        }
+        return `
+          <button
+            type="button"
+            onclick="selectStudyOption(${qObj.id}, ${idx})"
+            class="study-opt-btn w-full text-left p-3.5 sm:p-4 rounded-xl border-2 transition flex items-start gap-3 cursor-pointer ${cls}"
+          >
+            <span class="w-7 h-7 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-mono font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">${letters[idx]}</span>
+            <span class="text-xs sm:text-sm font-semibold leading-relaxed">${escapeHtml(opt)}</span>
+          </button>
+        `;
+      }).join("");
+
+      const fbCls = prior
+        ? `p-4 sm:p-5 rounded-2xl border space-y-2.5 ${
+            prior === "correct"
+              ? "bg-emerald-50/80 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-800/70"
+              : "bg-rose-50/80 dark:bg-rose-950/30 border-rose-200 dark:border-rose-800/70"
+          }`
+        : "hidden";
+
+      const fbHtml = prior
+        ? `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-sm font-extrabold ${prior === "correct" ? "text-emerald-800 dark:text-emerald-300" : "text-rose-800 dark:text-rose-300"}">
+              ${prior === "correct" ? "✓ Correct" : `✗ Missed — Answer: ${letters[qObj.answer]}`}
+            </span>
+            <button
+              type="button"
+              onclick="switchView('notes', { scrollToModule: ${qObj.module} })"
+              class="text-xs font-bold text-brand-700 dark:text-brand-300 underline hover:opacity-80 cursor-pointer"
+            >
+              Open Module in Revise Notes →
+            </button>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed">${escapeHtml(qObj.explanation)}</p>
+        `
+        : "";
+
+      container.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="px-3 py-1 rounded-lg bg-brand-50 dark:bg-brand-950 text-brand-700 dark:text-brand-300 font-mono text-xs font-bold">
+              Q#${qObj.id} (${appState.studyIndex + 1}/${queue.length})
+            </span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-bold">
+              Module ${qObj.module}
+            </span>
+          </div>
+          <button
+            type="button"
+            onclick="switchView('notes', { scrollToModule: ${qObj.module} })"
+            class="text-xs font-bold text-brand-600 dark:text-brand-400 hover:underline cursor-pointer"
+          >
+            Open Module in Revise Notes →
+          </button>
+        </div>
+
+        <h3 class="text-base sm:text-xl font-bold text-slate-900 dark:text-white leading-snug">${escapeHtml(qObj.q)}</h3>
+        <div class="space-y-2.5">${optionsHtml}</div>
+        <div id="studyFeedbackBox" class="${fbCls}">${fbHtml}</div>
+
+        <div class="flex items-center justify-between pt-3 border-t border-slate-100 dark:border-slate-800">
+          <button type="button" onclick="stepStudyQuestion(-1)" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 text-xs sm:text-sm font-bold transition cursor-pointer">← Prev</button>
+          <button type="button" onclick="stepStudyQuestion(1)" class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-bold shadow-sm transition cursor-pointer">Next →</button>
+        </div>
+      `;
+    }
+
+    function renderStudyJumpPalette() {
+      const palette = document.getElementById("studyJumpPalette");
+      const queue = getFilteredStudyQueue();
+      const activeId = queue[appState.studyIndex] ? queue[appState.studyIndex].id : null;
+
+      palette.innerHTML = QUESTIONS_BANK.map(q => {
+        const res = appState.studyResults[q.id];
+        let cls = "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700";
+        if (res === "correct") cls = "bg-emerald-500 text-white border-emerald-600";
+        else if (res === "incorrect") cls = "bg-rose-500 text-white border-rose-600";
+        const ring = q.id === activeId ? "ring-2 ring-brand-500 ring-offset-1 dark:ring-offset-slate-900 font-extrabold" : "font-semibold";
+
+        return `
+          <button
+            type="button"
+            onclick="jumpToStudyQuestionById(${q.id})"
+            class="h-8 rounded-lg border text-xs font-mono transition cursor-pointer ${cls} ${ring}"
+          >${q.id}</button>
+        `;
+      }).join("");
+    }
+
+    function renderStudyMode() {
+      document.getElementById("studyModuleFilter").value = appState.studySelectFilter;
+      document.getElementById("studyShuffleCheckbox").checked = Boolean(appState.studyShuffle);
+      updateStudyPills();
+      renderStudyCard();
+      renderStudyJumpPalette();
+    }
+
+    /* =====================================================================
+     * 8. VIEW 3: CBT EXAM (SETUP, ACTIVE, RESULTS & FILTERABLE REVIEW)
+     * ===================================================================== */
+    function selectCbtDuration(mins) {
+      appState.cbtDurationMins = mins;
+      saveState();
+      renderCbtDurationButtons();
+    }
+
+    function renderCbtDurationButtons() {
+      document.querySelectorAll(".cbt-dur-btn").forEach(btn => {
+        const active = Number(btn.getAttribute("data-mins")) === Number(appState.cbtDurationMins);
+        btn.className = active
+          ? "cbt-dur-btn px-4 py-3 rounded-xl text-xs sm:text-sm font-bold border transition cursor-pointer bg-brand-600 text-white border-brand-600 shadow-sm"
+          : "cbt-dur-btn px-4 py-3 rounded-xl text-xs sm:text-sm font-bold border transition cursor-pointer bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700";
+      });
+    }
+
+    function renderCbtSetup() {
+      renderCbtDurationButtons();
+      const el = document.getElementById("lastCbtSummary");
+      el.textContent = appState.cbtLastSummary
+        ? `Last CBT: ${appState.cbtLastSummary.score}/${appState.cbtLastSummary.total} (${appState.cbtLastSummary.pct}%) · ${appState.cbtLastSummary.date}`
+        : "No completed CBT exam yet.";
+
+      if (!cbtSession.active) {
+        document.getElementById("cbtSetupPanel").classList.remove("hidden");
+        document.getElementById("cbtActivePanel").classList.add("hidden");
+        document.getElementById("cbtResultsPanel").classList.add("hidden");
+      }
+    }
+
+    function startCbtExam() {
+      const shuffleQ = document.getElementById("cbtShuffleQuestions").checked;
+      const shuffleO = document.getElementById("cbtShuffleOptions").checked;
+      const qList = shuffleQ ? shuffleArray(QUESTIONS_BANK) : [...QUESTIONS_BANK];
+
+      const prepared = qList.map(qObj => {
+        const order = shuffleO ? shuffleArray([0, 1, 2, 3]) : [0, 1, 2, 3];
+        return {
+          question: qObj,
+          options: order.map(i => qObj.options[i]),
+          correctIdx: order.indexOf(qObj.answer)
+        };
+      });
+
+      clearInterval(cbtSession.timerInterval);
+      const mins = Number(appState.cbtDurationMins);
+      cbtSession = {
+        active: true,
+        questions: prepared,
+        currentIndex: 0,
+        answers: {},
+        flagged: {},
+        isTimed: mins > 0,
+        remainingSeconds: mins > 0 ? mins * 60 : 0,
+        timerInterval: null
+      };
+
+      document.getElementById("cbtSetupPanel").classList.add("hidden");
+      document.getElementById("cbtResultsPanel").classList.add("hidden");
+      document.getElementById("cbtActivePanel").classList.remove("hidden");
+
+      updateCbtTimer();
+      if (cbtSession.isTimed) {
+        cbtSession.timerInterval = setInterval(() => {
+          cbtSession.remainingSeconds--;
+          updateCbtTimer();
+          if (cbtSession.remainingSeconds <= 0) {
+            clearInterval(cbtSession.timerInterval);
+            finalizeCbtExam(true);
+          }
+        }, 1000);
+      }
+
+      renderCbtQuestion();
+      renderCbtPalettes();
+    }
+
+    function updateCbtTimer() {
+      const box = document.getElementById("cbtTimerBox");
+      const disp = document.getElementById("cbtTimerDisplay");
+      if (!cbtSession.isTimed) {
+        disp.textContent = "Untimed";
+        box.classList.remove("timer-urgent", "bg-rose-100", "text-rose-800", "border-rose-300");
+        return;
+      }
+      const secs = Math.max(0, cbtSession.remainingSeconds);
+      const m = Math.floor(secs / 60);
+      const s = secs % 60;
+      disp.textContent = `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+      if (secs <= 300) {
+        box.classList.add("timer-urgent", "bg-rose-100", "text-rose-800", "border-rose-300", "dark:bg-rose-950", "dark:text-rose-200");
+      } else {
+        box.classList.remove("timer-urgent", "bg-rose-100", "text-rose-800", "border-rose-300", "dark:bg-rose-950", "dark:text-rose-200");
+      }
+    }
+
+    function selectCbtAnswer(optIdx) {
+      if (!cbtSession.active) return;
+      const qId = cbtSession.questions[cbtSession.currentIndex].question.id;
+      cbtSession.answers[qId] = optIdx;
+      renderCbtQuestion();
+      renderCbtPalettes();
+    }
+
+    function clearCbtAnswer() {
+      if (!cbtSession.active) return;
+      const qId = cbtSession.questions[cbtSession.currentIndex].question.id;
+      delete cbtSession.answers[qId];
+      renderCbtQuestion();
+      renderCbtPalettes();
+    }
+
+    function toggleCbtFlag() {
+      if (!cbtSession.active) return;
+      const qId = cbtSession.questions[cbtSession.currentIndex].question.id;
+      if (cbtSession.flagged[qId]) delete cbtSession.flagged[qId];
+      else cbtSession.flagged[qId] = true;
+      renderCbtQuestion();
+      renderCbtPalettes();
+    }
+
+    function goToCbtQuestion(idx) {
+      if (!cbtSession.active || idx < 0 || idx >= cbtSession.questions.length) return;
+      cbtSession.currentIndex = idx;
+      renderCbtQuestion();
+      renderCbtPalettes();
+    }
+
+    function toggleMobileCbtPalette() {
+      const wrap = document.getElementById("cbtMobilePaletteWrapper");
+      const lbl = document.getElementById("mobileGridBtnLabel");
+      const hidden = wrap.classList.contains("hidden");
+      wrap.classList.toggle("hidden", !hidden);
+      lbl.textContent = hidden ? "Hide" : "Show";
+    }
+
+    function renderCbtQuestion() {
+      const item = cbtSession.questions[cbtSession.currentIndex];
+      const qObj = item.question;
+      const letters = ["A", "B", "C", "D"];
+      const chosen = cbtSession.answers[qObj.id];
+      const flagged = Boolean(cbtSession.flagged[qObj.id]);
+
+      document.getElementById("cbtCurrentNum").textContent = String(cbtSession.currentIndex + 1);
+      document.getElementById("cbtAnsweredCount").textContent = `Answered: ${Object.keys(cbtSession.answers).length}/${cbtSession.questions.length}`;
+
+      const optionsHtml = item.options.map((opt, idx) => {
+        const sel = chosen === idx;
+        return `
+          <button
+            type="button"
+            onclick="selectCbtAnswer(${idx})"
+            class="w-full text-left p-3.5 sm:p-4 rounded-xl border-2 transition flex items-start gap-3 cursor-pointer ${
+              sel
+                ? "border-brand-600 bg-brand-50/90 dark:bg-brand-950/50 text-brand-950 dark:text-brand-100"
+                : "border-slate-200 dark:border-slate-700 hover:border-brand-300 text-slate-800 dark:text-slate-100"
+            }"
+          >
+            <span class="w-7 h-7 rounded-lg ${sel ? "bg-brand-600 text-white" : "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200"} font-mono font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">${letters[idx]}</span>
+            <span class="text-xs sm:text-sm font-semibold leading-relaxed">${escapeHtml(opt)}</span>
+          </button>
+        `;
+      }).join("");
+
+      document.getElementById("cbtQuestionCard").innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-bold">
+            Module ${qObj.module} · Bank Q#${qObj.id}
+          </span>
+          <div class="flex items-center gap-2">
+            <button
+              type="button"
+              onclick="clearCbtAnswer()"
+              class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition cursor-pointer"
+            >
+              Clear Choice
+            </button>
+            <button
+              type="button"
+              onclick="toggleCbtFlag()"
+              class="px-3 py-1.5 rounded-xl text-xs font-bold border transition cursor-pointer ${
+                flagged
+                  ? "bg-amber-400 text-slate-950 border-amber-500"
+                  : "bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-amber-50 dark:hover:bg-amber-950/30"
+              }"
+            >
+              ${flagged ? "🚩 Flagged (F)" : "🏳️ Flag for Review (F)"}
+            </button>
+          </div>
+        </div>
+
+        <h3 class="text-base sm:text-xl font-bold text-slate-900 dark:text-white leading-snug">${escapeHtml(qObj.q)}</h3>
+        <div class="space-y-2.5">${optionsHtml}</div>
+
+        <div class="flex items-center justify-between pt-3 border-t border-slate-100 dark:border-slate-800">
+          <button type="button" onclick="goToCbtQuestion(${cbtSession.currentIndex - 1})" ${cbtSession.currentIndex === 0 ? "disabled" : ""} class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 disabled:opacity-40 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 text-xs sm:text-sm font-bold transition cursor-pointer disabled:cursor-not-allowed">← Prev</button>
+          <button type="button" onclick="goToCbtQuestion(${cbtSession.currentIndex + 1})" ${cbtSession.currentIndex === cbtSession.questions.length - 1 ? "disabled" : ""} class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 disabled:opacity-40 text-white text-xs sm:text-sm font-bold shadow-sm transition cursor-pointer disabled:cursor-not-allowed">Next →</button>
+        </div>
+      `;
+    }
+
+    function renderCbtPalettes() {
+      const html = cbtSession.questions.map((item, idx) => {
+        const qId = item.question.id;
+        const ans = cbtSession.answers[qId] !== undefined;
+        const flg = Boolean(cbtSession.flagged[qId]);
+        let cls = "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700";
+        if (ans) cls = "bg-brand-600 text-white border-brand-700";
+        if (flg) cls = "bg-amber-400 text-slate-950 border-amber-500 font-extrabold";
+        const ring = idx === cbtSession.currentIndex ? "ring-2 ring-indigo-400 ring-offset-1 dark:ring-offset-slate-900" : "";
+        return `<button type="button" onclick="goToCbtQuestion(${idx})" class="h-8 rounded-lg border text-xs font-mono font-bold transition cursor-pointer ${cls} ${ring}">${idx + 1}</button>`;
+      }).join("");
+
+      document.getElementById("cbtDesktopPalette").innerHTML = html;
+      document.getElementById("cbtMobilePalette").innerHTML = html;
+    }
+
+    function openSubmitConfirmModal() {
+      const total = cbtSession.questions.length;
+      const ans = Object.keys(cbtSession.answers).length;
+      openModal({
+        title: "Submit CBT Exam?",
+        message: `Answered ${ans} of ${total} questions (${total - ans} unanswered). Submit now to view your grade, breakdown, and review?`,
+        buttons: [
+          { label: "Keep Working" },
+          {
+            label: "Submit Exam",
+            className: "px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600 hover:bg-emerald-700 text-white cursor-pointer",
+            onClick: () => finalizeCbtExam(false)
+          }
+        ]
+      });
+    }
+
+    function finalizeCbtExam(timedOut) {
+      clearInterval(cbtSession.timerInterval);
+      cbtSession.active = false;
+
+      let correctCount = 0;
+      const modStats = { 1: { c: 0, t: 0 }, 2: { c: 0, t: 0 }, 3: { c: 0, t: 0 }, 4: { c: 0, t: 0 }, 5: { c: 0, t: 0 }, 6: { c: 0, t: 0 } };
+
+      const items = cbtSession.questions.map((item, idx) => {
+        const qObj = item.question;
+        const userAns = cbtSession.answers[qObj.id];
+        const isCorrect = userAns === item.correctIdx;
+        const isFlagged = Boolean(cbtSession.flagged[qObj.id]);
+        if (isCorrect) {
+          correctCount++;
+          appState.studyResults[qObj.id] = "correct";
+        } else {
+          appState.studyResults[qObj.id] = "incorrect";
+        }
+        modStats[qObj.module].t++;
+        if (isCorrect) modStats[qObj.module].c++;
+
+        return {
+          num: idx + 1,
+          question: qObj,
+          options: item.options,
+          userAns,
+          correctIdx: item.correctIdx,
+          isCorrect,
+          isFlagged
+        };
+      });
+
+      const total = items.length;
+      const wrongCount = total - correctCount;
+      const flaggedCount = items.filter(x => x.isFlagged).length;
+      const pct = Math.round((correctCount / total) * 100);
+      const grade = pct >= 70 ? "A" : pct >= 60 ? "B" : pct >= 50 ? "C" : pct >= 45 ? "D" : "F";
+      const dateStr = new Date().toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
+
+      appState.cbtLastSummary = { score: correctCount, total, pct, date: dateStr };
+      saveState();
+      updateReadinessDashboard();
+
+      lastCbtReviewItems = items;
+      lastCbtReviewFilter = "all";
+
+      document.getElementById("cbtActivePanel").classList.add("hidden");
+      const panel = document.getElementById("cbtResultsPanel");
+      panel.classList.remove("hidden");
+
+      const modGridHtml = [1, 2, 3, 4, 5, 6].map(m => {
+        const st = modStats[m];
+        const mPct = st.t > 0 ? Math.round((st.c / st.t) * 100) : 0;
+        return `
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-1.5">
+            <div class="flex items-center justify-between text-xs font-bold">
+              <span class="text-slate-700 dark:text-slate-200">Module ${m}</span>
+              <span class="font-mono text-brand-700 dark:text-brand-300">${st.c}/${st.t} (${mPct}%)</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
+              <div class="h-full rounded-full bg-brand-600" style="width:${mPct}%;"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      panel.innerHTML = `
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-card space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 dark:border-slate-800 pb-5">
+            <div class="flex items-center gap-4">
+              <div class="w-14 h-14 rounded-2xl bg-brand-600 text-white font-mono font-extrabold text-2xl flex items-center justify-center shadow-md shrink-0">
+                ${grade}
+              </div>
+              <div>
+                <div class="text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400">
+                  ${timedOut ? "Time Expired · CBT Results" : "CBT Exam Score Report"}
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
+                  ${correctCount} / ${total} (${pct}%)
+                </h2>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="startCbtExam()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold cursor-pointer">↻ Retake Exam</button>
+              <button type="button" onclick="practiceMissedFromCbt()" class="px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-bold cursor-pointer">🎯 Practice Missed in Study Mode</button>
+              <button type="button" onclick="renderCbtSetup()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 text-xs sm:text-sm font-bold cursor-pointer">⚙️ Exam Settings</button>
+            </div>
+          </div>
+
+          <!-- 4-Stat Strip -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+            <div class="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200/70 dark:border-emerald-800/60">
+              <div class="font-mono font-extrabold text-lg text-emerald-700 dark:text-emerald-300">${correctCount}</div>
+              <div class="text-xs font-semibold text-emerald-800/80 dark:text-emerald-400">Correct</div>
+            </div>
+            <div class="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200/70 dark:border-rose-800/60">
+              <div class="font-mono font-extrabold text-lg text-rose-700 dark:text-rose-300">${wrongCount}</div>
+              <div class="text-xs font-semibold text-rose-800/80 dark:text-rose-400">Missed</div>
+            </div>
+            <div class="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200/70 dark:border-amber-800/60">
+              <div class="font-mono font-extrabold text-lg text-amber-700 dark:text-amber-300">${flaggedCount}</div>
+              <div class="text-xs font-semibold text-amber-800/80 dark:text-amber-400">Flagged</div>
+            </div>
+            <div class="p-3 rounded-xl bg-brand-50 dark:bg-brand-950/40 border border-brand-200/70 dark:border-brand-800/60">
+              <div class="font-mono font-extrabold text-lg text-brand-700 dark:text-brand-300">${pct}%</div>
+              <div class="text-xs font-semibold text-brand-800/80 dark:text-brand-400">Accuracy</div>
+            </div>
+          </div>
+
+          <!-- Module Breakdown Grid -->
+          <div class="space-y-2.5">
+            <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">Module Breakdown (Modules 1–6)</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">${modGridHtml}</div>
+          </div>
+
+          <!-- Filterable Review Cards -->
+          <div class="space-y-4 pt-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">Question Review</h3>
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" data-rev="all" onclick="renderCbtReviewCards('all')" class="cbt-rev-btn px-3 py-1 rounded-lg text-xs font-bold cursor-pointer">All (${total})</button>
+                <button type="button" data-rev="correct" onclick="renderCbtReviewCards('correct')" class="cbt-rev-btn px-3 py-1 rounded-lg text-xs font-bold cursor-pointer">Correct (${correctCount})</button>
+                <button type="button" data-rev="missed" onclick="renderCbtReviewCards('missed')" class="cbt-rev-btn px-3 py-1 rounded-lg text-xs font-bold cursor-pointer">Missed (${wrongCount})</button>
+                <button type="button" data-rev="flagged" onclick="renderCbtReviewCards('flagged')" class="cbt-rev-btn px-3 py-1 rounded-lg text-xs font-bold cursor-pointer">Flagged (${flaggedCount})</button>
+              </div>
+            </div>
+            <div id="cbtReviewList" class="space-y-3"></div>
+          </div>
+        </div>
+      `;
+
+      renderCbtReviewCards("all");
+    }
+
+    function practiceMissedFromCbt() {
+      const missedCount = Object.keys(appState.studyResults).filter(id => appState.studyResults[id] === "incorrect").length;
+      if (missedCount === 0) {
+        showToast("No missed questions to practice!");
+        return;
+      }
+      appState.studySelectFilter = "missed";
+      appState.studyIndex = 0;
+      saveState();
+      switchView("study");
+    }
+
+    function renderCbtReviewCards(filterMode) {
+      lastCbtReviewFilter = filterMode;
+      document.querySelectorAll(".cbt-rev-btn").forEach(btn => {
+        const active = btn.getAttribute("data-rev") === filterMode;
+        btn.className = active
+          ? "cbt-rev-btn px-3 py-1 rounded-lg text-xs font-bold cursor-pointer bg-brand-600 text-white"
+          : "cbt-rev-btn px-3 py-1 rounded-lg text-xs font-bold cursor-pointer bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700";
+      });
+
+      const letters = ["A", "B", "C", "D"];
+      const filtered = lastCbtReviewItems.filter(r => {
+        if (filterMode === "correct") return r.isCorrect;
+        if (filterMode === "missed") return !r.isCorrect;
+        if (filterMode === "flagged") return r.isFlagged;
+        return true;
+      });
+
+      const listEl = document.getElementById("cbtReviewList");
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 text-xs sm:text-sm text-slate-500 dark:text-slate-400">No items in this review filter.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(r => {
+        const badge = r.isCorrect
+          ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">✓ Correct</span>`
+          : `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300">✗ Missed</span>`;
+
+        return `
+          <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/30 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-bold text-slate-500 dark:text-slate-400">
+                Item #${r.num} · Bank Q#${r.question.id} · Module ${r.question.module} ${r.isFlagged ? "· 🚩 Flagged" : ""}
+              </span>
+              ${badge}
+            </div>
+            <p class="text-sm font-bold text-slate-900 dark:text-white">${escapeHtml(r.question.q)}</p>
+            <div class="text-xs space-y-1">
+              <div class="text-slate-600 dark:text-slate-300">Your Answer: <span class="font-bold">${r.userAns !== undefined ? `${letters[r.userAns]}. ${escapeHtml(r.options[r.userAns])}` : "Unanswered"}</span></div>
+              <div class="text-emerald-700 dark:text-emerald-300">Correct Answer: <span class="font-bold">${letters[r.correctIdx]}. ${escapeHtml(r.options[r.correctIdx])}</span></div>
+            </div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 pt-1 border-t border-slate-200/70 dark:border-slate-700/70">${escapeHtml(r.question.explanation)}</p>
+          </div>
+        `;
+      }).join("");
+    }
+
+    /* =====================================================================
+     * 9. VIEW 4: FLIP CARDS (50 ACTIVE RECALL FLASHCARDS)
+     * ===================================================================== */
+    function getFilteredFlipDeck() {
+      const mMod = appState.flipModule;
+      const mFil = appState.flipMasteryFilter;
+      return appState.flipOrder
+        .map(id => FLIP_CARDS_DATA.find(c => c.id === id))
+        .filter(card => {
+          if (!card) return false;
+          if (mMod !== "all" && String(card.mod) !== String(mMod)) return false;
+          const mastered = appState.masteredCards.includes(card.id);
+          if (mFil === "mastered" && !mastered) return false;
+          if (mFil === "review" && mastered) return false;
+          return true;
+        });
+    }
+
+    function updateFlipMasteryBar() {
+      const count = appState.masteredCards.length;
+      const total = FLIP_CARDS_DATA.length;
+      const pct = Math.round((count / total) * 100);
+      document.getElementById("flipMasteryLabel").textContent = `${count} / ${total} (${pct}%)`;
+      document.getElementById("flipMasteryBar").style.width = `${pct}%`;
+      updateReadinessDashboard();
+    }
+
+    function renderFlipMasteryButtons() {
+      document.querySelectorAll(".flip-m-btn").forEach(btn => {
+        const active = btn.getAttribute("data-mastery") === appState.flipMasteryFilter;
+        btn.className = active
+          ? "flip-m-btn px-3 py-1 rounded-lg text-xs font-bold cursor-pointer bg-brand-600 text-white"
+          : "flip-m-btn px-3 py-1 rounded-lg text-xs font-bold cursor-pointer text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-700";
+      });
+    }
+
+    function applyFlipFilters() {
+      appState.flipModule = document.getElementById("flipModuleFilter").value;
+      appState.flipIndex = 0;
+      appState.flipFlipped = false;
+      saveState();
+      renderFlipCardsView();
+    }
+
+    function setFlipMasteryFilter(mode) {
+      appState.flipMasteryFilter = mode;
+      appState.flipIndex = 0;
+      appState.flipFlipped = false;
+      saveState();
+      renderFlipCardsView();
+    }
+
+    function shuffleFlipDeck() {
+      appState.flipOrder = shuffleArray(appState.flipOrder);
+      appState.flipIndex = 0;
+      appState.flipFlipped = false;
+      saveState();
+      showToast("Flip deck shuffled");
+      renderFlipCardsView();
+    }
+
+    function toggleFlipCard() {
+      appState.flipFlipped = !appState.flipFlipped;
+      saveState();
+      const inner = document.getElementById("activeFlipCardInner");
+      if (inner) inner.classList.toggle("is-flipped", appState.flipFlipped);
+    }
+
+    function stepFlipCard(delta) {
+      const deck = getFilteredFlipDeck();
+      if (deck.length === 0) return;
+      appState.flipIndex = (appState.flipIndex + delta + deck.length) % deck.length;
+      appState.flipFlipped = false;
+      saveState();
+      renderFlipStage();
+    }
+
+    function markCurrentCardMastered(cardId, mastered) {
+      const idx = appState.masteredCards.indexOf(cardId);
+      if (mastered && idx === -1) {
+        appState.masteredCards.push(cardId);
+        showToast("Marked as Mastered");
+      } else if (!mastered && idx !== -1) {
+        appState.masteredCards.splice(idx, 1);
+        showToast("Marked Need Review");
+      }
+      saveState();
+      updateFlipMasteryBar();
+      renderFlipStage();
+    }
+
+    function renderFlipStage() {
+      const stage = document.getElementById("flipStageContainer");
+      const deck = getFilteredFlipDeck();
+      if (deck.length === 0) {
+        stage.innerHTML = `
+          <div class="bg-white dark:bg-slate-900 rounded-2xl p-8 text-center border border-slate-200 dark:border-slate-800 space-y-3">
+            <div class="text-3xl">🃏</div>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">No cards in this filter</h3>
+            <button type="button" onclick="appState.flipModule = 'all'; appState.flipMasteryFilter = 'all'; document.getElementById('flipModuleFilter').value = 'all'; saveState(); renderFlipCardsView();" class="px-4 py-2 rounded-xl bg-brand-600 text-white text-xs font-bold cursor-pointer">Show All 50 Cards</button>
+          </div>
+        `;
+        return;
+      }
+
+      if (appState.flipIndex >= deck.length) appState.flipIndex = 0;
+      const card = deck[appState.flipIndex];
+      const isMastered = appState.masteredCards.includes(card.id);
+
+      stage.innerHTML = `
+        <div class="flex items-center justify-between text-xs font-bold text-slate-500 dark:text-slate-400 px-1">
+          <span>Card ${appState.flipIndex + 1} of ${deck.length} (#${card.id}/50)</span>
+          <span class="px-2.5 py-0.5 rounded-full ${isMastered ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300" : "bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300"}">
+            ${isMastered ? "✓ Mastered" : "Need Review"}
+          </span>
+        </div>
+
+        <div
+          onclick="toggleFlipCard()"
+          role="button"
+          tabindex="0"
+          aria-label="Flip Active Recall Card"
+          class="perspective-1200 w-full min-h-[270px] sm:min-h-[300px] cursor-pointer select-none"
+        >
+          <div id="activeFlipCardInner" class="flip-card-inner transform-style-3d relative w-full min-h-[270px] sm:min-h-[300px] ${appState.flipFlipped ? "is-flipped" : ""}">
+            <div class="backface-hidden absolute inset-0 rounded-3xl bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-800 shadow-card p-6 sm:p-8 flex flex-col justify-between">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-3 py-1 rounded-xl bg-brand-50 dark:bg-brand-950 text-brand-700 dark:text-brand-300 text-xs font-extrabold">Module ${card.mod} · ${escapeHtml(card.tag)}</span>
+                <span class="text-[11px] font-semibold text-slate-400">PROMPT</span>
+              </div>
+              <div class="my-auto py-4 text-center">
+                <p class="text-lg sm:text-2xl font-extrabold text-slate-900 dark:text-white leading-snug">${escapeHtml(card.front)}</p>
+              </div>
+              <div class="text-center text-xs font-semibold text-brand-600 dark:text-brand-400">Click card or press Space/Enter to flip</div>
+            </div>
+
+            <div class="backface-hidden rotate-y-180 absolute inset-0 rounded-3xl bg-gradient-to-br from-brand-700 to-violet-900 text-white border-2 border-brand-500/50 shadow-card p-6 sm:p-8 flex flex-col justify-between">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-3 py-1 rounded-xl bg-white/15 text-violet-100 text-xs font-extrabold">Answer · Module ${card.mod}</span>
+                <span class="text-[11px] font-semibold text-violet-200">NOTE CONTEXT</span>
+              </div>
+              <div class="my-auto py-4 text-center">
+                <p class="text-sm sm:text-lg font-medium text-white leading-relaxed">${escapeHtml(card.back)}</p>
+              </div>
+              <div class="text-center text-xs text-violet-200">Choose Need Review or Mastered below</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+          <button type="button" onclick="stepFlipCard(-1)" class="px-4 py-2.5 rounded-xl bg-white hover:bg-slate-100 dark:bg-slate-900 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 text-xs sm:text-sm font-bold transition cursor-pointer">← Prev</button>
+
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="markCurrentCardMastered(${card.id}, false)" class="px-3.5 py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/40 dark:hover:bg-amber-900/50 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800/60 text-xs sm:text-sm font-bold transition cursor-pointer">Need Review</button>
+            <button type="button" onclick="markCurrentCardMastered(${card.id}, true)" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-sm transition cursor-pointer">Mastered</button>
+          </div>
+
+          <button type="button" onclick="stepFlipCard(1)" class="px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-bold shadow-sm transition cursor-pointer">Next →</button>
+        </div>
+      `;
+    }
+
+    function renderFlipCardsView() {
+      document.getElementById("flipModuleFilter").value = appState.flipModule;
+      renderFlipMasteryButtons();
+      updateFlipMasteryBar();
+      renderFlipStage();
+    }
+
+    /* =====================================================================
+     * 10. KEYBOARD SHORTCUTS & INITIALIZATION
+     * ===================================================================== */
+    document.addEventListener("keydown", (e) => {
+      const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : "";
+      if (tag === "input" || tag === "textarea" || tag === "select") return;
+
+      const key = e.key.toUpperCase();
+      const optMap = { A: 0, B: 1, C: 2, D: 3, "1": 0, "2": 1, "3": 2, "4": 3 };
+
+      if (appState.activeView === "study") {
+        const queue = getFilteredStudyQueue();
+        if (optMap[key] !== undefined && queue[appState.studyIndex]) {
+          e.preventDefault();
+          selectStudyOption(queue[appState.studyIndex].id, optMap[key]);
+        } else if (e.key === "ArrowRight") {
+          e.preventDefault();
+          stepStudyQuestion(1);
+        } else if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          stepStudyQuestion(-1);
+        }
+        return;
+      }
+
+      if (appState.activeView === "cbt" && cbtSession.active) {
+        if (optMap[key] !== undefined) {
+          e.preventDefault();
+          selectCbtAnswer(optMap[key]);
+        } else if (e.key === "ArrowRight") {
+          e.preventDefault();
+          goToCbtQuestion(cbtSession.currentIndex + 1);
+        } else if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          goToCbtQuestion(cbtSession.currentIndex - 1);
+        } else if (key === "F") {
+          e.preventDefault();
+          toggleCbtFlag();
+        }
+        return;
+      }
+
+      if (appState.activeView === "flip") {
+        if (e.code === "Space" || e.key === "Enter") {
+          e.preventDefault();
+          toggleFlipCard();
+        } else if (e.key === "ArrowRight") {
+          e.preventDefault();
+          stepFlipCard(1);
+        } else if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          stepFlipCard(-1);
+        }
+      }
+    });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      applyTheme();
+      switchView(appState.activeView || "notes");
+    });
+  </script>
+</body>
+</html>
