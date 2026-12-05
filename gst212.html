@@ -99,7 +99,7 @@
 <body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 font-sans antialiased min-h-screen flex flex-col selection:bg-brand-200 selection:text-brand-900 transition-colors duration-200">
 
   <!-- ===================================================================== -->
-  <!-- TOP NAVIGATION BAR (MAIN WORKSPACE + MODAL TRIGGERS + THEME TOGGLE) -->
+  <!-- TOP NAVIGATION BAR (4-VIEW FLOW + THEME TOGGLE)                     -->
   <!-- ===================================================================== -->
   <header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800 shadow-xs">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-4">
@@ -118,14 +118,14 @@
             GST 212 — Philosophy, Logic &amp; Human Existence
           </div>
           <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400 hidden md:block truncate">
-            Concept, Metaphysics, Epistemology &amp; Axiology Modal CBT Hub &bull; <span class="font-semibold text-brand-700 dark:text-brand-400">Learning Architect: Archangelstr</span>
+            Concept, Metaphysics, Epistemology &amp; Axiology Hub &bull; <span class="font-semibold text-brand-700 dark:text-brand-400">Learning Architect: Archangelstr</span>
           </div>
         </div>
       </button>
 
-      <!-- Main Workspace Tabs + Modal Launchers + Dark Mode Toggle -->
+      <!-- 4-View Navigation Flow + Dark Mode Toggle -->
       <div class="flex items-center gap-1.5 sm:gap-2">
-        <nav aria-label="Primary Study Views" class="flex items-center gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-2xl border border-slate-200/80 dark:border-slate-700 overflow-x-auto max-w-[66vw] sm:max-w-none">
+        <nav aria-label="Primary Study Views" class="flex items-center gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-2xl border border-slate-200/80 dark:border-slate-700 overflow-x-auto max-w-[76vw] sm:max-w-none">
           <button type="button" data-nav="notes" class="nav-tab px-2.5 sm:px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer flex items-center gap-1.5 shrink-0">
             <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
               <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
@@ -150,26 +150,15 @@
             </svg>
             <span>Flip Cards</span>
           </button>
+
+          <button type="button" data-nav="cbt" class="nav-tab px-2.5 sm:px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer flex items-center gap-1.5 shrink-0">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12 6 12 12 16 14"/>
+            </svg>
+            <span>CBT Exam</span>
+          </button>
         </nav>
-
-        <!-- Launch Modal CBT Exam Button -->
-        <button type="button" id="top-launch-cbt-btn" class="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-bold shadow-xs transition cursor-pointer shrink-0">
-          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="10"/>
-            <polyline points="12 6 12 12 16 14"/>
-          </svg>
-          <span>CBT Modal</span>
-        </button>
-
-        <!-- Notebook Scans Gallery Modal Button -->
-        <button type="button" id="top-open-gallery-btn" class="hidden md:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-brand-200 dark:border-brand-800 bg-brand-50 dark:bg-brand-950/60 hover:bg-brand-100 dark:hover:bg-brand-900/60 text-brand-800 dark:text-brand-300 text-xs font-bold transition cursor-pointer shrink-0">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="3" width="18" height="18" rx="2"/>
-            <circle cx="8.5" cy="8.5" r="1.5"/>
-            <polyline points="21 15 16 10 5 21"/>
-          </svg>
-          <span>8 Scans</span>
-        </button>
 
         <!-- Dark / Light Theme Toggle -->
         <button type="button" id="theme-toggle-btn" aria-label="Toggle color theme" class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition cursor-pointer shrink-0">
@@ -201,13 +190,13 @@
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
         <div class="max-w-2xl space-y-2.5">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-xs font-bold uppercase tracking-wider">
-            <span>GST 212 • 6 Modules • 28 Flip Cards • 42 CBT Questions</span>
+            <span>GST 212 &bull; 6 Modules &bull; 50 Flip Cards &bull; 70 CBT Questions</span>
           </div>
           <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
-            Philosophy, Logic &amp; Human Existence — Study &amp; Modal CBT Hub
+            Philosophy, Logic &amp; Human Existence &mdash; Study &amp; CBT Hub
           </h1>
           <p class="text-brand-100 text-xs sm:text-sm leading-relaxed">
-            Comprehensive notes uniting your GST 212 course material, thinkers (<strong>Pythagoras, Aristotle, Aquinas, Omoregbe, Titus, Bewaji, Nwala, Bodunrin, Plato, Socrates, Maritain, James, O'Connor, Azenabor, White, Heraclitus, Parmenides, Anaxagoras, Empedocles, Hume, Russell, Pyrrho, Mill</strong>), and <strong>8 handwritten notebook scans</strong>. Launch the timed <strong>CBT Exam Modal</strong> anytime or inspect your <strong>Bank Notes &amp; Quick Checklist Modal</strong>.
+            Comprehensive notes uniting your GST 212 course material, thinkers (<strong>Pythagoras, Aristotle, Aquinas, Comte, Spencer, Durkheim, Omoregbe, Titus, Bewaji, Nwala, Bodunrin, Plato, Socrates, Maritain, James, O'Connor, Azenabor, White, Heraclitus, Parmenides, Anaxagoras, Empedocles, Hume, Russell, Pyrrho, Mill</strong>), and <strong>8 handwritten notebook scans</strong>. Toggle your <strong>Bank Notes &amp; Checklist</strong> drawer/modal or take the <strong>70-Question CBT Exam</strong>.
           </p>
         </div>
 
@@ -221,18 +210,18 @@
             <div id="readiness-progress-bar" class="h-full bg-emerald-400 rounded-full transition-all duration-300" style="width: 0%"></div>
           </div>
           <div class="grid grid-cols-2 gap-2 pt-1">
-            <button type="button" id="hero-open-bank-modal-btn" class="py-2.5 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs text-center transition cursor-pointer">
-              Bank &amp; Checklist Modal
+            <button type="button" data-nav="flipcards" class="nav-trigger py-2.5 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs text-center transition cursor-pointer">
+              50 Flip Cards
             </button>
-            <button type="button" id="hero-open-cbt-modal-btn" class="py-2.5 px-3 rounded-xl bg-white hover:bg-brand-50 text-brand-900 font-bold text-xs text-center transition cursor-pointer">
-              Launch CBT Modal
+            <button type="button" data-nav="cbt" class="nav-trigger py-2.5 px-3 rounded-xl bg-white hover:bg-brand-50 text-brand-900 font-bold text-xs text-center transition cursor-pointer">
+              70-Q CBT Exam
             </button>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- Search, Modal Triggers & Module Tabs -->
+    <!-- Search, Filter & Module Tabs Toolbar -->
     <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/90 dark:border-slate-800 p-4 sm:p-6 shadow-xs space-y-4">
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
         <div class="relative flex-1">
@@ -242,7 +231,7 @@
           <input
             type="text"
             id="notes-search-input"
-            placeholder="Search terms, philosophers, or topics (e.g., philo-sophia, Heraclitus, Parmenides, dualism, Pyrrho, correspondence, justice)..."
+            placeholder="Search terms, philosophers, or topics (e.g., philo-sophia, Comte, Heraclitus, Parmenides, dualism, Pyrrho, correspondence, justice)..."
             class="w-full pl-10 pr-9 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:bg-white dark:focus:bg-slate-900 focus:border-brand-500 focus:outline-none text-xs sm:text-sm text-slate-900 dark:text-slate-100 transition"
           />
           <button type="button" id="clear-notes-search" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 cursor-pointer" title="Clear search">
@@ -253,20 +242,60 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-2 shrink-0">
-          <button type="button" id="open-bank-notes-modal-btn" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl border border-brand-200 dark:border-brand-800 bg-brand-50 dark:bg-brand-950/60 hover:bg-brand-100 dark:hover:bg-brand-900/60 text-brand-800 dark:text-brand-300 font-bold text-xs sm:text-sm transition cursor-pointer">
+          <button type="button" id="toggle-bank-drawer-btn" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl border border-brand-200 dark:border-brand-800 bg-brand-50 dark:bg-brand-950/60 hover:bg-brand-100 dark:hover:bg-brand-900/60 text-brand-800 dark:text-brand-300 font-bold text-xs sm:text-sm transition cursor-pointer">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
               <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
             </svg>
-            <span>Bank Notes &amp; Checklist</span>
+            <span id="bank-drawer-btn-label">Bank Notes &amp; Checklist</span>
           </button>
 
-          <button type="button" id="mobile-open-gallery-btn" class="md:hidden inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold text-xs cursor-pointer">
+          <button type="button" id="open-gallery-modal-btn" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs sm:text-sm transition cursor-pointer">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/>
+            </svg>
             <span>8 Scans</span>
           </button>
         </div>
       </div>
 
       <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100 dark:border-slate-800" id="notes-module-tabs"></div>
+    </div>
+
+    <!-- Toggleable Bank Notes & Quick Revision Checklist Drawer/Banner -->
+    <div id="bank-notes-drawer" class="hidden animate-reveal bg-white dark:bg-slate-900 rounded-3xl border border-brand-200 dark:border-brand-800/80 p-5 sm:p-6 shadow-xs space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-3.5">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400">Bank Notes &amp; Quick Revision Checklist</span>
+          <h2 class="text-lg font-extrabold text-slate-900 dark:text-white">GST 212 Core Revision Table &amp; Study Checklist</h2>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" id="open-bank-modal-btn" class="px-3.5 py-1.5 rounded-xl bg-brand-50 dark:bg-brand-950/70 border border-brand-200 dark:border-brand-800 text-brand-700 dark:text-brand-300 text-xs font-bold hover:bg-brand-100 transition cursor-pointer">
+            Expand Full Modal
+          </button>
+          <button type="button" id="close-bank-drawer-btn" class="p-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 cursor-pointer" aria-label="Hide bank notes drawer">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800">
+        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead>
+            <tr class="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+              <th class="py-2.5 px-4 font-bold">Topic</th>
+              <th class="py-2.5 px-4 font-bold">Core Point to Remember</th>
+            </tr>
+          </thead>
+          <tbody id="drawer-revision-tbody" class="divide-y divide-slate-100 dark:divide-slate-800 text-slate-700 dark:text-slate-300"></tbody>
+        </table>
+      </div>
+
+      <div class="space-y-2.5">
+        <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">Interactive Exam Revision Checklist</div>
+        <div id="drawer-checklist-grid" class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs sm:text-sm"></div>
+      </div>
     </div>
 
     <div id="notes-search-banner" class="hidden px-4 py-3 rounded-2xl bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-800 text-amber-900 dark:text-amber-200 text-xs sm:text-sm font-medium flex items-center justify-between">
@@ -278,7 +307,7 @@
   </section>
 
   <!-- ===================================================================== -->
-  <!-- MAIN VIEW 2: STUDY MODE (INSTANT-FEEDBACK CBT PRACTICE)              -->
+  <!-- MAIN VIEW 2: STUDY MODE (70-QUESTION INSTANT-FEEDBACK PRACTICE)     -->
   <!-- ===================================================================== -->
   <section id="view-study" class="view-section hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-5">
     <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/90 dark:border-slate-800 p-4 sm:p-5 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-4">
@@ -288,7 +317,7 @@
         </span>
 
         <select id="study-module-select" aria-label="Filter study questions by module" class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100 focus:outline-none focus:border-brand-500 cursor-pointer">
-          <option value="all">All 42 Questions (Full GST 212 Bank)</option>
+          <option value="all">All 70 Questions (Full GST 212 Bank)</option>
           <option value="Module 1">Module 1: Concept, Etymology &amp; Thinkers</option>
           <option value="Module 2">Module 2: Four Modes of Philosophy</option>
           <option value="Module 3">Module 3: Scientific Inquiry &amp; Relevance</option>
@@ -329,14 +358,14 @@
           <div class="space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <span class="px-3 py-1 rounded-xl bg-brand-600 text-white text-xs sm:text-sm font-bold" id="study-q-badge">
-                Question 1 of 42
+                Question 1 of 70
               </span>
               <span class="px-3 py-1 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-semibold" id="study-module-badge">
                 Module 1
               </span>
             </div>
             <div class="w-full h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
-              <div id="study-progress-bar" class="h-full bg-emerald-500 transition-all duration-300" style="width: 2.5%"></div>
+              <div id="study-progress-bar" class="h-full bg-emerald-500 transition-all duration-300" style="width: 1.5%"></div>
             </div>
           </div>
 
@@ -389,7 +418,7 @@
           <div>
             <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white">Study Deck Complete!</h2>
             <p id="study-complete-summary" class="mt-1 text-sm text-slate-600 dark:text-slate-300">
-              You answered 0 out of 42 correctly.
+              You answered 0 out of 70 correctly.
             </p>
           </div>
           <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
@@ -405,8 +434,8 @@
 
       <aside class="lg:col-span-4 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/90 dark:border-slate-800 p-5 sticky top-20 shadow-xs space-y-3">
         <div class="flex items-center justify-between">
-          <h3 class="font-bold text-slate-900 dark:text-white text-sm">Study Question Palette</h3>
-          <span class="text-xs font-semibold text-slate-500 dark:text-slate-400" id="study-palette-count">0 / 42 Done</span>
+          <h3 class="font-bold text-slate-900 dark:text-white text-sm">Study Question Palette (1&ndash;70)</h3>
+          <span class="text-xs font-semibold text-slate-500 dark:text-slate-400" id="study-palette-count">0 / 70 Done</span>
         </div>
         <div class="grid grid-cols-2 gap-2 text-[11px] font-medium text-slate-600 dark:text-slate-400 pb-3 border-b border-slate-100 dark:border-slate-800">
           <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-brand-600"></span>Current</span>
@@ -414,23 +443,23 @@
           <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-rose-500"></span>Missed</span>
           <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700"></span>Unattempted</span>
         </div>
-        <div id="study-jump-grid" class="grid grid-cols-6 gap-2 max-h-[380px] overflow-y-auto pr-1"></div>
+        <div id="study-jump-grid" class="grid grid-cols-7 gap-1.5 max-h-[400px] overflow-y-auto pr-1"></div>
       </aside>
     </div>
   </section>
 
   <!-- ===================================================================== -->
-  <!-- MAIN VIEW 3: FLIP CARDS (28 INTERACTIVE ACTIVE RECALL CARDS)          -->
+  <!-- MAIN VIEW 3: FLIP CARDS (50 INTERACTIVE ACTIVE RECALL CARDS)          -->
   <!-- ===================================================================== -->
   <section id="view-flipcards" class="view-section hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-5">
     <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/90 dark:border-slate-800 p-4 sm:p-5 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-4">
       <div class="flex flex-wrap items-center gap-2.5">
         <span class="px-3 py-1.5 rounded-xl bg-brand-100 dark:bg-brand-950 text-brand-800 dark:text-brand-300 text-xs font-extrabold uppercase tracking-wide">
-          28 Active Recall Flip Cards
+          50 Active Recall Flip Cards
         </span>
 
         <select id="fc-module-select" aria-label="Filter flashcards by module or mastery" class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100 focus:outline-none focus:border-brand-500 cursor-pointer">
-          <option value="all">All 28 Flip Cards (Modules 1–6)</option>
+          <option value="all">All 50 Flip Cards (Modules 1&ndash;6)</option>
           <option value="Module 1">Module 1: Concept, Etymology &amp; Thinkers</option>
           <option value="Module 2">Module 2: Four Modes of Philosophy</option>
           <option value="Module 3">Module 3: Scientific Inquiry &amp; Relevance</option>
@@ -449,10 +478,10 @@
 
       <div class="flex flex-wrap items-center gap-2.5 text-xs font-bold">
         <span id="fc-mastery-pill" class="px-3 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/70 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300">
-          Mastered: 0 / 28
+          Mastered: 0 / 50
         </span>
         <span id="fc-position-pill" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
-          Card 1 of 28
+          Card 1 of 50
         </span>
         <button type="button" id="fc-reset-mastery-btn" class="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition cursor-pointer">
           Reset Progress
@@ -467,7 +496,7 @@
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex items-center gap-2">
                 <span id="fc-number-badge" class="px-3 py-1 rounded-xl bg-brand-600 text-white text-xs sm:text-sm font-bold">
-                  Flashcard #1 of 28
+                  Flashcard #1 of 50
                 </span>
                 <span id="fc-module-badge" class="px-3 py-1 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-semibold">
                   Module 1
@@ -527,7 +556,7 @@
                 </div>
 
                 <div class="flex flex-wrap items-center justify-between gap-2 text-xs pt-2 border-t border-emerald-200/70 dark:border-slate-800">
-                  <span id="fc-back-ref" class="font-semibold text-slate-500 dark:text-slate-400">GST 212 • Module 1</span>
+                  <span id="fc-back-ref" class="font-semibold text-slate-500 dark:text-slate-400">GST 212 &bull; Module 1</span>
                   <button type="button" id="fc-open-module-btn" class="font-bold text-brand-700 dark:text-brand-400 hover:underline cursor-pointer">
                     View Module Notes &rarr;
                   </button>
@@ -573,8 +602,8 @@
 
       <aside class="lg:col-span-4 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/90 dark:border-slate-800 p-5 sticky top-20 shadow-xs space-y-3">
         <div class="flex items-center justify-between">
-          <h3 class="font-bold text-slate-900 dark:text-white text-sm">Flashcard Navigator (1–28)</h3>
-          <span id="fc-filtered-count" class="text-xs font-semibold text-slate-500 dark:text-slate-400">28 Cards</span>
+          <h3 class="font-bold text-slate-900 dark:text-white text-sm">Flashcard Navigator (1&ndash;50)</h3>
+          <span id="fc-filtered-count" class="text-xs font-semibold text-slate-500 dark:text-slate-400">50 Cards</span>
         </div>
 
         <div class="grid grid-cols-2 gap-2 text-[11px] font-medium text-slate-600 dark:text-slate-400 pb-3 border-b border-slate-100 dark:border-slate-800">
@@ -583,101 +612,90 @@
           <span class="flex items-center gap-1.5 col-span-2"><span class="w-3 h-3 rounded bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700"></span>Unmastered (Click card to flip)</span>
         </div>
 
-        <div id="fc-jump-grid" class="grid grid-cols-6 gap-2 max-h-[380px] overflow-y-auto pr-1"></div>
+        <div id="fc-jump-grid" class="grid grid-cols-7 gap-1.5 max-h-[400px] overflow-y-auto pr-1"></div>
       </aside>
     </div>
   </section>
 
   <!-- ===================================================================== -->
-  <!-- MODAL 1: CBT EXAM SETUP MODAL                                         -->
+  <!-- MAIN VIEW 4: CBT EXAM (70-QUESTION TIMED EXAM + RESULTS REPORT)      -->
   <!-- ===================================================================== -->
-  <div id="cbt-setup-modal" class="hidden fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
-    <div class="w-full max-w-2xl bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-200/80 dark:border-slate-800 overflow-hidden animate-reveal my-auto">
-      <div class="bg-gradient-to-r from-brand-700 via-brand-600 to-indigo-600 p-6 sm:p-7 text-white flex items-start justify-between gap-4">
-        <div>
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-xs font-semibold uppercase tracking-wider mb-2.5">
-            <span>42-Question Modal CBT Simulator</span>
+  <section id="view-cbt" class="view-section hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+    <div id="cbt-setup-view" class="max-w-2xl mx-auto">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl shadow-sm border border-slate-200/80 dark:border-slate-800 overflow-hidden">
+        <div class="bg-gradient-to-r from-brand-700 via-brand-600 to-indigo-600 p-6 sm:p-8 text-white">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-xs font-semibold uppercase tracking-wider mb-3">
+            <span>70-Question Full Syllabus CBT</span>
           </div>
-          <h2 class="text-2xl sm:text-3xl font-extrabold">GST 212 Timed CBT Exam</h2>
-          <p class="mt-1 text-brand-100 text-xs sm:text-sm">
-            Covers all 6 GST 212 modules. Answers remain locked until final submission, followed by a module breakdown and detailed explanations.
+          <h2 class="text-2xl sm:text-3xl font-extrabold">GST 212 Timed CBT Examination</h2>
+          <p class="mt-1.5 text-brand-100 text-xs sm:text-sm">
+            Covers all 6 GST 212 modules. Answers are graded upon submission, followed by a module-by-module breakdown and detailed note-based explanations.
           </p>
         </div>
-        <button type="button" id="close-cbt-setup-btn" aria-label="Close CBT setup modal" class="p-2 rounded-xl bg-white/15 hover:bg-white/25 text-white transition cursor-pointer shrink-0">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
-          </svg>
-        </button>
-      </div>
 
-      <div class="p-6 sm:p-7 space-y-5">
-        <div>
-          <label class="block text-sm font-semibold text-slate-800 dark:text-slate-200 mb-2.5">Select Exam Duration</label>
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" id="exam-duration-options">
-            <button type="button" data-minutes="30" class="exam-dur-btn p-3 rounded-2xl border-2 border-brand-600 bg-brand-50 dark:bg-brand-950/70 text-brand-800 dark:text-brand-300 font-bold text-sm text-center transition cursor-pointer">
-              <div>30 Mins</div>
-              <div class="text-[11px] font-medium text-brand-600 dark:text-brand-400">Standard</div>
-            </button>
-            <button type="button" data-minutes="40" class="exam-dur-btn p-3 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 text-slate-700 dark:text-slate-300 font-bold text-sm text-center transition cursor-pointer">
-              <div>40 Mins</div>
-              <div class="text-[11px] font-medium text-slate-400">Extended</div>
-            </button>
-            <button type="button" data-minutes="50" class="exam-dur-btn p-3 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 text-slate-700 dark:text-slate-300 font-bold text-sm text-center transition cursor-pointer">
-              <div>50 Mins</div>
-              <div class="text-[11px] font-medium text-slate-400">Relaxed</div>
-            </button>
-            <button type="button" data-minutes="0" class="exam-dur-btn p-3 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 text-slate-700 dark:text-slate-300 font-bold text-sm text-center transition cursor-pointer">
-              <div>Untimed</div>
-              <div class="text-[11px] font-medium text-slate-400">No Clock</div>
-            </button>
+        <div class="p-6 sm:p-8 space-y-6">
+          <div>
+            <label class="block text-sm font-semibold text-slate-800 dark:text-slate-200 mb-3">Select Exam Duration</label>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="exam-duration-options">
+              <button type="button" data-minutes="45" class="exam-dur-btn p-3.5 rounded-2xl border-2 border-brand-600 bg-brand-50 dark:bg-brand-950/70 text-brand-800 dark:text-brand-300 font-bold text-sm text-center transition cursor-pointer">
+                <div>45 Mins</div>
+                <div class="text-xs font-medium text-brand-600 dark:text-brand-400">Standard</div>
+              </button>
+              <button type="button" data-minutes="60" class="exam-dur-btn p-3.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 text-slate-700 dark:text-slate-300 font-bold text-sm text-center transition cursor-pointer">
+                <div>60 Mins</div>
+                <div class="text-xs font-medium text-slate-400">Extended</div>
+              </button>
+              <button type="button" data-minutes="90" class="exam-dur-btn p-3.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 text-slate-700 dark:text-slate-300 font-bold text-sm text-center transition cursor-pointer">
+                <div>90 Mins</div>
+                <div class="text-xs font-medium text-slate-400">Relaxed</div>
+              </button>
+              <button type="button" data-minutes="0" class="exam-dur-btn p-3.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 text-slate-700 dark:text-slate-300 font-bold text-sm text-center transition cursor-pointer">
+                <div>Untimed</div>
+                <div class="text-xs font-medium text-slate-400">No Clock</div>
+              </button>
+            </div>
           </div>
-        </div>
 
-        <div class="bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700 rounded-2xl p-4 space-y-3">
-          <label class="flex items-center justify-between cursor-pointer select-none">
-            <div>
-              <div class="text-sm font-semibold text-slate-800 dark:text-slate-100">Shuffle Question Order (1–42)</div>
-              <div class="text-xs text-slate-500 dark:text-slate-400">Randomize question sequence</div>
-            </div>
-            <input type="checkbox" id="exam-shuffle-q" class="w-5 h-5 rounded accent-brand-600 cursor-pointer" />
-          </label>
-          <div class="border-t border-slate-200/70 dark:border-slate-700"></div>
-          <label class="flex items-center justify-between cursor-pointer select-none">
-            <div>
-              <div class="text-sm font-semibold text-slate-800 dark:text-slate-100">Shuffle Options (A–D)</div>
-              <div class="text-xs text-slate-500 dark:text-slate-400">Randomize choice order inside each question</div>
-            </div>
-            <input type="checkbox" id="exam-shuffle-opt" class="w-5 h-5 rounded accent-brand-600 cursor-pointer" />
-          </label>
-        </div>
+          <div class="bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700 rounded-2xl p-4 space-y-3">
+            <label class="flex items-center justify-between cursor-pointer select-none">
+              <div>
+                <div class="text-sm font-semibold text-slate-800 dark:text-slate-100">Shuffle Question Order (1&ndash;70)</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400">Randomize question sequence</div>
+              </div>
+              <input type="checkbox" id="exam-shuffle-q" class="w-5 h-5 rounded accent-brand-600 cursor-pointer" />
+            </label>
+            <div class="border-t border-slate-200/70 dark:border-slate-700"></div>
+            <label class="flex items-center justify-between cursor-pointer select-none">
+              <div>
+                <div class="text-sm font-semibold text-slate-800 dark:text-slate-100">Shuffle Options (A&ndash;D)</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400">Randomize choice order inside each question</div>
+              </div>
+              <input type="checkbox" id="exam-shuffle-opt" class="w-5 h-5 rounded accent-brand-600 cursor-pointer" />
+            </label>
+          </div>
 
-        <div class="text-xs text-slate-600 dark:text-slate-300 bg-brand-50/70 dark:bg-brand-950/50 border border-brand-100 dark:border-brand-900 rounded-2xl px-4 py-3 flex flex-wrap gap-x-4 gap-y-1">
-          <span class="font-bold text-brand-700 dark:text-brand-400">Shortcuts:</span>
-          <span><kbd class="px-1.5 py-0.5 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 rounded font-mono">A–D</kbd> Choose</span>
-          <span><kbd class="px-1.5 py-0.5 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 rounded font-mono">&larr; / &rarr;</kbd> Prev / Next</span>
-          <span><kbd class="px-1.5 py-0.5 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 rounded font-mono">F</kbd> Flag</span>
-        </div>
+          <div class="text-xs text-slate-600 dark:text-slate-300 bg-brand-50/70 dark:bg-brand-950/50 border border-brand-100 dark:border-brand-900 rounded-2xl px-4 py-3 flex flex-wrap gap-x-4 gap-y-1">
+            <span class="font-bold text-brand-700 dark:text-brand-400">Shortcuts:</span>
+            <span><kbd class="px-1.5 py-0.5 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 rounded font-mono">A&ndash;D</kbd> Choose</span>
+            <span><kbd class="px-1.5 py-0.5 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 rounded font-mono">&larr; / &rarr;</kbd> Prev / Next</span>
+            <span><kbd class="px-1.5 py-0.5 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 rounded font-mono">F</kbd> Flag</span>
+          </div>
 
-        <button type="button" id="launch-exam-modal-btn" class="w-full py-4 px-6 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-base shadow-lg shadow-brand-600/20 flex items-center justify-center gap-2 transition cursor-pointer">
-          <span>Start 42-Question CBT Exam Modal</span>
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
-          </svg>
-        </button>
+          <button type="button" id="start-exam-btn" class="w-full py-4 px-6 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-base shadow-lg shadow-brand-600/20 flex items-center justify-center gap-2 transition cursor-pointer">
+            <span>Start 70-Question CBT Exam</span>
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+            </svg>
+          </button>
+        </div>
       </div>
     </div>
-  </div>
 
-  <!-- ===================================================================== -->
-  <!-- MODAL 2: ACTIVE TIMED CBT EXAM MODAL                                  -->
-  <!-- ===================================================================== -->
-  <div id="cbt-active-modal" class="hidden fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-xs flex items-center justify-center p-2 sm:p-4 overflow-y-auto">
-    <div class="w-full max-w-6xl max-h-[94vh] bg-slate-50 dark:bg-slate-950 rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 flex flex-col overflow-hidden animate-reveal my-auto">
-      <!-- Modal Exam Header -->
-      <div class="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-4 sm:px-6 py-3 flex items-center justify-between gap-3 shrink-0">
+    <div id="cbt-active-view" class="hidden space-y-5">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 px-4 py-3 flex items-center justify-between gap-3 shadow-xs">
         <div class="flex items-center gap-2.5">
           <span class="px-3 py-1 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-bold" id="exam-answered-pill">
-            Answered: 0 / 42
+            Answered: 0 / 70
           </span>
           <span class="hidden sm:inline text-xs font-semibold text-slate-500 dark:text-slate-400">GST 212 CBT Session</span>
         </div>
@@ -687,7 +705,7 @@
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
             </svg>
-            <span id="exam-timer-text">30:00</span>
+            <span id="exam-timer-text">45:00</span>
           </div>
 
           <button type="button" id="exam-mobile-grid-btn" class="lg:hidden p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 cursor-pointer" title="Question Grid">
@@ -703,18 +721,17 @@
         </div>
       </div>
 
-      <div class="w-full h-1 bg-slate-200 dark:bg-slate-800 shrink-0">
+      <div class="w-full h-1 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
         <div id="exam-progress-bar" class="h-full bg-brand-600 transition-all duration-300" style="width: 0%"></div>
       </div>
 
-      <!-- Modal Exam Body -->
-      <div class="flex-1 overflow-y-auto p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <div class="lg:col-span-8 space-y-4">
-          <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/90 dark:border-slate-800 shadow-xs p-5 sm:p-7">
+          <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/90 dark:border-slate-800 shadow-xs p-5 sm:p-8">
             <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-100 dark:border-slate-800">
               <div class="flex items-center gap-2">
                 <span class="px-3 py-1 rounded-xl bg-brand-600 text-white text-xs sm:text-sm font-bold" id="exam-q-badge">
-                  Question 1 of 42
+                  Question 1 of 70
                 </span>
                 <span class="px-3 py-1 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-semibold" id="exam-sec-badge">
                   Module 1
@@ -757,10 +774,10 @@
           </div>
         </div>
 
-        <aside class="hidden lg:block lg:col-span-4 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/90 dark:border-slate-800 p-5 shadow-xs">
+        <aside class="hidden lg:block lg:col-span-4 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/90 dark:border-slate-800 p-5 sticky top-20 shadow-xs">
           <div class="flex items-center justify-between mb-3">
-            <h4 class="font-bold text-slate-900 dark:text-white text-sm">Question Navigator (1–42)</h4>
-            <span class="text-xs font-semibold text-slate-500 dark:text-slate-400" id="exam-palette-count">0 / 42</span>
+            <h4 class="font-bold text-slate-900 dark:text-white text-sm">Question Navigator (1&ndash;70)</h4>
+            <span class="text-xs font-semibold text-slate-500 dark:text-slate-400" id="exam-palette-count">0 / 70</span>
           </div>
           <div class="grid grid-cols-2 gap-2 text-[11px] font-medium text-slate-600 dark:text-slate-400 mb-4 pb-3 border-b border-slate-100 dark:border-slate-800">
             <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-brand-600"></span>Current</span>
@@ -768,111 +785,94 @@
             <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-400"></span>Flagged</span>
             <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700"></span>Unanswered</span>
           </div>
-          <div id="exam-desktop-grid" class="grid grid-cols-6 gap-2 max-h-[380px] overflow-y-auto pr-1"></div>
+          <div id="exam-desktop-grid" class="grid grid-cols-7 gap-1.5 max-h-[400px] overflow-y-auto pr-1"></div>
         </aside>
       </div>
     </div>
-  </div>
 
-  <!-- ===================================================================== -->
-  <!-- MODAL 3: CBT SCORE REPORT & DETAILED REVIEW MODAL                     -->
-  <!-- ===================================================================== -->
-  <div id="cbt-results-modal" class="hidden fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-xs flex items-center justify-center p-2 sm:p-4 overflow-y-auto">
-    <div class="w-full max-w-5xl max-h-[94vh] bg-slate-50 dark:bg-slate-950 rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 flex flex-col overflow-hidden animate-reveal my-auto">
-      <div class="bg-gradient-to-r from-brand-700 via-brand-600 to-indigo-600 p-6 sm:p-7 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4 shrink-0">
-        <div>
-          <div class="flex items-center gap-2 mb-2">
-            <span id="exam-grade-badge" class="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-bold uppercase tracking-wider">
+    <div id="cbt-results-view" class="hidden space-y-6">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/90 dark:border-slate-800 shadow-xs overflow-hidden">
+        <div class="bg-gradient-to-r from-brand-700 via-brand-600 to-indigo-600 p-6 sm:p-8 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <span id="exam-grade-badge" class="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-bold uppercase tracking-wider mb-2">
               Exam Completed
             </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold">GST 212 CBT Score Report</h2>
+            <p id="exam-result-remark" class="mt-1 text-brand-100 text-xs sm:text-sm">
+              Review your module breakdown and detailed answer explanations below.
+            </p>
           </div>
-          <h2 class="text-2xl sm:text-3xl font-extrabold">GST 212 CBT Score Report</h2>
-          <p id="exam-result-remark" class="mt-1 text-brand-100 text-xs sm:text-sm">
-            Review your module breakdown and detailed answer explanations below.
-          </p>
+          <div class="bg-white/15 backdrop-blur-xs border border-white/20 rounded-2xl px-5 py-4 text-center shrink-0">
+            <div class="text-3xl font-extrabold" id="exam-score-fraction">0 / 70</div>
+            <div class="text-sm font-semibold text-brand-100" id="exam-score-pct">0%</div>
+          </div>
         </div>
 
-        <div class="flex items-center gap-3 shrink-0">
-          <div class="bg-white/15 backdrop-blur-xs border border-white/20 rounded-2xl px-5 py-3 text-center">
-            <div class="text-2xl sm:text-3xl font-extrabold" id="exam-score-fraction">0 / 42</div>
-            <div class="text-xs sm:text-sm font-semibold text-brand-100" id="exam-score-pct">0%</div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-slate-100 dark:divide-slate-800 bg-slate-50/70 dark:bg-slate-800/50">
+          <div class="p-4 text-center">
+            <div class="text-xs font-medium text-slate-500 dark:text-slate-400">Correct</div>
+            <div class="mt-1 text-lg font-bold text-emerald-600 dark:text-emerald-400" id="res-correct">0</div>
           </div>
-          <button type="button" id="close-cbt-results-btn" aria-label="Close results modal" class="p-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white transition cursor-pointer">
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
-            </svg>
+          <div class="p-4 text-center">
+            <div class="text-xs font-medium text-slate-500 dark:text-slate-400">Incorrect</div>
+            <div class="mt-1 text-lg font-bold text-rose-600 dark:text-rose-400" id="res-incorrect">0</div>
+          </div>
+          <div class="p-4 text-center">
+            <div class="text-xs font-medium text-slate-500 dark:text-slate-400">Unanswered</div>
+            <div class="mt-1 text-lg font-bold text-slate-700 dark:text-slate-200" id="res-unanswered">0</div>
+          </div>
+          <div class="p-4 text-center">
+            <div class="text-xs font-medium text-slate-500 dark:text-slate-400">Time Used</div>
+            <div class="mt-1 text-lg font-bold text-brand-700 dark:text-brand-400" id="res-time">00:00</div>
+          </div>
+        </div>
+
+        <div class="p-5 sm:p-6 border-t border-slate-100 dark:border-slate-800">
+          <h3 class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-4">Module-by-Module Mastery Breakdown</h3>
+          <div id="exam-module-breakdown" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+        </div>
+
+        <div class="px-5 sm:px-6 py-4 bg-slate-50 dark:bg-slate-800/60 border-t border-slate-200/80 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap gap-2.5">
+            <button type="button" id="exam-retake-btn" class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm transition cursor-pointer">
+              Retake Full CBT
+            </button>
+            <button type="button" id="exam-practice-missed-study-btn" class="hidden px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition cursor-pointer">
+              Practice Missed in Study Mode
+            </button>
+          </div>
+          <button type="button" id="exam-new-setup-btn" class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 text-slate-700 dark:text-slate-200 font-semibold text-sm transition cursor-pointer">
+            Change Exam Settings
           </button>
         </div>
       </div>
 
-      <div class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-6">
-        <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/90 dark:border-slate-800 shadow-xs overflow-hidden">
-          <div class="grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-slate-100 dark:divide-slate-800 bg-slate-50/70 dark:bg-slate-800/50">
-            <div class="p-4 text-center">
-              <div class="text-xs font-medium text-slate-500 dark:text-slate-400">Correct</div>
-              <div class="mt-1 text-lg font-bold text-emerald-600 dark:text-emerald-400" id="res-correct">0</div>
-            </div>
-            <div class="p-4 text-center">
-              <div class="text-xs font-medium text-slate-500 dark:text-slate-400">Incorrect</div>
-              <div class="mt-1 text-lg font-bold text-rose-600 dark:text-rose-400" id="res-incorrect">0</div>
-            </div>
-            <div class="p-4 text-center">
-              <div class="text-xs font-medium text-slate-500 dark:text-slate-400">Unanswered</div>
-              <div class="mt-1 text-lg font-bold text-slate-700 dark:text-slate-200" id="res-unanswered">0</div>
-            </div>
-            <div class="p-4 text-center">
-              <div class="text-xs font-medium text-slate-500 dark:text-slate-400">Time Used</div>
-              <div class="mt-1 text-lg font-bold text-brand-700 dark:text-brand-400" id="res-time">00:00</div>
-            </div>
-          </div>
-
-          <div class="p-5 sm:p-6 border-t border-slate-100 dark:border-slate-800">
-            <h3 class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-4">Module-by-Module Mastery Breakdown</h3>
-            <div id="exam-module-breakdown" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
-          </div>
-
-          <div class="px-5 sm:px-6 py-4 bg-slate-50 dark:bg-slate-800/60 border-t border-slate-200/80 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
-            <div class="flex flex-wrap gap-2.5">
-              <button type="button" id="exam-retake-btn" class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm transition cursor-pointer">
-                Retake Full CBT
-              </button>
-              <button type="button" id="exam-practice-missed-study-btn" class="hidden px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition cursor-pointer">
-                Practice Missed in Study Mode
-              </button>
-            </div>
-            <button type="button" id="exam-new-setup-btn" class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 text-slate-700 dark:text-slate-200 font-semibold text-sm transition cursor-pointer">
-              Exam Settings
-            </button>
+      <div class="space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white">Question-by-Question Review &amp; Explanations</h3>
+          <div class="flex flex-wrap gap-2" id="exam-review-filters">
+            <button type="button" data-filter="all" class="res-filter-btn px-3.5 py-1.5 rounded-xl bg-brand-600 text-white text-xs font-semibold cursor-pointer">All</button>
+            <button type="button" data-filter="correct" class="res-filter-btn px-3.5 py-1.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold cursor-pointer">Correct</button>
+            <button type="button" data-filter="incorrect" class="res-filter-btn px-3.5 py-1.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold cursor-pointer">Missed</button>
+            <button type="button" data-filter="flagged" class="res-filter-btn px-3.5 py-1.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold cursor-pointer">Flagged</button>
           </div>
         </div>
-
-        <div class="space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <h3 class="text-lg font-bold text-slate-900 dark:text-white">Question-by-Question Review &amp; Explanations</h3>
-            <div class="flex flex-wrap gap-2" id="exam-review-filters">
-              <button type="button" data-filter="all" class="res-filter-btn px-3.5 py-1.5 rounded-xl bg-brand-600 text-white text-xs font-semibold cursor-pointer">All</button>
-              <button type="button" data-filter="correct" class="res-filter-btn px-3.5 py-1.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold cursor-pointer">Correct</button>
-              <button type="button" data-filter="incorrect" class="res-filter-btn px-3.5 py-1.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold cursor-pointer">Missed</button>
-              <button type="button" data-filter="flagged" class="res-filter-btn px-3.5 py-1.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold cursor-pointer">Flagged</button>
-            </div>
-          </div>
-          <div id="exam-review-list" class="space-y-4"></div>
-        </div>
+        <div id="exam-review-list" class="space-y-4"></div>
       </div>
     </div>
-  </div>
+  </section>
 
   <!-- ===================================================================== -->
-  <!-- MODAL 4: BANK NOTES, QUICK REVISION TABLE & STUDY CHECKLIST MODAL     -->
+  <!-- MODALS: BANK NOTES FULL MODAL, 8 SCANS GALLERY, GRID & SUBMIT        -->
   <!-- ===================================================================== -->
   <div id="bank-notes-modal" class="hidden fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
     <div class="bg-white dark:bg-slate-900 w-full max-w-4xl max-h-[88vh] rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl flex flex-col overflow-hidden animate-reveal my-auto">
       <div class="px-6 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
         <div>
-          <span class="text-[11px] font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400">GST 212 Reference Modal</span>
-          <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">Bank Notes, Quick Revision Sheet &amp; Exam Prep Checklist</h3>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400">Bank Notes &amp; Quick Revision Checklist</span>
+          <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">GST 212 Complete Revision Cheat Sheet &amp; Checklist</h3>
         </div>
-        <button type="button" id="close-bank-notes-modal-btn" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 cursor-pointer" aria-label="Close reference modal">
+        <button type="button" id="close-bank-notes-modal-btn" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 cursor-pointer" aria-label="Close bank notes modal">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
           </svg>
@@ -880,26 +880,21 @@
       </div>
 
       <div class="p-6 overflow-y-auto space-y-6">
-        <!-- Quick Exam Revision Table -->
-        <div class="space-y-3">
-          <h4 class="text-xs font-extrabold uppercase tracking-wider text-brand-700 dark:text-brand-400">Examination Revision Cheat Sheet</h4>
-          <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800">
-            <table class="w-full text-left border-collapse text-xs sm:text-sm">
-              <thead>
-                <tr class="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
-                  <th class="py-2.5 px-4 font-bold">Topic</th>
-                  <th class="py-2.5 px-4 font-bold">Core Point to Remember</th>
-                </tr>
-              </thead>
-              <tbody id="modal-revision-tbody" class="divide-y divide-slate-100 dark:divide-slate-800 text-slate-700 dark:text-slate-300"></tbody>
-            </table>
-          </div>
+        <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+                <th class="py-2.5 px-4 font-bold">Topic</th>
+                <th class="py-2.5 px-4 font-bold">Core Point to Remember</th>
+              </tr>
+            </thead>
+            <tbody id="modal-revision-tbody" class="divide-y divide-slate-100 dark:divide-slate-800 text-slate-700 dark:text-slate-300"></tbody>
+          </table>
         </div>
 
-        <!-- Theory Exam Structure & Study Plan -->
-        <div class="space-y-3">
-          <h4 class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">5-Day Exam Prep &amp; Theory Essay Guide</h4>
-          <div id="modal-prep-plan-list" class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs sm:text-sm"></div>
+        <div class="space-y-2.5">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">Exam Preparation &amp; Theory Checklist</div>
+          <div id="modal-checklist-grid" class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs sm:text-sm"></div>
         </div>
       </div>
 
@@ -911,9 +906,6 @@
     </div>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- MODAL 5: HANDWRITTEN NOTEBOOK GALLERY MODAL (ALL 8 SCANS)             -->
-  <!-- ===================================================================== -->
   <div id="notebook-gallery-modal" class="hidden fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
     <div class="bg-white dark:bg-slate-900 w-full max-w-5xl max-h-[88vh] rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl flex flex-col overflow-hidden animate-reveal my-auto">
       <div class="px-6 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
@@ -938,7 +930,6 @@
     </div>
   </div>
 
-  <!-- Mobile Question Grid & Submit Confirmation Modals -->
   <div id="mobile-grid-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-4">
     <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-3xl p-5 shadow-2xl border border-slate-200 dark:border-slate-800">
       <div class="flex items-center justify-between pb-3 mb-3 border-b border-slate-100 dark:border-slate-800">
@@ -949,7 +940,7 @@
           </svg>
         </button>
       </div>
-      <div id="exam-mobile-grid" class="grid grid-cols-6 gap-2 max-h-72 overflow-y-auto pr-1"></div>
+      <div id="exam-mobile-grid" class="grid grid-cols-7 gap-1.5 max-h-72 overflow-y-auto pr-1"></div>
     </div>
   </div>
 
@@ -961,7 +952,7 @@
         </svg>
       </div>
       <h3 class="text-xl font-bold text-slate-900 dark:text-white">Submit CBT Exam?</h3>
-      <p id="submit-summary-text" class="text-sm text-slate-600 dark:text-slate-300">You have answered 0 of 42 questions.</p>
+      <p id="submit-summary-text" class="text-sm text-slate-600 dark:text-slate-300">You have answered 0 of 70 questions.</p>
       <div id="submit-warning-alert" class="hidden px-3.5 py-2.5 rounded-xl bg-amber-50 dark:bg-amber-950/70 border border-amber-200 dark:border-amber-800 text-amber-800 dark:text-amber-200 text-xs font-medium"></div>
       <div class="grid grid-cols-2 gap-3 pt-2">
         <button type="button" id="cancel-submit-modal" class="py-3 px-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 text-slate-700 dark:text-slate-200 font-semibold text-sm cursor-pointer">
@@ -975,7 +966,7 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- GST 212 DATA & INTERACTIVE LOGIC                                      -->
+  <!-- GST 212 DATA (50 FLIP CARDS + 70 QUESTIONS) & INTERACTIVE LOGIC      -->
   <!-- ===================================================================== -->
   <script>
     const NOTEBOOK_SCANS = [
@@ -994,20 +985,21 @@
         id: "Module 1",
         shortTitle: "Module 1: Concept & Thinkers",
         title: "Module 1: Definition, Etymology & Perspectives on Philosophy",
-        questionRange: "Q1–Q7",
-        summary: "Greek philo ('love') + sophia ('wisdom'); why there is no single univocal definition; and definitions/traits from Pythagoras, Aristotle, Aquinas, Omoregbe, Titus, Bewaji, Nwala, Bodunrin, Plato, Socrates, Maritain, James, and O'Connor.",
+        questionRange: "Q1–Q12",
+        summary: "Greek philo ('love') + sophia ('wisdom'); why there is no single univocal definition; social thinkers (Comte, Spencer, Durkheim); and definitions/traits from Pythagoras, Aristotle, Aquinas, Omoregbe, Titus, Bewaji, Nwala, Bodunrin, Plato, Socrates, Maritain, James, and O'Connor.",
         topics: [
           {
             heading: "1.1 Etymology & Why There Is No Single Universal Definition",
             bullets: [
               "<strong>Greek Etymology:</strong> Derived from <em>philo</em> (love) + <em>sophia</em> (wisdom) = <strong>love of wisdom</strong>.",
-              "<strong>Why No Single Definition Exists:</strong> Cultural diversity and norms; historical antecedents (e.g., pre- vs. post-independence Nigeria); rival schools of thought (e.g., <strong>Idealism</strong>—mind/spirit as primary—vs. <strong>Realism</strong>—concrete physical matter as primary); cognate branches (Metaphysics, Epistemology, Axiology, Logic) approached substantively or critically; and philosophers' agendas (change/revolution such as <strong>Karl Marx</strong> and <strong>John Locke</strong> vs. status quo such as <strong>Hegel</strong> and <strong>Thomas Hobbes</strong>)."
+              "<strong>Why No Single Definition Exists:</strong> Cultural diversity and norms; historical antecedents (e.g., pre- vs. post-independence Nigeria); rival schools of thought (e.g., <strong>Idealism</strong>—mind/spirit as primary—vs. <strong>Realism</strong>—concrete physical matter as primary); cognate branches (Metaphysics, Epistemology, Axiology, Logic) approached substantively or critically; and philosophers' agendas (change/revolution such as <strong>Karl Marx</strong> and <strong>John Locke</strong> vs. status quo such as <strong>Hegel</strong> and <strong>Thomas Hobbes</strong>).",
+              "<strong>Sociological &amp; Social Context Thinkers:</strong> Notes also reference <strong>Auguste Comte</strong>, <strong>Herbert Spencer</strong>, and <strong>Emile Durkheim</strong> alongside philosophical perspectives on society, order, and human inquiry."
             ]
           },
           {
             heading: "1.2 Thinkers & Key Definitions",
             bullets: [
-              "<strong>Pythagoras:</strong> Coined the term; held profound wisdom belongs to the gods, making a philosopher a lover/seeker of wisdom rather than claiming absolute possession.",
+              "<strong>Pythagoras:</strong> Coined/popularized the term; held profound wisdom belongs to the gods, making a philosopher a lover/seeker of wisdom rather than claiming absolute possession.",
               "<strong>Aristotle &amp; Thomas Aquinas:</strong> Aristotle links wisdom to genuine knowledge of first principles/causes and calls philosophy 'knowledge of truth'; Aquinas distinguishes natural wisdom (philosophy) from revealed wisdom (sacred theology).",
               "<strong>Omoregbe, Titus, Bewaji, Nwala &amp; Bodunrin:</strong> Rational search on human experience/ultimate reality (<strong>Omoregbe</strong>); personal attitude, reflective thinking, whole view, and logical analysis (<strong>Titus</strong>); curiosity, wonder, and quest for ultimate reality (<strong>Bewaji</strong>); criticism, skepticism, and rational grounds (<strong>Nwala</strong>); negative appraisal of received ideals in the Socratic spirit and conceptual/linguistic clarification (<strong>Bodunrin</strong>).",
               "<strong>Plato, Socrates, Maritain, James &amp; O'Connor:</strong> Search for an ideal/virtuous life exemplified by <strong>Socrates</strong> in Athens; science of things in their first causes by natural reason (<strong>Maritain</strong>); disciplined habit of mind explaining human experience (<strong>James</strong>); piecemeal effort to criticize and clarify belief foundations (<strong>O'Connor</strong>)."
@@ -1025,7 +1017,7 @@
         id: "Module 2",
         shortTitle: "Module 2: Four Modes",
         title: "Module 2: Modes of Philosophy (OASP)",
-        questionRange: "Q8–Q13",
+        questionRange: "Q13–Q22",
         summary: "Philosophy as an active practice ('philosophizing') across four modes: Observation, Analytic, Speculative, and Prescriptive.",
         topics: [
           {
@@ -1049,7 +1041,7 @@
         id: "Module 3",
         shortTitle: "Module 3: Science & Relevance",
         title: "Module 3: Steps of Scientific Inquiry, Functions & Societal Contributions",
-        questionRange: "Q14–Q20",
+        questionRange: "Q23–Q33",
         summary: "Steps of scientific inquiry (problem identification, observation, data collection, hypothesis, experimentation, law/theory), functions of philosophy, and contributions to society (Azenabor, White).",
         topics: [
           {
@@ -1078,13 +1070,13 @@
         id: "Module 4",
         shortTitle: "Module 4: Metaphysics",
         title: "Module 4: Metaphysics, Four Branches & Fundamental Problems",
-        questionRange: "Q21–Q28",
+        questionRange: "Q34–Q46",
         summary: "Greek 'meta' + 'physika' (Andronicus of Rhodes; Aristotle's 'first philosophy'); four branches (Ontology, Cosmology, Philosophical Psychology, Theology); and three core problems (Being, Permanence & Change, Mind–Body Interaction).",
         topics: [
           {
             heading: "4.1 Meaning & Four Branches of Metaphysics (OCPT)",
             bullets: [
-              "<strong>Meaning:</strong> From Greek <em>meta</em> (beyond/after) + <em>physika</em> (nature/physics); termed 'first philosophy' by Aristotle and associated with Andronicus of Rhodes—investigating ultimate reality and existence.",
+              "<strong>Meaning:</strong> From Greek <em>meta</em> (beyond/after) + <em>physika</em> (physics/nature); termed 'first philosophy' by Aristotle and associated with Andronicus of Rhodes—investigating ultimate reality and existence.",
               "<strong>1. Ontology:</strong> Study of <em>being</em> and existence (<em>ontos</em> + <em>logos</em>), including physical vs. abstract/non-physical existence and necessary vs. contingent being.",
               "<strong>2. Cosmology:</strong> Study of the universe (<em>cosmos</em> + <em>logos</em>)—its origin, structure, time, space, causality, and order.",
               "<strong>3. Philosophical Psychology:</strong> Study of mind, soul (<em>psyche</em>), consciousness, and mental operations in relation to the body.",
@@ -1096,7 +1088,7 @@
             bullets: [
               "<strong>Problem of Being:</strong> What does it mean to exist, and do physical objects, abstract entities (like numbers), or non-physical realities exist in the same way?",
               "<strong>Problem of Permanence and Change:</strong> How can things change while retaining identity? <strong>Heraclitus</strong> emphasized constant flux/change ('you cannot step into the same river twice'), while <strong>Parmenides</strong> argued true being is one and unchanging. <strong>Anaxagoras</strong> (seeds &amp; <em>Nous</em>), <strong>Empedocles</strong> (four elements: earth, air, fire, water), and <strong>Plato</strong> (physical world vs. unchanging World of Forms) addressed this tension.",
-              "<strong>Problem of Mind–Body Interaction:</strong> How do non-physical mental states and physical bodily processes interact? Key views include <strong>Dualism</strong> (mind and body as distinct substances, e.g., Descartes), <strong>Physicalism/Materialism</strong> (mental states tied to/constituted by physical/brain processes), <strong>Idealism</strong> (mind/mental reality as primary), bundle/perception views (<strong>Hume</strong>, <strong>Russell</strong>), stream of consciousness (<strong>James</strong>), and <strong>epiphenomenalism</strong>."
+              "<strong>Problem of Mind–Body Interaction:</strong> How do non-physical mental states and physical bodily processes interact? Key views include <strong>Dualism</strong> (mind and body as distinct substances), <strong>Physicalism/Materialism</strong> (mental states tied to/constituted by physical/brain processes), <strong>Idealism</strong> (mind/mental reality as primary), perception/bundle views (<strong>Hume</strong>, <strong>Russell</strong>), stream of consciousness (<strong>James</strong>), and <strong>epiphenomenalism</strong>."
             ]
           }
         ],
@@ -1111,15 +1103,15 @@
         id: "Module 5",
         shortTitle: "Module 5: Epistemology & Truth",
         title: "Module 5: Epistemology, Skepticism, Types of Knowledge & Theories of Truth",
-        questionRange: "Q29–Q35",
-        summary: "Epistemology/Gnoseology ('episteme' + 'logos'); skepticism (Pyrrho of Elis) and relativism; types of knowledge (empirical, rational, intuitive, authoritative, a priori, a posteriori, synthetic a priori); and theories of truth (correspondence, coherence, pragmatic).",
+        questionRange: "Q47–Q58",
+        summary: "Epistemology/Gnoseology ('episteme' + 'logos'); skepticism (Pyrrho of Elis) and relativism; types of knowledge (empirical, rational, intuitive, authoritative, a priori/prior, a posteriori/posterior, synthetic a priori); and theories of truth (correspondence, coherence, pragmatic).",
         topics: [
           {
             heading: "5.1 Knowledge, Skepticism, Relativism & Types of Knowledge",
             bullets: [
               "<strong>Epistemology (Gnoseology):</strong> Study of the nature, origin, limits, justification, and certainty of knowledge (<em>episteme</em> + <em>logos</em>); distinguishes knowing from mere belief.",
               "<strong>Skepticism &amp; Relativism:</strong> Skepticism (associated with <strong>Pyrrho of Elis</strong>) questions or doubts certainty/knowledge claims; relativism holds truth/knowledge is relative to perspective or viewpoint.",
-              "<strong>Types of Knowledge:</strong> <em>Empirical</em> (via five senses/perception), <em>Rational</em> (via reason, logic, and inference), <em>Intuitive</em> (direct insight/flash), <em>Authoritative</em> (via recognized experts/sources), <em>A priori</em> (independent of prior experience), <em>A posteriori</em> (dependent on experience), and <em>Synthetic a priori</em> (combining reason and experience, notably associated with Kant)."
+              "<strong>Types of Knowledge:</strong> <em>Empirical</em> (via five senses/perception), <em>Rational</em> (via reason, logic, and inference), <em>Intuitive</em> (direct insight/flash), <em>Authoritative</em> (via recognized experts/sources), <em>A priori</em> / prior (independent of prior experience), <em>A posteriori</em> / posterior (dependent on experience), and <em>Synthetic a priori</em> (combining reason and experience)."
             ]
           },
           {
@@ -1133,7 +1125,7 @@
         ],
         flashcards: [
           { front: "What is epistemology (also called gnoseology)?", back: "The branch of philosophy studying the nature, origin, sources, limits, justification, and certainty of knowledge.", note: "From Greek 'episteme' (knowledge) and 'logos' (study)." },
-          { front: "Distinguish a priori, a posteriori, and empirical knowledge.", back: "A priori is independent of prior sense experience; a posteriori and empirical rely on experience and sense perception.", note: "Rational knowledge relies on reasoning and logical inference." },
+          { front: "Distinguish a priori (prior), a posteriori (posterior), and empirical knowledge.", back: "A priori/prior is independent of prior sense experience; a posteriori/posterior and empirical rely on experience and sense perception.", note: "Rational knowledge relies on reasoning and logical inference." },
           { front: "What is the Correspondence Theory of Truth?", back: "The view that a statement is true when it matches or corresponds with objective facts in reality.", note: "Contrasts with coherence (logical consistency) and pragmatic (practical workability) theories." },
           { front: "Who is associated with founding classical skepticism?", back: "Pyrrho of Elis, who questioned certainty and how things appear versus how they are in themselves.", note: "Skepticism tests justification and limits of knowledge." }
         ]
@@ -1142,8 +1134,8 @@
         id: "Module 6",
         shortTitle: "Module 6: Axiology & Morality",
         title: "Module 6: Axiology, Moral Life, Social Morality & Guides to Conduct",
-        questionRange: "Q36–Q42",
-        summary: "Axiology (ethics/moral philosophy from Greek 'ethos' + aesthetics); reasons for moral life; social morality (obligation/duty, justice, honesty, discipline, tolerance); and links among ethics, morality, norms, education, and law (including J. S. Mill).",
+        questionRange: "Q59–Q70",
+        summary: "Axiology (ethics/moral philosophy from Greek 'ethos' + aesthetics); reasons for moral life; social morality (obligation/duty, justice, honesty, discipline, tolerance); and links among ethics, morality, norms, education, and law (including mala in se vs. mala prohibita and J. S. Mill).",
         topics: [
           {
             heading: "6.1 Axiology: Ethics, Aesthetics & Reasons for Living Morally",
@@ -1171,53 +1163,76 @@
 
     const REVISION_CHEAT_SHEET = [
       { topic: "Etymology of Philosophy", point: "Philo (love) + Sophia (wisdom) = love of wisdom; no single definition due to culture, history, schools, and agendas." },
+      { topic: "Thinkers & Traditions", point: "Pythagoras, Aristotle, Aquinas, Comte, Spencer, Durkheim, Omoregbe, Titus, Bewaji, Nwala, Bodunrin, Plato, Socrates, Maritain, James, O'Connor." },
       { topic: "Modes (OASP)", point: "Observation, Analytic (clarify concepts/logic), Speculative (synoptic reflection), Prescriptive (norms/values)." },
       { topic: "Scientific Inquiry", point: "Problem &rarr; observation &rarr; data &rarr; hypothesis &rarr; experimentation &rarr; law or theory." },
       { topic: "Relevance & Society", point: "Rationality over dogmatism, values, problem-solving, historical roots of disciplines, civilization, and peace (White, Azenabor)." },
       { topic: "Metaphysics (OCPT)", point: "Ontology (being/existence), Cosmology (universe), Philosophical Psychology (mind/soul/consciousness), Theology (God)." },
-      { topic: "Metaphysical Problems", point: "Being; Permanence & Change (Heraclitus vs. Parmenides; Anaxagoras, Empedocles, Plato); Mind–Body (dualism, physicalism, idealism)." },
-      { topic: "Epistemology & Truth", point: "Study of knowledge & skepticism (Pyrrho); empirical, rational, intuitive, authoritative, a priori/a posteriori; correspondence, coherence, pragmatic truth." },
+      { topic: "Metaphysical Problems", point: "Being; Permanence & Change (Heraclitus vs. Parmenides; Anaxagoras, Empedocles, Plato); Mind–Body (dualism, physicalism, idealism, Hume, Russell, James, epiphenomenalism)." },
+      { topic: "Epistemology & Truth", point: "Gnoseology & skepticism (Pyrrho), relativism; empirical, rational, intuitive, authoritative, a priori/a posteriori, synthetic a priori; correspondence, coherence, pragmatic truth." },
       { topic: "Axiology & Morality", point: "Ethics & aesthetics; duty, justice, honesty, discipline, tolerance; norms, education, law (mala in se vs. mala prohibita), and Mill's harm principle." }
     ];
 
-    const PREP_PLAN_ITEMS = [
-      { title: "Day 1 — Meaning, Thinkers & Modes (OASP)", detail: "Master philo-sophia, reasons for multiple definitions, key philosophers, and the four modes of philosophy." },
-      { title: "Day 2 — Scientific Method & Relevance", detail: "Memorize the scientific inquiry sequence, theory vs. law, and how philosophy supports society and values." },
-      { title: "Day 3 — Metaphysics & 3 Core Problems", detail: "Explain OCPT and write clear examples on being, Heraclitus vs. Parmenides on change/permanence, and mind–body interaction." },
-      { title: "Day 4 — Epistemology, Truth & Axiology", detail: "Distinguish knowledge types, skepticism, truth theories, moral obligations, and law/norms/education." },
-      { title: "Day 5 — Modal CBT & Essay Structure", detail: "Take the 42-question CBT Modal exam and structure theory essays as: Definition &rarr; Explanation &rarr; Example &rarr; Conclusion." },
-      { title: "Exam Tip — Avoid Confusing Key Pairs", detail: "Keep correspondence vs. coherence vs. pragmatic truth distinct, and separate intended, implemented, and achieved outcomes." }
+    const CHECKLIST_ITEMS = [
+      "Master Greek philo + sophia and why philosophy lacks a single universal definition.",
+      "Review key thinkers: Pythagoras, Aristotle, Aquinas, Comte, Spencer, Durkheim, Omoregbe, Titus, Bewaji, Nwala, Bodunrin, Plato, Socrates, Maritain, James, and O'Connor.",
+      "Practice all four modes of philosophy (OASP) and the steps of scientific inquiry.",
+      "Distinguish Metaphysics branches (OCPT) and the three core problems (being, change vs. permanence, mind–body).",
+      "Compare knowledge types (empirical, rational, intuitive, authoritative, a priori, a posteriori, synthetic a priori) and theories of truth.",
+      "Review axiology (ethics & aesthetics), core moral obligations, mala in se vs. mala prohibita, and J. S. Mill."
     ];
 
     const FLASHCARD_BANK = [
-      { id: 1, module: "Module 1", section: "Module 1: Concept & Thinkers", front: "What is the literal Greek meaning of 'philosophy'?", back: "Love of wisdom (from Greek 'philo' = love and 'sophia' = wisdom).", note: "Pythagoras is traditionally credited with coining the term." },
+      { id: 1, module: "Module 1", section: "Module 1: Concept & Thinkers", front: "What is the literal Greek meaning of 'philosophy'?", back: "Love of wisdom (from Greek 'philo' = love and 'sophia' = wisdom).", note: "Pythagoras is associated with coining/framing the term." },
       { id: 2, module: "Module 1", section: "Module 1: Concept & Thinkers", front: "Why is there no single universally accepted definition of philosophy?", back: "Due to cultural diversity, historical shifts, rival schools of thought, cognate branches, and philosophers' differing viewpoints/agendas.", note: "Examples include Idealism vs. Realism and revolution/change vs. status quo." },
       { id: 3, module: "Module 1", section: "Module 1: Concept & Thinkers", front: "How did Omoregbe (1990) define philosophy?", back: "As a rational search for answers to questions arising from reflecting on human experience and the ultimate meaning of reality and life.", note: "Emphasizes rational inquiry over uncritical assumption." },
       { id: 4, module: "Module 1", section: "Module 1: Concept & Thinkers", front: "What did Bodunrin (1981) and Nwala (1981) highlight about philosophy?", back: "Bodunrin emphasized negative appraisal of received ideals and linguistic/conceptual clarification; Nwala emphasized criticism, skepticism, and rational grounds.", note: "Both stress critical examination of beliefs." },
-      { id: 5, module: "Module 2", section: "Module 2: Four Modes", front: "Name the four modes of philosophy.", back: "Observation, Analytic, Speculative, and Prescriptive.", note: "Remembered easily via the OASP acronym." },
-      { id: 6, module: "Module 2", section: "Module 2: Four Modes", front: "What does the Analytic mode do?", back: "Breaks down concepts, statements, and arguments to clarify meaning, consistency, and logical validity.", note: "Applies careful reasoning to terms like freedom, education, or justice." },
-      { id: 7, module: "Module 2", section: "Module 2: Four Modes", front: "What is the Speculative mode of philosophy?", back: "A synoptic, reflective mode that synthesizes information and reasons about reality and possibilities beyond immediate observation.", note: "Looks at the big picture and underlying connections." },
-      { id: 8, module: "Module 2", section: "Module 2: Four Modes", front: "What characterizes the Prescriptive (normative) mode?", back: "Setting standards, criteria, and ideals for right conduct, values, and aesthetic judgment ('what ought to be').", note: "Addresses moral and evaluative norms." },
-      { id: 9, module: "Module 3", section: "Module 3: Science & Relevance", front: "List the core steps of scientific inquiry.", back: "Identify the problem &rarr; observe &rarr; collect data &rarr; formulate a hypothesis &rarr; experiment &rarr; formulate a theory or law.", note: "Relies on empirical evidence and testable explanations." },
-      { id: 10, module: "Module 3", section: "Module 3: Science & Relevance", front: "How do a scientific theory and a scientific law differ?", back: "A theory explains why/how phenomena happen; a law describes a consistent, universal pattern or relationship.", note: "A hypothesis is a tentative testable proposal prior to confirmation." },
-      { id: 11, module: "Module 3", section: "Module 3: Science & Relevance", front: "Why is philosophy called the 'mother of disciplines'?", back: "Because many specialized fields (such as natural and social sciences) historically emerged from philosophical inquiry.", note: "Specialized disciplines later developed their own distinct methods." },
-      { id: 12, module: "Module 3", section: "Module 3: Science & Relevance", front: "What did White (1981) and Azenabor (2008) emphasize about philosophy?", back: "White stressed keeping the human person at the center of development; Azenabor rejected claims that philosophy is merely abstract or socially disabling.", note: "Supports social critique, values, and human development." },
-      { id: 13, module: "Module 4", section: "Module 4: Metaphysics", front: "What is the etymology of 'metaphysics'?", back: "From Greek 'meta' (after/beyond) and 'physika' (physics/nature).", note: "Associated with Andronicus of Rhodes and Aristotle's 'first philosophy'." },
-      { id: 14, module: "Module 4", section: "Module 4: Metaphysics", front: "List the four branches of metaphysics in the notes.", back: "Ontology, Cosmology, Philosophical Psychology, and Theology.", note: "Mnemonic: OCPT." },
-      { id: 15, module: "Module 4", section: "Module 4: Metaphysics", front: "What is the difference between a necessary being and a contingent being?", back: "A contingent being depends on something else for its existence; a necessary/pure being is foundational/self-sufficient in metaphysical terms.", note: "Discussed in ontology and theological metaphysics." },
-      { id: 16, module: "Module 4", section: "Module 4: Metaphysics", front: "How did Heraclitus and Parmenides view permanence and change?", back: "Heraclitus held change is constant ('you cannot step into the same river twice'); Parmenides held true being is one and unchanging.", note: "Anaxagoras, Empedocles, and Plato also addressed change and permanence." },
-      { id: 17, module: "Module 4", section: "Module 4: Metaphysics", front: "How did Plato explain change and permanence?", back: "By distinguishing the changing physical world from the unchanging World of Forms (essences/ideas).", note: "Physical objects are imperfect copies of eternal Forms." },
-      { id: 18, module: "Module 4", section: "Module 4: Metaphysics", front: "What are the main positions on the mind–body problem?", back: "Dualism (mind and body as distinct), Physicalism/Materialism (physical/brain basis), Idealism (mind/mental reality primary), and views like Hume/Russell or epiphenomenalism.", note: "Focuses on how mental and physical processes relate." },
-      { id: 19, module: "Module 5", section: "Module 5: Epistemology & Truth", front: "What is epistemology (gnoseology)?", back: "The branch of philosophy concerned with the nature, origin, limits, justification, and certainty of knowledge.", note: "Derived from 'episteme' (knowledge) and 'logos' (study)." },
-      { id: 20, module: "Module 5", section: "Module 5: Epistemology & Truth", front: "What is skepticism, and who is a key early figure?", back: "Doubt or questioning of certainty/knowledge claims; Pyrrho of Elis is a foundational figure in skepticism.", note: "Relativism holds that truth/knowledge depends on perspective." },
-      { id: 21, module: "Module 5", section: "Module 5: Epistemology & Truth", front: "Distinguish empirical, rational, intuitive, and authoritative knowledge.", back: "Empirical = five senses/perception; Rational = reasoning/logic; Intuitive = direct insight/flash; Authoritative = experts/accepted sources.", note: "Also note a priori, a posteriori, and synthetic a priori knowledge." },
-      { id: 22, module: "Module 5", section: "Module 5: Epistemology & Truth", front: "Distinguish a priori and a posteriori knowledge.", back: "A priori knowledge is independent of prior sense experience; a posteriori knowledge depends on experience.", note: "Kant examined synthetic a priori knowledge combining reason and experience." },
-      { id: 23, module: "Module 5", section: "Module 5: Epistemology & Truth", front: "Compare correspondence, coherence, and pragmatic theories of truth.", back: "Correspondence = matches objective facts; Coherence = fits logically within a system of propositions; Pragmatic = works in practice/yields successful results.", note: "Three major theories of truth in epistemology." },
-      { id: 24, module: "Module 6", section: "Module 6: Axiology & Morality", front: "What is axiology and what are its main branches?", back: "The study of value, divided into Ethics (moral conduct/values) and Aesthetics (beauty and taste).", note: "Ethics comes from Greek 'ethos' (character)." },
-      { id: 25, module: "Module 6", section: "Module 6: Axiology & Morality", front: "Give four reasons why people should live a moral life.", back: "Divine command/accountability, rational nature/duty, social cooperation/order, and human happiness/virtue.", note: "Socrates and Plato linked virtue with knowledge and well-being." },
-      { id: 26, module: "Module 6", section: "Module 6: Axiology & Morality", front: "Name five key moral obligations in social morality.", back: "Obligation/sense of duty, justice, honesty, discipline, and tolerance.", note: "Underpin civic trust and moral character." },
-      { id: 27, module: "Module 6", section: "Module 6: Axiology & Morality", front: "What is the distinction between 'mala in se' and 'mala prohibita'?", back: "Mala in se are acts wrong in themselves; mala prohibita are acts wrong because law/statute forbids them.", note: "Helps clarify how law relates to morality." },
-      { id: 28, module: "Module 6", section: "Module 6: Axiology & Morality", front: "What does J. S. Mill state about exercising power over an individual?", back: "Power can rightfully be exercised against a person's will in a civilized community only to prevent harm to others.", note: "Known as the harm principle in relation to law and liberty." }
+      { id: 5, module: "Module 1", section: "Module 1: Concept & Thinkers", front: "How did Jacques Maritain (1930) define philosophy?", back: "As a science which by the natural light of reason studies the first causes or highest principles of all things in the natural order.", note: "Relies on natural reason rather than revealed faith." },
+      { id: 6, module: "Module 1", section: "Module 1: Concept & Thinkers", front: "How do Idealism and Realism differ in their focus on reality?", back: "Idealism emphasizes mind or spirit as primary, whereas Realism emphasizes concrete physical matter.", note: "A central contrast among rival philosophical schools." },
+      { id: 7, module: "Module 1", section: "Module 1: Concept & Thinkers", front: "How did Thomas Aquinas relate philosophy to theology?", back: "Aquinas distinguished natural wisdom (philosophy, grounded in reason) from sacred/revealed wisdom (theology).", note: "Reflects medieval philosophical distinctions." },
+      { id: 8, module: "Module 1", section: "Module 1: Concept & Thinkers", front: "Which social thinkers appear in the GST 212 notes alongside philosophical inquiry?", back: "Auguste Comte, Herbert Spencer, and Emile Durkheim.", note: "Referenced in the study notes' broader intellectual and social context." },
+      { id: 9, module: "Module 2", section: "Module 2: Four Modes", front: "Name the four modes of philosophy.", back: "Observation, Analytic, Speculative, and Prescriptive.", note: "Remembered easily via the OASP acronym." },
+      { id: 10, module: "Module 2", section: "Module 2: Four Modes", front: "What does the Analytic mode do?", back: "Breaks down concepts, statements, and arguments to clarify meaning, consistency, and logical validity.", note: "Applies careful reasoning to terms like freedom, education, or justice." },
+      { id: 11, module: "Module 2", section: "Module 2: Four Modes", front: "What is the Speculative mode of philosophy?", back: "A synoptic, reflective mode that synthesizes information and reasons about reality and possibilities beyond immediate observation.", note: "Looks at the big picture and underlying connections." },
+      { id: 12, module: "Module 2", section: "Module 2: Four Modes", front: "What characterizes the Prescriptive (normative) mode?", back: "Setting standards, criteria, and ideals for right conduct, values, and aesthetic judgment ('what ought to be').", note: "Addresses moral and evaluative norms." },
+      { id: 13, module: "Module 2", section: "Module 2: Four Modes", front: "How does the Observational mode start inquiry?", back: "By beginning with wonder and observing events, behaviour, or phenomena to gather relevant facts and identify problems.", note: "First mode in the OASP sequence." },
+      { id: 14, module: "Module 2", section: "Module 2: Four Modes", front: "Why does GST 212 emphasize 'philosophizing' as an activity?", back: "Because philosophy is practiced through active questioning, conceptual analysis, synoptic reflection, and value evaluation.", note: "Goes beyond passive memorization of definitions." },
+      { id: 15, module: "Module 2", section: "Module 2: Four Modes", front: "Give an example of conceptual analysis in the Analytic mode.", back: "Examining what 'justice', 'freedom', or 'education' means to avoid ambiguity or contradiction in an argument.", note: "Clarifies terms before debating conclusions." },
+      { id: 16, module: "Module 2", section: "Module 2: Four Modes", front: "How does Prescriptive philosophy differ from purely descriptive observation?", back: "Descriptive observation reports what is observed, while prescriptive/normative inquiry proposes standards of what ought to be.", note: "Central to ethics and value theory." },
+      { id: 17, module: "Module 3", section: "Module 3: Science & Relevance", front: "List the core steps of scientific inquiry.", back: "Identify the problem &rarr; observe &rarr; collect data &rarr; formulate a hypothesis &rarr; experiment &rarr; formulate a theory or law.", note: "Relies on empirical evidence and testable explanations." },
+      { id: 18, module: "Module 3", section: "Module 3: Science & Relevance", front: "What is a hypothesis in scientific inquiry?", back: "A tentative, testable explanation or proposed solution guiding observation and experimentation.", note: "Tested through systematic evidence and experiments." },
+      { id: 19, module: "Module 3", section: "Module 3: Science & Relevance", front: "How do a scientific theory and a scientific law differ?", back: "A theory explains why/how phenomena happen; a law describes a consistent, universal pattern or relationship.", note: "Both rely on empirical evidence and verification." },
+      { id: 20, module: "Module 3", section: "Module 3: Science & Relevance", front: "Why is philosophy called the 'mother of disciplines'?", back: "Because many specialized fields (such as natural and social sciences) historically emerged from philosophical inquiry.", note: "Specialized disciplines later developed their own distinct methods." },
+      { id: 21, module: "Module 3", section: "Module 3: Science & Relevance", front: "What does Socrates' dictum 'the unexamined life is not worth living' highlight?", back: "The value of critical self-reflection and questioning unexamined beliefs, motives, and values.", note: "Central to philosophical rationality." },
+      { id: 22, module: "Module 3", section: "Module 3: Science & Relevance", front: "What concern did White (1981) and Azenabor (2008) address regarding philosophy?", back: "White stressed keeping the human person at the center of development; Azenabor rejected claims that philosophy is merely abstract or socially disabling.", note: "Supports social values, critique, and development." },
+      { id: 23, module: "Module 3", section: "Module 3: Science & Relevance", front: "How does philosophy help move human inquiry forward?", back: "By encouraging rational scrutiny over unquestioned dogma or myth and clarifying assumptions across disciplines.", note: "Promotes critical thinking and clear reasoning." },
+      { id: 24, module: "Module 3", section: "Module 3: Science & Relevance", front: "How does philosophy contribute to history and civilization?", back: "By examining the ideas, values, institutions, and worldviews that shape societies and historical eras.", note: "Links reflection with human development and peace." },
+      { id: 25, module: "Module 4", section: "Module 4: Metaphysics", front: "What is the etymology of 'metaphysics'?", back: "From Greek 'meta' (after/beyond) and 'physika' (physics/nature).", note: "Associated with Andronicus of Rhodes and Aristotle's 'first philosophy'." },
+      { id: 26, module: "Module 4", section: "Module 4: Metaphysics", front: "What does the acronym OCPT stand for in the branches of metaphysics?", back: "Ontology, Cosmology, Philosophical Psychology, and Theology.", note: "Examines being, universe, mind/soul, and God/divine reality." },
+      { id: 27, module: "Module 4", section: "Module 4: Metaphysics", front: "What is Ontology in metaphysics?", back: "The study of being and existence (from 'ontos' = being and 'logos' = study), including modes/categories of existence.", note: "Addresses what exists and what existence means." },
+      { id: 28, module: "Module 4", section: "Module 4: Metaphysics", front: "What is Cosmology in metaphysics?", back: "The study of the universe ('cosmos' + 'logos')—its origin, structure, time, space, causality, and order.", note: "One of the four core metaphysical branches." },
+      { id: 29, module: "Module 4", section: "Module 4: Metaphysics", front: "What do Philosophical Psychology and Theology study within metaphysics?", back: "Philosophical psychology studies mind, soul ('psyche'), and consciousness; theology studies God ('theos') and divine reality.", note: "Completes the OCPT four-branch framework." },
+      { id: 30, module: "Module 4", section: "Module 4: Metaphysics", front: "Contrast Heraclitus and Parmenides on permanence and change.", back: "Heraclitus emphasized constant change/flux ('everything flows'); Parmenides argued true being is unchanging and one.", note: "Anaxagoras, Empedocles, and Plato also engaged this problem." },
+      { id: 31, module: "Module 4", section: "Module 4: Metaphysics", front: "How did Plato address change and permanence?", back: "By distinguishing the changing physical/sensible world from the eternal, unchanging World of Forms (essences/ideas).", note: "Physical things are imperfect copies or shadows of Forms." },
+      { id: 32, module: "Module 4", section: "Module 4: Metaphysics", front: "What positions and thinkers are associated with the mind–body problem?", back: "Dualism, materialism/physicalism, idealism, Hume, Russell, James, and epiphenomenalism.", note: "Examines how mental states and bodily/brain processes relate." },
+      { id: 33, module: "Module 4", section: "Module 4: Metaphysics", front: "How did Anaxagoras and Empedocles engage questions of matter and change?", back: "Anaxagoras is noted with seeds and Nous (mind), while Empedocles is noted with the four classical elements (earth, air, fire, water).", note: "Both appear in discussions of physical reality and change." },
+      { id: 34, module: "Module 5", section: "Module 5: Epistemology & Truth", front: "What is epistemology (also called gnoseology)?", back: "The branch of philosophy studying the nature, origin, sources, limits, justification, and certainty of knowledge.", note: "From Greek 'episteme' (knowledge) and 'logos' (study)." },
+      { id: 35, module: "Module 5", section: "Module 5: Epistemology & Truth", front: "What is skepticism, and who is a key early figure?", back: "Doubt or questioning of certainty/knowledge claims; Pyrrho of Elis is a foundational figure in skepticism.", note: "Contrasts with uncritical certainty claims." },
+      { id: 36, module: "Module 5", section: "Module 5: Epistemology & Truth", front: "What does relativism hold in epistemology and inquiry?", back: "That truth or knowledge claims are relative to a perspective, framework, or viewpoint rather than absolute.", note: "Examined alongside skepticism and justification." },
+      { id: 37, module: "Module 5", section: "Module 5: Epistemology & Truth", front: "Distinguish empirical and rational knowledge.", back: "Empirical knowledge comes through the five senses/perception; rational knowledge comes through reason, logic, and inference.", note: "Two foundational sources/types of knowledge in the notes." },
+      { id: 38, module: "Module 5", section: "Module 5: Epistemology & Truth", front: "What are intuitive and authoritative knowledge?", back: "Intuitive knowledge is direct insight/immediate grasp; authoritative knowledge comes from recognized experts or trusted sources.", note: "Both are listed among types of knowledge in the notes." },
+      { id: 39, module: "Module 5", section: "Module 5: Epistemology & Truth", front: "Distinguish a priori (prior) and a posteriori (posterior) knowledge.", back: "A priori/prior knowledge is independent of prior sense experience; a posteriori/posterior knowledge depends on experience.", note: "Also note synthetic a priori knowledge combining reason and experience." },
+      { id: 40, module: "Module 5", section: "Module 5: Epistemology & Truth", front: "What is the Correspondence Theory of Truth?", back: "The view that a statement is true when it matches or corresponds with objective facts in reality.", note: "One of the three core theories of truth." },
+      { id: 41, module: "Module 5", section: "Module 5: Epistemology & Truth", front: "What is the Coherence Theory of Truth?", back: "The view that truth consists in logical consistency and mutual fit within a system of propositions.", note: "Contrasts with correspondence and pragmatic truth." },
+      { id: 42, module: "Module 5", section: "Module 5: Epistemology & Truth", front: "What is the Pragmatic Theory of Truth?", back: "The view that a proposition or idea is true if it works in practice and yields successful, workable consequences.", note: "Third major theory of truth in the notes." },
+      { id: 43, module: "Module 6", section: "Module 6: Axiology & Morality", front: "What is axiology and what are its main branches?", back: "The study of value, divided into Ethics (moral conduct/values) and Aesthetics (beauty and taste).", note: "Ethics derives from Greek 'ethos' (character)." },
+      { id: 44, module: "Module 6", section: "Module 6: Axiology & Morality", front: "What does Aesthetics examine within axiology?", back: "Principles and judgments of beauty, taste, artistic form, and aesthetic appreciation.", note: "Paired with ethics under value theory (axiology)." },
+      { id: 45, module: "Module 6", section: "Module 6: Axiology & Morality", front: "Give four reasons why people should live a moral life.", back: "Divine command/accountability, rational duty, social order/cooperation, and human flourishing/virtue.", note: "Socrates and Plato linked virtue with knowledge and well-being." },
+      { id: 46, module: "Module 6", section: "Module 6: Axiology & Morality", front: "Name five key moral obligations in social morality.", back: "Obligation/sense of duty, justice, honesty, discipline, and tolerance.", note: "Essential for peaceful social life and moral character." },
+      { id: 47, module: "Module 6", section: "Module 6: Axiology & Morality", front: "What do honesty and discipline contribute to moral life?", back: "Honesty upholds truthfulness and integrity against deceit/corruption; discipline exercises self-control guided by reason.", note: "Core virtues in social morality." },
+      { id: 48, module: "Module 6", section: "Module 6: Axiology & Morality", front: "What is the difference between 'mala in se' and 'mala prohibita'?", back: "Mala in se are acts wrong in themselves; mala prohibita are acts wrong because statute/law prohibits them.", note: "Clarifies the relationship between law and morality." },
+      { id: 49, module: "Module 6", section: "Module 6: Axiology & Morality", front: "How do norms and education relate to ethics and morality?", back: "Norms express expected/actual social standards, while education shapes character, reasoning, and moral awareness alongside law.", note: "Interconnected guides to human conduct in society." },
+      { id: 50, module: "Module 6", section: "Module 6: Axiology & Morality", front: "What is J. S. Mill's harm principle regarding liberty and authority?", back: "Power can rightfully be exercised against a person's will in a civilized community only to prevent harm to others.", note: "Key benchmark on law, liberty, and social control." }
     ];
 
     const QUESTION_BANK = [
@@ -1228,58 +1243,90 @@
       { id: 5, module: "Module 1", section: "Schools & Thinkers", question: "Which pair of thinkers is cited in the notes as advocating change/revolution rather than merely preserving the status quo?", options: ["Karl Marx and John Locke", "Pyrrho and Empedocles", "Cardozo and Mill", "Ladd and Aquinas"], answer: 0, explanation: "The notes highlight Karl Marx and John Locke in connection with change/revolution, contrasting with status-quo thinkers like Hobbes and Hegel." },
       { id: 6, module: "Module 1", section: "Definitions of Philosophy", question: "Bodunrin (1981) and Nwala (1981) both emphasize which aspect of philosophy?", options: ["Critical examination, questioning/skepticism, and rational scrutiny of beliefs or received ideals", "Blind acceptance of unexamined authority", "Avoiding questions about meaning or language", "Replacing all empirical sciences with myth"], answer: 0, explanation: "Bodunrin describes negative appraisal of received ideals and clarification of thought/language, while Nwala stresses criticism, skepticism, and rational grounds." },
       { id: 7, module: "Module 1", section: "Definitions of Philosophy", question: "Jacques Maritain (1930) defined philosophy as a science that, by the natural light of reason, studies:", options: ["The first causes or highest principles of all things in the natural order", "Only legal statutes and court verdicts", "Only weather patterns and tides", "Only poetic meter and rhyme"], answer: 0, explanation: "Maritain's definition focuses on studying first causes or highest principles of things in the natural order through natural reason." },
-      { id: 8, module: "Module 2", section: "Modes of Philosophy", question: "How many main modes of philosophy are highlighted in the notes?", options: ["Four (Observation, Analytic, Speculative, Prescriptive)", "Two (Observation and Experimentation)", "Six (Ontology, Cosmology, Ethics, Logic, Rhetoric, Law)", "Three (Past, Present, Future)"], answer: 0, explanation: "The four modes of philosophy are Observation, Analytic, Speculative, and Prescriptive." },
-      { id: 9, module: "Module 2", section: "Modes of Philosophy", question: "Which mode of philosophy focuses on clarifying meanings of terms and testing arguments for logical consistency?", options: ["Analytic mode", "Speculative mode", "Prescriptive mode", "Observational mode"], answer: 0, explanation: "The analytic mode examines concepts, words, and arguments carefully to clarify meaning and logical validity." },
-      { id: 10, module: "Module 2", section: "Modes of Philosophy", question: "A philosopher asks whether a policy is fair and what standards ought to guide human conduct. Which mode is primarily involved?", options: ["Prescriptive (normative) mode", "Observational mode", "Analytic mode", "Experimental mode"], answer: 0, explanation: "The prescriptive or normative mode deals with standards, values, and what ought to be done or judged worthwhile." },
-      { id: 11, module: "Module 2", section: "Modes of Philosophy", question: "What is the role of the Speculative mode in philosophical inquiry?", back: undefined, options: ["Synthesizing information and reflecting broadly on reality, existence, and possibilities", "Measuring chemicals in a test tube", "Memorizing dictionary entries without reasoning", "Issuing court sentences"], answer: 0, explanation: "The speculative mode takes a synoptic, reflective view to reason about broader reality and possibilities." },
-      { id: 12, module: "Module 2", section: "Modes of Philosophy", question: "Why does the course note emphasize 'philosophizing' rather than passive memorization alone?", options: ["Because philosophy is an active, critical practice of questioning, analyzing, and reasoning", "Because philosophers never read or write", "Because questions are forbidden in philosophy", "Because answers never require argument"], answer: 0, explanation: "Philosophy is activity-based and practical—students learn to philosophize through active questioning, analysis, and reflection." },
-      { id: 13, module: "Module 2", section: "Modes of Philosophy", question: "Which mode begins philosophical inquiry by noticing events, objects, or situations in experience?", options: ["Observational mode", "Prescriptive mode", "Analytic mode", "Deductive mode"], answer: 0, explanation: "Inquiry starts with wonder and observing phenomena or events to gather relevant information." },
-      { id: 14, module: "Module 3", section: "Scientific Inquiry", question: "What is a hypothesis in scientific inquiry?", options: ["A tentative, testable explanation or proposed solution to a problem", "An unchangeable religious command", "A random guess never tested against evidence", "The final grade of an experiment"], answer: 0, explanation: "A hypothesis is a tentative statement or testable explanation proposed to guide investigation and experimentation." },
-      { id: 15, module: "Module 3", section: "Scientific Inquiry", question: "Which statement accurately distinguishes a scientific theory from a scientific law?", options: ["A theory explains how/why a phenomenon occurs, whereas a law states a consistent pattern or relationship", "A theory is always false while a law is always a guess", "A law cannot be observed while a theory has no explanation", "There is no difference between them in science"], answer: 0, explanation: "Scientific theories provide explanatory frameworks, while scientific laws express consistent empirical regularities or relationships." },
-      { id: 16, module: "Module 3", section: "Scientific Inquiry", question: "What is the proper sequence of steps in scientific inquiry?", options: ["Identify problem &rarr; observe/collect data &rarr; formulate hypothesis &rarr; experiment &rarr; formulate theory/law", "Formulate law &rarr; guess &rarr; ignore data &rarr; end inquiry", "Experiment first &rarr; never observe &rarr; avoid hypotheses", "Collect data after writing the final law without testing"], answer: 0, explanation: "Scientific inquiry moves systematically from identifying a problem and gathering data to forming a testable hypothesis, experimenting, and formulating theories/laws." },
-      { id: 17, module: "Module 3", section: "Functions & Relevance", question: "Socrates' statement that 'the unexamined life is not worth living' highlights which function of philosophy?", options: ["Critically examining one's beliefs, motives, and values rather than living unreflectively", "Avoiding all questions about how one lives", "Treating all rumors as absolute truth", "Eliminating human reason"], answer: 0, explanation: "Socrates' dictum underscores the value of critical self-examination and questioning unexamined assumptions." },
-      { id: 18, module: "Module 3", section: "Functions & Relevance", question: "Why is philosophy often described as the 'mother of disciplines'?", options: ["Many academic disciplines historically grew out of philosophical inquiry", "Philosophy writes the laws for every university department today", "No other subject uses logic or evidence", "Only philosophy existed in modern laboratories"], answer: 0, explanation: "Historically, many branches of knowledge and science emerged from broad philosophical inquiry before specializing." },
-      { id: 19, module: "Module 3", section: "Societal Contributions", question: "What point do White (1981) and Azenabor (2008) support regarding philosophy and society?", options: ["Philosophy helps keep humanity/values in view and counters the view that it is merely abstract or socially disabling", "Philosophy has no connection to human life or social issues", "Society should ignore values and human welfare", "Critical thinking harms social development"], answer: 0, explanation: "White reminds policymakers of the human person as society's greatest asset, and Azenabor challenges claims that philosophy is merely abstract or socially disabling." },
-      { id: 20, module: "Module 3", section: "Societal Contributions", question: "How does philosophy contribute to understanding history and civilization?", options: ["By helping examine how ideas, institutions, values, and cultures developed over time", "By erasing all historical records", "By treating every era as identical with no ideas", "By ignoring human achievements"], answer: 0, explanation: "Studying philosophy illuminates the ideas and values that shaped civilizations and historical movements." },
-      { id: 21, module: "Module 4", section: "Metaphysics", question: "The term 'metaphysics' comes from Greek words meaning:", options: ["After or beyond physics/nature", "Before or inside chemistry", "Only mathematics and geometry", "History of ancient kings"], answer: 0, explanation: "Metaphysics derives from 'meta' (after/beyond) and 'physika' (physics/nature)." },
-      { id: 22, module: "Module 4", section: "Branches of Metaphysics", question: "Which branch of metaphysics specifically studies being and what it means to exist?", options: ["Ontology", "Cosmology", "Theology", "Aesthetics"], answer: 0, explanation: "Ontology (from 'ontos', being, and 'logos', study) examines being, existence, and categories of what exists." },
-      { id: 23, module: "Module 4", section: "Branches of Metaphysics", question: "Cosmology as a branch of metaphysics is primarily concerned with:", options: ["The origin, nature, structure, and order of the universe", "Painting portraits and sculptures", "Grammar rules in sentences", "Calculating bank interest"], answer: 0, explanation: "Cosmology (from 'cosmos', universe) studies the universe, its origin, structure, and fundamental order." },
-      { id: 24, module: "Module 4", section: "Branches of Metaphysics", question: "Philosophical psychology and theology within metaphysics focus respectively on:", options: ["Mind, soul, and consciousness; and God or divine reality", "Tectonic plates; and botanical seeds", "Accounting ledgers; and traffic laws", "Cooking recipes; and weather forecasts"], answer: 0, explanation: "Philosophical psychology examines mind, soul, and consciousness, while theology examines God and divine reality." },
-      { id: 25, module: "Module 4", section: "Permanence & Change", question: "On the problem of change and permanence, Heraclitus and Parmenides represent contrasting emphases:", options: ["Heraclitus emphasized constant change ('everything flows'); Parmenides emphasized unchanging being", "Heraclitus denied all change while Parmenides claimed everything changes every second", "Both claimed nothing exists at all", "Neither discussed change or permanence"], answer: 0, explanation: "Heraclitus is famous for emphasizing continuous change, whereas Parmenides argued true being is one and unchanging." },
-      { id: 26, module: "Module 4", section: "Permanence & Change", question: "How did Plato address the tension between change and permanence?", options: ["By distinguishing the changing physical world from the eternal, unchanging World of Forms", "By claiming physical objects never age or decay", "By saying ideas do not exist at all", "By equating all physical things with numbers"], answer: 0, explanation: "Plato contrasted the changing sensible world with the unchanging World of Forms (essences/ideas)." },
-      { id: 27, module: "Module 4", section: "Permanence & Change", question: "Which thinkers are noted in the notes for engaging elements/seeds or reconciling change and permanence?", options: ["Anaxagoras, Empedocles, and Plato", "Newton, Faraday, and Mendel", "Locke, Mill, and Rawls", "Freud, Skinner, and Pavlov"], answer: 0, explanation: "The notes discuss Anaxagoras (seeds and Nous), Empedocles (four elements), and Plato (Forms) in relation to change and permanence." },
-      { id: 28, module: "Module 4", section: "Mind–Body Problem", question: "The mind–body interaction problem asks:", options: ["How mental states (like thoughts, intentions, or feelings) relate to or interact with physical bodily processes", "How to build a taller bridge", "Which continent is largest", "How many days are in February"], answer: 0, explanation: "The mind–body problem investigates how mental experiences and physical/bodily processes are related or interact." },
-      { id: 29, module: "Module 5", section: "Epistemology", question: "Epistemology (also called gnoseology) is the branch of philosophy that studies:", options: ["The nature, origin, limits, justification, and certainty of knowledge", "Only musical harmony", "Soil erosion in farming", "Architectural blueprints"], answer: 0, explanation: "Epistemology examines what knowledge is, how it is acquired/justified, its limits, and certainty." },
-      { id: 30, module: "Module 5", section: "Skepticism & Relativism", question: "Skepticism in epistemology is primarily associated with:", options: ["Questioning or doubting certainty and claims to knowledge (e.g., Pyrrho of Elis)", "Accepting every claim without evidence", "Refusing to ask any questions", "Assuming all opinions are identical"], answer: 0, explanation: "Skepticism challenges uncritical claims to certainty and knowledge, with Pyrrho of Elis as a key early figure." },
-      { id: 31, module: "Module 5", section: "Types of Knowledge", question: "Knowledge gained directly through the five senses is called:", options: ["Empirical knowledge", "Intuitive knowledge", "Authoritative knowledge", "A priori knowledge"], answer: 0, explanation: "Empirical knowledge is acquired through sense experience and perception." },
-      { id: 32, module: "Module 5", section: "Types of Knowledge", question: "Knowledge gained by reasoning and logical inference rather than direct sensory perception alone is:", options: ["Rational knowledge", "A posteriori sensory perception", "Blind guessing", "Physical touch"], answer: 0, explanation: "Rational knowledge relies on reason, deduction/inference, and logical connection." },
-      { id: 33, module: "Module 5", section: "Types of Knowledge", question: "Which pair correctly contrasts 'a priori' and 'a posteriori' knowledge?", options: ["A priori is independent of prior experience; a posteriori depends on experience", "A priori requires lab experiments; a posteriori is purely innate", "Both mean false belief", "Neither is discussed in epistemology"], answer: 0, explanation: "A priori knowledge is independent of prior sense experience, whereas a posteriori knowledge relies on experience." },
-      { id: 34, module: "Module 5", section: "Theories of Truth", question: "According to the Correspondence Theory of Truth, a statement is true if:", options: ["It corresponds with objective facts or how reality actually is", "It is repeated loudly by many people", "It sounds poetic regardless of facts", "It contradicts all evidence"], answer: 0, explanation: "Correspondence theory holds that truth consists in agreement or correspondence between a proposition/statement and objective reality/facts." },
-      { id: 35, module: "Module 5", section: "Theories of Truth", question: "Coherence theory and pragmatic theory of truth emphasize, respectively:", options: ["Logical consistency within a system of propositions; and practical workability/successful results", "Personal wealth; and physical height", "Randomness; and silence", "Ignorance; and superstition"], answer: 0, explanation: "Coherence theory stresses internal consistency within a set of propositions, while pragmatic theory focuses on practical workability and outcomes." },
-      { id: 36, module: "Module 6", section: "Axiology", question: "Axiology is the study of value, encompassing:", options: ["Ethics (moral conduct/values) and aesthetics (beauty and taste)", "Only astronomy and tides", "Only computer hardware", "Only geological strata"], answer: 0, explanation: "Axiology deals with values, especially ethics (right/good conduct) and aesthetics (beauty/appreciation)." },
-      { id: 37, module: "Module 6", section: "Ethics & Moral Life", question: "Ethics (moral philosophy) is concerned with:", options: ["Standards of right and wrong, moral duties, character, and good conduct", "Only how fast a car moves", "Only chemical formulas", "Only map coordinates"], answer: 0, explanation: "Ethics examines moral principles, right and wrong conduct, virtues, and standards of behavior." },
-      { id: 38, module: "Module 6", section: "Social Morality", question: "Which set lists core moral obligations emphasized in the notes on social morality?", options: ["Obligation/duty, justice, honesty, discipline, and tolerance", "Greed, deceit, cruelty, and recklessness", "Apathy, dishonesty, bias, and hostility", "Indifference, secrecy, favoritism, and neglect"], answer: 0, explanation: "The notes highlight obligation/sense of duty, justice, honesty, discipline, and tolerance as key pillars of social morality." },
-      { id: 39, module: "Module 6", section: "Social Morality", question: "Justice in social morality requires:", options: ["Fairness, impartiality, and giving people their due without unjust discrimination", "Favoring friends regardless of merit", "Punishing innocent people", "Ignoring fairness in disputes"], answer: 0, explanation: "Justice centers on fairness, equity, and impartial treatment under moral and legal standards." },
-      { id: 40, module: "Module 6", section: "Social Morality", question: "Tolerance in moral and social life means:", options: ["Respecting differences in views or backgrounds while upholding basic moral standards against harm", "Approving every harmful act", "Silencing everyone who disagrees", "Abandoning all principles"], answer: 0, explanation: "Tolerance involves reasonable openness and respect for difference without endorsing harm or wrongdoing." },
-      { id: 41, module: "Module 6", section: "Norms, Law & Liberty", question: "In legal and moral discussions, 'mala in se' differs from 'mala prohibita' because mala in se refers to acts that are:", options: ["Wrong in themselves, whereas mala prohibita are wrong because law prohibits them", "Always legal in every country", "Purely accidental events", "Unrelated to human conduct"], answer: 0, explanation: "Mala in se denotes actions inherently wrongful, whereas mala prohibita denotes actions prohibited by statute or regulation." },
-      { id: 42, module: "Module 6", section: "Norms, Law & Liberty", question: "J. S. Mill's harm principle holds that authority over an individual's liberty is justified to:", options: ["Prevent harm to others", "Satisfy curiosity", "Enforce arbitrary whims", "Silence all debate"], answer: 0, explanation: "Mill's harm principle states that the only justification for coercing an individual against their will is to prevent harm to others." }
+      { id: 8, module: "Module 1", section: "Definitions of Philosophy", question: "Omoregbe (1990) characterizes philosophy primarily as:", options: ["A rational search for answers to questions arising from reflecting on human experience and ultimate reality", "A collection of unverified rumors", "An activity restricted to memorizing dates", "A rejection of human reason"], answer: 0, explanation: "Omoregbe emphasizes rational reflection on human experience and the ultimate meaning of reality and life." },
+      { id: 9, module: "Module 1", section: "Thinkers & Context", question: "How did Thomas Aquinas distinguish philosophy from sacred theology?", options: ["Philosophy relies on natural reason/wisdom, whereas sacred theology relies on divine revelation", "Philosophy relies on revelation while theology uses only laboratory tests", "Aquinas claimed philosophy and theology are identical in method", "Aquinas rejected natural reason completely"], answer: 0, explanation: "Aquinas distinguishes natural wisdom gained through reason (philosophy) from revealed wisdom in sacred theology." },
+      { id: 10, module: "Module 1", section: "Thinkers & Context", question: "Which set of thinkers appears in the GST 212 study notes in relation to social inquiry and society?", options: ["Auguste Comte, Herbert Spencer, and Emile Durkheim", "Archimedes, Kepler, and Boyle", "Chomsky, Skinner, and Pavlov", "Machiavelli, Montesquieu, and Rousseau"], answer: 0, explanation: "The notes reference Auguste Comte, Herbert Spencer, and Emile Durkheim alongside philosophical perspectives on society." },
+      { id: 11, module: "Module 1", section: "Definitions of Philosophy", question: "Which thinkers are noted for viewing philosophy in terms of reflective attitude/whole view, disciplined habit of mind, or clarifying beliefs?", options: ["Titus, James, and O'Connor", "Heraclitus, Parmenides, and Pyrrho", "Mill, Cardozo, and Ladd", "Anaxagoras, Empedocles, and Comte"], answer: 0, explanation: "Titus, James, and O'Connor each highlight reflective inquiry, disciplined explanation of experience, or critical clarification of beliefs." },
+      { id: 12, module: "Module 1", section: "Etymology & Concept", question: "Why can historical antecedents (such as pre- versus post-independence contexts) influence definitions of philosophy?", options: ["Changing social and historical concerns shape which problems and questions thinkers prioritize", "History never affects human ideas", "Every historical period faces identical political issues", "Definitions of words never evolve"], answer: 0, explanation: "Historical antecedents shape the concerns and contexts within which philosophers articulate their views." },
+      { id: 13, module: "Module 2", section: "Modes of Philosophy", question: "How many main modes of philosophy are highlighted in the notes?", options: ["Four (Observation, Analytic, Speculative, Prescriptive)", "Two (Observation and Experimentation)", "Six (Ontology, Cosmology, Ethics, Logic, Rhetoric, Law)", "Three (Past, Present, Future)"], answer: 0, explanation: "The four modes of philosophy are Observation, Analytic, Speculative, and Prescriptive." },
+      { id: 14, module: "Module 2", section: "Modes of Philosophy", question: "Which mode of philosophy focuses on clarifying meanings of terms and testing arguments for logical consistency?", options: ["Analytic mode", "Speculative mode", "Prescriptive mode", "Observational mode"], answer: 0, explanation: "The analytic mode examines concepts, words, and arguments carefully to clarify meaning and logical validity." },
+      { id: 15, module: "Module 2", section: "Modes of Philosophy", question: "A philosopher asks whether a policy is fair and what standards ought to guide human conduct. Which mode is primarily involved?", options: ["Prescriptive (normative) mode", "Observational mode", "Analytic mode", "Experimental mode"], answer: 0, explanation: "The prescriptive or normative mode deals with standards, values, and what ought to be done or judged worthwhile." },
+      { id: 16, module: "Module 2", section: "Modes of Philosophy", question: "What is the role of the Speculative mode in philosophical inquiry?", options: ["Synthesizing information and reflecting broadly on reality, existence, and possibilities", "Measuring chemicals in a test tube", "Memorizing dictionary entries without reasoning", "Issuing court sentences"], answer: 0, explanation: "The speculative mode takes a synoptic, reflective view to reason about broader reality and possibilities." },
+      { id: 17, module: "Module 2", section: "Modes of Philosophy", question: "Why does the course note emphasize 'philosophizing' rather than passive memorization alone?", options: ["Because philosophy is an active, critical practice of questioning, analyzing, and reasoning", "Because philosophers never read or write", "Because questions are forbidden in philosophy", "Because answers never require argument"], answer: 0, explanation: "Philosophy is activity-based and practical—students learn to philosophize through active questioning, analysis, and reflection." },
+      { id: 18, module: "Module 2", section: "Modes of Philosophy", question: "Which mode begins philosophical inquiry by noticing events, objects, or situations in experience?", options: ["Observational mode", "Prescriptive mode", "Analytic mode", "Deductive mode"], answer: 0, explanation: "Inquiry starts with wonder and observing phenomena or events to gather relevant information." },
+      { id: 19, module: "Module 2", section: "Modes of Philosophy", question: "Analyzing what 'freedom' or 'education' means in a debate belongs mainly to the:", options: ["Analytic mode", "Prescriptive mode", "Observational mode", "Speculative mode"], answer: 0, explanation: "Conceptual and linguistic clarification of terms and arguments is the hallmark of the analytic mode." },
+      { id: 20, module: "Module 2", section: "Modes of Philosophy", question: "Formulating criteria for beauty, taste, or moral conduct is closely tied to the:", options: ["Prescriptive (normative) mode", "Observational mode", "Analytic mode", "Empirical mode"], answer: 0, explanation: "Prescriptive/normative inquiry sets standards and criteria for value judgments, conduct, and aesthetics." },
+      { id: 21, module: "Module 2", section: "Modes of Philosophy", question: "Taking a broad, synoptic view that connects ideas about existence and reality characterizes the:", options: ["Speculative mode", "Observational mode", "Analytic mode", "Prescriptive mode"], answer: 0, explanation: "The speculative mode synthesizes insights and reflects broadly on reality and questions beyond immediate observation." },
+      { id: 22, module: "Module 2", section: "Modes of Philosophy", question: "Which acronym summarizes the four modes of philosophy in GST 212?", options: ["OASP (Observation, Analytic, Speculative, Prescriptive)", "OCPT (Ontology, Cosmology, Psychology, Theology)", "STEM (Science, Technology, Engineering, Math)", "Socratic Method Only"], answer: 0, explanation: "OASP stands for Observation, Analytic, Speculative, and Prescriptive." },
+      { id: 23, module: "Module 3", section: "Scientific Inquiry", question: "What is a hypothesis in scientific inquiry?", options: ["A tentative, testable explanation or proposed solution to a problem", "An unchangeable religious command", "A random guess never tested against evidence", "The final grade of an experiment"], answer: 0, explanation: "A hypothesis is a tentative statement or testable explanation proposed to guide investigation and experimentation." },
+      { id: 24, module: "Module 3", section: "Scientific Inquiry", question: "Which statement accurately distinguishes a scientific theory from a scientific law?", options: ["A theory explains how/why a phenomenon occurs, whereas a law states a consistent pattern or relationship", "A theory is always false while a law is always a guess", "A law cannot be observed while a theory has no explanation", "There is no difference between them in science"], answer: 0, explanation: "Scientific theories provide explanatory frameworks, while scientific laws express consistent empirical regularities or relationships." },
+      { id: 25, module: "Module 3", section: "Scientific Inquiry", question: "What is the proper sequence of steps in scientific inquiry?", options: ["Identify problem &rarr; observe/collect data &rarr; formulate hypothesis &rarr; experiment &rarr; formulate theory/law", "Formulate law &rarr; guess &rarr; ignore data &rarr; end inquiry", "Experiment first &rarr; never observe &rarr; avoid hypotheses", "Collect data after writing the final law without testing"], answer: 0, explanation: "Scientific inquiry moves systematically from identifying a problem and gathering data to forming a testable hypothesis, experimenting, and formulating theories/laws." },
+      { id: 26, module: "Module 3", section: "Functions & Relevance", question: "Socrates' statement that 'the unexamined life is not worth living' highlights which function of philosophy?", options: ["Critically examining one's beliefs, motives, and values rather than living unreflectively", "Avoiding all questions about how one lives", "Treating all rumors as absolute truth", "Eliminating human reason"], answer: 0, explanation: "Socrates' dictum underscores the value of critical self-examination and questioning unexamined assumptions." },
+      { id: 27, module: "Module 3", section: "Functions & Relevance", question: "Why is philosophy often described as the 'mother of disciplines'?", options: ["Many academic disciplines historically grew out of philosophical inquiry", "Philosophy writes the laws for every university department today", "No other subject uses logic or evidence", "Only philosophy existed in modern laboratories"], answer: 0, explanation: "Historically, many branches of knowledge and science emerged from broad philosophical inquiry before specializing." },
+      { id: 28, module: "Module 3", section: "Societal Contributions", question: "What point do White (1981) and Azenabor (2008) support regarding philosophy and society?", options: ["Philosophy helps keep humanity/values in view and counters the view that it is merely abstract or socially disabling", "Philosophy has no connection to human life or social issues", "Society should ignore values and human welfare", "Critical thinking harms social development"], answer: 0, explanation: "White reminds policymakers of the human person as society's greatest asset, and Azenabor challenges claims that philosophy is merely abstract or socially disabling." },
+      { id: 29, module: "Module 3", section: "Societal Contributions", question: "How does philosophy contribute to understanding history and civilization?", options: ["By helping examine how ideas, institutions, values, and cultures developed over time", "By erasing all historical records", "By treating every era as identical with no ideas", "By ignoring human achievements"], answer: 0, explanation: "Studying philosophy illuminates the ideas and values that shaped civilizations and historical movements." },
+      { id: 30, module: "Module 3", section: "Scientific Inquiry", question: "In scientific inquiry, what directly follows formulating a testable hypothesis?", options: ["Experimentation / testing to gather evidence for or against the hypothesis", "Declaring absolute certainty without testing", "Ignoring experimental results", "Abandoning observation"], answer: 0, explanation: "Hypotheses are tested through experimentation and systematic observation/data evaluation." },
+      { id: 31, module: "Module 3", section: "Functions & Relevance", question: "How does philosophy help shift inquiry away from unexamined dogma?", options: ["By encouraging rational scrutiny, questioning assumptions, and demanding reasons for beliefs", "By forbidding questions on tradition", "By accepting every claim on faith alone", "By avoiding logical analysis"], answer: 0, explanation: "Philosophy promotes critical, reasoned inquiry rather than uncritical acceptance of dogma." },
+      { id: 32, module: "Module 3", section: "Societal Contributions", question: "Which of the following is a societal role of philosophy highlighted in the notes?", options: ["Shaping values, critical reflection on social issues, and supporting human development and peace", "Eliminating ethics from public life", "Discouraging reasoned dialogue", "Treating people merely as instruments"], answer: 0, explanation: "Philosophy fosters value awareness, critical reflection, human-centered development, and constructive dialogue." },
+      { id: 33, module: "Module 3", section: "Scientific Inquiry", question: "Data collection and observation in scientific inquiry serve to:", options: ["Provide empirical evidence about the problem being investigated", "Replace all reasoning with guesswork", "Make hypotheses untestable", "Prevent laws or theories from being formed"], answer: 0, explanation: "Observation and data collection ground scientific inquiry in empirical evidence." },
+      { id: 34, module: "Module 4", section: "Metaphysics", question: "The term 'metaphysics' comes from Greek words meaning:", options: ["After or beyond physics/nature", "Before or inside chemistry", "Only mathematics and geometry", "History of ancient kings"], answer: 0, explanation: "Metaphysics derives from 'meta' (after/beyond) and 'physika' (physics/nature)." },
+      { id: 35, module: "Module 4", section: "Metaphysics", question: "Aristotle referred to metaphysics as 'first philosophy', and the title 'metaphysics' is associated with:", options: ["Andronicus of Rhodes", "J. S. Mill", "Emile Durkheim", "Pyrrho of Elis"], answer: 0, explanation: "The notes associate 'metaphysics' with Andronicus of Rhodes and Aristotle's characterization as 'first philosophy'." },
+      { id: 36, module: "Module 4", section: "Branches of Metaphysics", question: "Which branch of metaphysics specifically studies being and what it means to exist?", options: ["Ontology", "Cosmology", "Theology", "Aesthetics"], answer: 0, explanation: "Ontology (from 'ontos', being, and 'logos', study) examines being, existence, and categories of what exists." },
+      { id: 37, module: "Module 4", section: "Branches of Metaphysics", question: "Cosmology as a branch of metaphysics is primarily concerned with:", options: ["The origin, nature, structure, and order of the universe", "Painting portraits and sculptures", "Grammar rules in sentences", "Calculating bank interest"], answer: 0, explanation: "Cosmology (from 'cosmos', universe) studies the universe, its origin, structure, and fundamental order." },
+      { id: 38, module: "Module 4", section: "Branches of Metaphysics", question: "Philosophical psychology and theology within metaphysics focus respectively on:", options: ["Mind, soul, and consciousness; and God or divine reality", "Tectonic plates; and botanical seeds", "Accounting ledgers; and traffic laws", "Cooking recipes; and weather forecasts"], answer: 0, explanation: "Philosophical psychology examines mind, soul, and consciousness, while theology examines God and divine reality." },
+      { id: 39, module: "Module 4", section: "Permanence & Change", question: "On the problem of change and permanence, Heraclitus and Parmenides represent contrasting emphases:", options: ["Heraclitus emphasized constant change ('everything flows'); Parmenides emphasized unchanging being", "Heraclitus denied all change while Parmenides claimed everything changes every second", "Both claimed nothing exists at all", "Neither discussed change or permanence"], answer: 0, explanation: "Heraclitus is famous for emphasizing continuous change, whereas Parmenides argued true being is one and unchanging." },
+      { id: 40, module: "Module 4", section: "Permanence & Change", question: "How did Plato address the tension between change and permanence?", options: ["By distinguishing the changing physical world from the eternal, unchanging World of Forms", "By claiming physical objects never age or decay", "By saying ideas do not exist at all", "By equating all physical things with numbers"], answer: 0, explanation: "Plato contrasted the changing sensible world with the unchanging World of Forms (essences/ideas)." },
+      { id: 41, module: "Module 4", section: "Permanence & Change", question: "Which thinkers are noted in the notes for engaging elements/seeds or reconciling change and permanence?", options: ["Anaxagoras, Empedocles, and Plato", "Newton, Faraday, and Mendel", "Locke, Mill, and Rawls", "Freud, Skinner, and Pavlov"], answer: 0, explanation: "The notes discuss Anaxagoras (seeds and Nous), Empedocles (four elements), and Plato (Forms) in relation to change and permanence." },
+      { id: 42, module: "Module 4", section: "Mind–Body Problem", question: "The mind–body interaction problem asks:", options: ["How mental states (like thoughts, intentions, or feelings) relate to or interact with physical bodily processes", "How to build a taller bridge", "Which continent is largest", "How many days are in February"], answer: 0, explanation: "The mind–body problem investigates how mental experiences and physical/bodily processes are related or interact." },
+      { id: 43, module: "Module 4", section: "Mind–Body Problem", question: "Which set includes views and thinkers discussed in connection with the mind–body problem?", options: ["Dualism, materialism/physicalism, idealism, Hume, Russell, James, and epiphenomenalism", "Correspondence, coherence, and pragmatic theories", "Mala in se and mala prohibita", "Observation, analytic, and prescriptive modes"], answer: 0, explanation: "The notes mention dualism, materialism/physicalism, idealism, Hume, Russell, James, and epiphenomenalism in mind–body discussions." },
+      { id: 44, module: "Module 4", section: "Branches of Metaphysics", question: "Which acronym represents the four branches of metaphysics in the notes?", options: ["OCPT (Ontology, Cosmology, Philosophical Psychology, Theology)", "OASP (Observation, Analytic, Speculative, Prescriptive)", "A PRIORI", "SOPHIA"], answer: 0, explanation: "OCPT stands for Ontology, Cosmology, Philosophical Psychology, and Theology." },
+      { id: 45, module: "Module 4", section: "Problem of Being", question: "In ontological discussions of being, a 'contingent' being differs from a 'necessary' being because a contingent being:", options: ["Depends on something else for its existence rather than existing necessarily in itself", "Never changes or comes into existence", "Is always a physical rock", "Cannot be conceived"], answer: 0, explanation: "Contingent existence is dependent/conditional, whereas necessary/pure being is self-sufficient in metaphysical terms." },
+      { id: 46, module: "Module 4", section: "Permanence & Change", question: "Empedocles is associated in the notes with which four classical elements?", options: ["Earth, air, fire, and water", "Gold, silver, iron, and copper", "Hydrogen, oxygen, nitrogen, and carbon", "Light, sound, heat, and magnetism"], answer: 0, explanation: "Empedocles is noted for the four elements—earth, air, fire, and water—in relation to cosmic mixture and change." },
+      { id: 47, module: "Module 5", section: "Epistemology", question: "Epistemology (also called gnoseology) is the branch of philosophy that studies:", options: ["The nature, origin, limits, justification, and certainty of knowledge", "Only musical harmony", "Soil erosion in farming", "Architectural blueprints"], answer: 0, explanation: "Epistemology examines what knowledge is, how it is acquired/justified, its limits, and certainty." },
+      { id: 48, module: "Module 5", section: "Skepticism & Relativism", question: "Skepticism in epistemology is primarily associated with:", options: ["Questioning or doubting certainty and claims to knowledge (e.g., Pyrrho of Elis)", "Accepting every claim without evidence", "Refusing to ask any questions", "Assuming all opinions are identical"], answer: 0, explanation: "Skepticism challenges uncritical claims to certainty and knowledge, with Pyrrho of Elis as a key early figure." },
+      { id: 49, module: "Module 5", section: "Types of Knowledge", question: "Knowledge gained directly through the five senses is called:", options: ["Empirical knowledge", "Intuitive knowledge", "Authoritative knowledge", "A priori knowledge"], answer: 0, explanation: "Empirical knowledge is acquired through sense experience and perception." },
+      { id: 50, module: "Module 5", section: "Types of Knowledge", question: "Knowledge gained by reasoning and logical inference rather than direct sensory perception alone is:", options: ["Rational knowledge", "A posteriori sensory perception", "Blind guessing", "Physical touch"], answer: 0, explanation: "Rational knowledge relies on reason, deduction/inference, and logical connection." },
+      { id: 51, module: "Module 5", section: "Types of Knowledge", question: "Which pair correctly contrasts 'a priori' (prior) and 'a posteriori' (posterior) knowledge?", options: ["A priori is independent of prior experience; a posteriori depends on experience", "A priori requires lab experiments; a posteriori is purely innate", "Both mean false belief", "Neither is discussed in epistemology"], answer: 0, explanation: "A priori/prior knowledge is independent of prior sense experience, whereas a posteriori/posterior knowledge relies on experience." },
+      { id: 52, module: "Module 5", section: "Theories of Truth", question: "According to the Correspondence Theory of Truth, a statement is true if:", options: ["It corresponds with objective facts or how reality actually is", "It is repeated loudly by many people", "It sounds poetic regardless of facts", "It contradicts all evidence"], answer: 0, explanation: "Correspondence theory holds that truth consists in agreement or correspondence between a proposition/statement and objective reality/facts." },
+      { id: 53, module: "Module 5", section: "Theories of Truth", question: "Coherence theory and pragmatic theory of truth emphasize, respectively:", options: ["Logical consistency within a system of propositions; and practical workability/successful results", "Personal wealth; and physical height", "Randomness; and silence", "Ignorance; and superstition"], answer: 0, explanation: "Coherence theory stresses internal consistency within a set of propositions, while pragmatic theory focuses on practical workability and outcomes." },
+      { id: 54, module: "Module 5", section: "Types of Knowledge", question: "Knowledge arising from a sudden direct insight or immediate grasp without step-by-step sensory proof is:", options: ["Intuitive knowledge", "Authoritative knowledge", "A posteriori knowledge", "Statistical knowledge"], answer: 0, explanation: "Intuitive knowledge refers to direct insight or immediate awareness/flash of understanding." },
+      { id: 55, module: "Module 5", section: "Types of Knowledge", question: "Accepting information because it comes from recognized experts, texts, or institutions exemplifies:", options: ["Authoritative knowledge", "Intuitive knowledge", "Purely a priori knowledge", "Hallucination"], answer: 0, explanation: "Authoritative knowledge is acquired via recognized authorities or established sources." },
+      { id: 56, module: "Module 5", section: "Types of Knowledge", question: "In epistemology notes, 'synthetic a priori' knowledge is associated with:", options: ["Combining reason/conceptual synthesis with knowledge independent of prior empirical sensory experience", "Purely random guessing", "Denying all logic", "Only physical touch"], answer: 0, explanation: "Synthetic a priori knowledge addresses judgments that expand meaning while remaining independent of prior sensory experience." },
+      { id: 57, module: "Module 5", section: "Skepticism & Relativism", question: "Relativism in epistemology and inquiry holds that:", options: ["Truth or knowledge judgments are relative to a perspective, framework, or standpoint", "Every claim is unconditionally true for everyone", "Doubt is impossible", "Facts never exist"], answer: 0, explanation: "Relativism treats knowledge or truth assessments as relative to perspective or context." },
+      { id: 58, module: "Module 5", section: "Epistemology", question: "Another term used in the notes alongside epistemology for the study of knowledge is:", options: ["Gnoseology", "Cosmology", "Aesthetics", "Thermodynamics"], answer: 0, explanation: "The notes explicitly mention epistemology / gnoseology (from 'episteme' and 'logos')." },
+      { id: 59, module: "Module 6", section: "Axiology", question: "Axiology is the study of value, encompassing:", options: ["Ethics (moral conduct/values) and aesthetics (beauty and taste)", "Only astronomy and tides", "Only computer hardware", "Only geological strata"], answer: 0, explanation: "Axiology deals with values, especially ethics (right/good conduct) and aesthetics (beauty/appreciation)." },
+      { id: 60, module: "Module 6", section: "Ethics & Moral Life", question: "Ethics (moral philosophy) is concerned with:", options: ["Standards of right and wrong, moral duties, character, and good conduct", "Only how fast a car moves", "Only chemical formulas", "Only map coordinates"], answer: 0, explanation: "Ethics examines moral principles, right and wrong conduct, virtues, and standards of behavior." },
+      { id: 61, module: "Module 6", section: "Social Morality", question: "Which set lists core moral obligations emphasized in the notes on social morality?", options: ["Obligation/duty, justice, honesty, discipline, and tolerance", "Greed, deceit, cruelty, and recklessness", "Apathy, dishonesty, bias, and hostility", "Indifference, secrecy, favoritism, and neglect"], answer: 0, explanation: "The notes highlight obligation/sense of duty, justice, honesty, discipline, and tolerance as key pillars of social morality." },
+      { id: 62, module: "Module 6", section: "Social Morality", question: "Justice in social morality requires:", options: ["Fairness, impartiality, and giving people their due without unjust discrimination", "Favoring friends regardless of merit", "Punishing innocent people", "Ignoring fairness in disputes"], answer: 0, explanation: "Justice centers on fairness, equity, and impartial treatment under moral and legal standards." },
+      { id: 63, module: "Module 6", section: "Social Morality", question: "Tolerance in moral and social life means:", options: ["Respecting differences in views or backgrounds while upholding basic moral standards against harm", "Approving every harmful act", "Silencing everyone who disagrees", "Abandoning all principles"], answer: 0, explanation: "Tolerance involves reasonable openness and respect for difference without endorsing harm or wrongdoing." },
+      { id: 64, module: "Module 6", section: "Norms, Law & Liberty", question: "In legal and moral discussions, 'mala in se' differs from 'mala prohibita' because mala in se refers to acts that are:", options: ["Wrong in themselves, whereas mala prohibita are wrong because law prohibits them", "Always legal in every country", "Purely accidental events", "Unrelated to human conduct"], answer: 0, explanation: "Mala in se denotes actions inherently wrongful, whereas mala prohibita denotes actions prohibited by statute or regulation." },
+      { id: 65, module: "Module 6", section: "Norms, Law & Liberty", question: "J. S. Mill's harm principle holds that authority over an individual's liberty is justified to:", options: ["Prevent harm to others", "Satisfy curiosity", "Enforce arbitrary whims", "Silence all debate"], answer: 0, explanation: "Mill's harm principle states that the only justification for coercing an individual against their will is to prevent harm to others." },
+      { id: 66, module: "Module 6", section: "Axiology", question: "Aesthetics as part of axiology focuses primarily on:", options: ["Beauty, artistic appreciation, and standards of taste", "Atomic structure", "Tax auditing", "Navigation by stars"], answer: 0, explanation: "Aesthetics examines value judgments concerning beauty, art, and aesthetic taste." },
+      { id: 67, module: "Module 6", section: "Ethics & Moral Life", question: "Which classical thinkers linked virtue with knowledge and human well-being/happiness?", options: ["Socrates and Plato", "Pyrrho and Comte", "Durkheim and Spencer", "Hume and Russell"], answer: 0, explanation: "Socrates and Plato connected moral virtue with knowledge and living well/flourishing." },
+      { id: 68, module: "Module 6", section: "Social Morality", question: "Discipline in moral and personal conduct is best described as:", options: ["Self-control and regulation of impulses/desires guided by reason", "Acting purely on every passing impulse", "Ignoring rules in all situations", "Forcing others without reason"], answer: 0, explanation: "Discipline involves self-restraint and orderly conduct aligned with reason and standards." },
+      { id: 69, module: "Module 6", section: "Social Morality", question: "Honesty in social morality directly opposes:", options: ["Deceit, dishonesty, and corrupt practices", "Truthfulness and trust", "Fairness and transparency", "Integrity in commitments"], answer: 0, explanation: "Honesty requires truthfulness and integrity, standing against dishonesty and corruption." },
+      { id: 70, module: "Module 6", section: "Norms, Law & Liberty", question: "How do norms, education, and law relate to morality in society?", options: ["They work alongside ethics to guide behavior, shape character, and maintain social order", "They have no connection to human behavior", "Law replaces all moral reflection", "Education has no effect on character"], answer: 0, explanation: "Norms, education, and law interact with ethics and morality to shape conduct and social order." }
     ];
 
     const OPTION_LETTERS = ['A', 'B', 'C', 'D'];
     const STORAGE_KEYS = {
-      reviewedModules: 'gst212_reviewed_modules_v1',
-      theme: 'gst212_color_theme_v1',
-      masteredCards: 'gst212_mastered_flashcards_v1'
+      reviewedModules: 'gst212_reviewed_modules_v2',
+      theme: 'gst212_color_theme_v2',
+      masteredCards: 'gst212_mastered_flashcards_50_v2',
+      checklist: 'gst212_checklist_v2'
     };
 
     let reviewedModules = new Set();
     let masteredCardIds = new Set();
+    let checkedChecklist = new Set();
     try {
       reviewedModules = new Set(JSON.parse(localStorage.getItem(STORAGE_KEYS.reviewedModules) || '[]'));
       masteredCardIds = new Set(JSON.parse(localStorage.getItem(STORAGE_KEYS.masteredCards) || '[]'));
+      checkedChecklist = new Set(JSON.parse(localStorage.getItem(STORAGE_KEYS.checklist) || '[]'));
     } catch (err) {
       reviewedModules = new Set();
       masteredCardIds = new Set();
+      checkedChecklist = new Set();
     }
 
     const htmlRoot = document.documentElement;
@@ -1324,12 +1371,39 @@
       });
     });
 
-    // Reference & Notebook Gallery Modals
+    // Toggleable Bank Notes Drawer/Modal & 8 Notebook Scans Modal
+    const bankNotesDrawer = document.getElementById('bank-notes-drawer');
     const bankNotesModal = document.getElementById('bank-notes-modal');
     const notebookGalleryModal = document.getElementById('notebook-gallery-modal');
 
-    function populateBankNotesModal() {
-      document.getElementById('modal-revision-tbody').innerHTML = REVISION_CHEAT_SHEET.map(
+    function renderChecklistInto(containerId) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = CHECKLIST_ITEMS.map((text, idx) => {
+        const isChecked = checkedChecklist.has(idx);
+        return `
+          <label class="p-3 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/35 border border-emerald-200/80 dark:border-emerald-800/70 flex items-start gap-2.5 text-slate-700 dark:text-slate-200 cursor-pointer select-none">
+            <input type="checkbox" data-chk-idx="${idx}" class="chk-item-input mt-0.5 w-4 h-4 rounded accent-emerald-600 cursor-pointer shrink-0" ${isChecked ? 'checked' : ''} />
+            <span class="${isChecked ? 'line-through opacity-70' : ''}">${text}</span>
+          </label>
+        `;
+      }).join('');
+
+      container.querySelectorAll('.chk-item-input').forEach((inp) => {
+        inp.addEventListener('change', () => {
+          const i = Number(inp.dataset.chkIdx);
+          if (inp.checked) checkedChecklist.add(i);
+          else checkedChecklist.delete(i);
+          try {
+            localStorage.setItem(STORAGE_KEYS.checklist, JSON.stringify([...checkedChecklist]));
+          } catch (err) {}
+          renderChecklistInto('drawer-checklist-grid');
+          renderChecklistInto('modal-checklist-grid');
+        });
+      });
+    }
+
+    function populateBankNotesViews() {
+      const rowsHtml = REVISION_CHEAT_SHEET.map(
         (r) => `
           <tr>
             <td class="py-2.5 px-4 font-bold text-slate-900 dark:text-white whitespace-nowrap">${r.topic}</td>
@@ -1337,18 +1411,10 @@
           </tr>
         `
       ).join('');
-
-      document.getElementById('modal-prep-plan-list').innerHTML = PREP_PLAN_ITEMS.map(
-        (item, idx) => `
-          <div class="p-3.5 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/35 border border-emerald-200/80 dark:border-emerald-800/70 flex items-start gap-2.5 text-slate-700 dark:text-slate-200">
-            <span class="w-5 h-5 rounded-lg bg-emerald-600 text-white text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
-            <div class="space-y-0.5">
-              <div class="font-bold text-slate-900 dark:text-white text-xs sm:text-sm">${item.title}</div>
-              <div class="text-xs leading-relaxed">${item.detail}</div>
-            </div>
-          </div>
-        `
-      ).join('');
+      document.getElementById('drawer-revision-tbody').innerHTML = rowsHtml;
+      document.getElementById('modal-revision-tbody').innerHTML = rowsHtml;
+      renderChecklistInto('drawer-checklist-grid');
+      renderChecklistInto('modal-checklist-grid');
     }
 
     function populateGalleryModal() {
@@ -1362,23 +1428,31 @@
       ).join('');
     }
 
-    document.getElementById('open-bank-notes-modal-btn').addEventListener('click', () => {
-      populateBankNotesModal();
-      bankNotesModal.classList.remove('hidden');
+    document.getElementById('toggle-bank-drawer-btn').addEventListener('click', () => {
+      const opening = bankNotesDrawer.classList.contains('hidden');
+      if (opening) {
+        populateBankNotesViews();
+        bankNotesDrawer.classList.remove('hidden');
+      } else {
+        bankNotesDrawer.classList.add('hidden');
+      }
     });
-    document.getElementById('hero-open-bank-modal-btn').addEventListener('click', () => {
-      populateBankNotesModal();
+
+    document.getElementById('close-bank-drawer-btn').addEventListener('click', () => {
+      bankNotesDrawer.classList.add('hidden');
+    });
+
+    document.getElementById('open-bank-modal-btn').addEventListener('click', () => {
+      populateBankNotesViews();
       bankNotesModal.classList.remove('hidden');
     });
     document.getElementById('close-bank-notes-modal-btn').addEventListener('click', () => bankNotesModal.classList.add('hidden'));
     document.getElementById('done-bank-notes-modal-btn').addEventListener('click', () => bankNotesModal.classList.add('hidden'));
 
-    const openGalleryAction = () => {
+    document.getElementById('open-gallery-modal-btn').addEventListener('click', () => {
       populateGalleryModal();
       notebookGalleryModal.classList.remove('hidden');
-    };
-    document.getElementById('top-open-gallery-btn').addEventListener('click', openGalleryAction);
-    document.getElementById('mobile-open-gallery-btn').addEventListener('click', openGalleryAction);
+    });
     document.getElementById('close-gallery-modal-btn').addEventListener('click', () => notebookGalleryModal.classList.add('hidden'));
     document.getElementById('done-gallery-modal-btn').addEventListener('click', () => notebookGalleryModal.classList.add('hidden'));
 
@@ -1412,7 +1486,7 @@
 
     function renderNotesTabs() {
       notesModuleTabs.innerHTML = '';
-      const tabs = [{ id: 'ALL', label: 'All 6 Modules (28 Flip Cards)' }, ...STUDY_MODULES.map((m) => ({ id: m.id, label: m.shortTitle }))];
+      const tabs = [{ id: 'ALL', label: 'All 6 Modules (50 Flip Cards)' }, ...STUDY_MODULES.map((m) => ({ id: m.id, label: m.shortTitle }))];
 
       tabs.forEach((t) => {
         const isActive = notesState.activeModuleFilter === t.id;
@@ -1469,7 +1543,7 @@
         notesContentContainer.innerHTML = `
           <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-10 text-center space-y-2">
             <div class="text-base font-bold text-slate-800 dark:text-white">No matching notes found</div>
-            <p class="text-xs text-slate-500 dark:text-slate-400">Try searching another term such as "philo-sophia", "Heraclitus", "Parmenides", "dualism", or "justice".</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Try searching another term such as "philo-sophia", "Comte", "Heraclitus", "Parmenides", "dualism", or "justice".</p>
           </div>
         `;
         return;
@@ -1554,7 +1628,7 @@
 
             <div class="pt-2 space-y-3">
               <div class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                Active Recall Flashcards (${mod.flashcards.length} Cards — Tap any card to flip)
+                Sample Active Recall Flashcards (${mod.flashcards.length} Cards &mdash; Tap to Flip)
               </div>
               <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">${flashcardsHtml}</div>
             </div>
@@ -1625,7 +1699,7 @@
       renderNotesHub();
     });
 
-    // Study Mode
+    // Study Mode (70 Questions)
     const studyState = {
       filterModule: 'all',
       deck: [],
@@ -1764,7 +1838,7 @@
       const hasAnswered = chosenIdx !== undefined;
 
       studyQBadge.textContent = `Question ${studyState.index + 1} of ${total} (Bank #${q.id})`;
-      studyModuleBadge.textContent = `${q.module} • ${q.section}`;
+      studyModuleBadge.textContent = `${q.module} \u2022 ${q.section}`;
       studyProgressBar.style.width = `${Math.round(((studyState.index + 1) / total) * 100)}%`;
       studyQuestionText.textContent = q.question;
 
@@ -1842,7 +1916,7 @@
           `;
         }
         studyExplanationText.textContent = q.explanation;
-        studyNoteRef.textContent = `Reference: GST 212 • ${q.module} (${q.section})`;
+        studyNoteRef.textContent = `Reference: GST 212 \u2022 ${q.module} (${q.section})`;
         document.getElementById('study-jump-note-btn').onclick = () => {
           notesState.activeModuleFilter = q.module;
           switchView('notes');
@@ -1934,7 +2008,7 @@
 
     document.getElementById('study-restart-deck-btn').addEventListener('click', () => initStudyMode(studyModuleSelect.value));
 
-    // Flip Cards
+    // Flip Cards (50 Cards)
     const flipCardState = {
       filter: 'all',
       deck: [],
@@ -2028,7 +2102,7 @@
       document.getElementById('fc-number-badge').textContent = `Flashcard #${card.id} of ${FLASHCARD_BANK.length}`;
       document.getElementById('fc-module-badge').textContent = card.section;
       document.getElementById('fc-front-text').textContent = card.front;
-      document.getElementById('fc-front-topic').textContent = `GST 212 • ${card.module}`;
+      document.getElementById('fc-front-topic').textContent = `GST 212 \u2022 ${card.module}`;
       document.getElementById('fc-back-text').textContent = card.back;
       document.getElementById('fc-back-note').textContent = card.note;
       document.getElementById('fc-back-ref').textContent = `Reference: ${card.section}`;
@@ -2045,7 +2119,7 @@
       if (isMastered) {
         masterBtn.className =
           'inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm transition cursor-pointer';
-        masterLabel.textContent = 'Mastered ✓';
+        masterLabel.textContent = 'Mastered \u2713';
       } else {
         masterBtn.className =
           'inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-emerald-300 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/60 hover:bg-emerald-100 dark:hover:bg-emerald-900/70 text-emerald-800 dark:text-emerald-300 font-bold text-xs sm:text-sm transition cursor-pointer';
@@ -2150,45 +2224,35 @@
       }
     });
 
-    // Modal CBT Exam Simulator (Setup -> Active -> Results)
+    // CBT Exam View (70 Questions)
     const examState = {
-      durationMins: 30,
+      durationMins: 45,
       isUntimed: false,
       questions: [],
       currentIndex: 0,
       userAnswers: {},
       flaggedIds: new Set(),
       timerId: null,
-      secondsLeft: 1800,
+      secondsLeft: 2700,
       elapsedSeconds: 0,
       isSubmitted: false,
       reviewFilter: 'all'
     };
 
-    const cbtSetupModal = document.getElementById('cbt-setup-modal');
-    const cbtActiveModal = document.getElementById('cbt-active-modal');
-    const cbtResultsModal = document.getElementById('cbt-results-modal');
-
-    const openCbtSetupModal = () => {
-      cbtResultsModal.classList.add('hidden');
-      cbtActiveModal.classList.add('hidden');
-      cbtSetupModal.classList.remove('hidden');
-    };
-
-    document.getElementById('top-launch-cbt-btn').addEventListener('click', openCbtSetupModal);
-    document.getElementById('hero-open-cbt-modal-btn').addEventListener('click', openCbtSetupModal);
-    document.getElementById('close-cbt-setup-btn').addEventListener('click', () => cbtSetupModal.classList.add('hidden'));
+    const cbtSetupView = document.getElementById('cbt-setup-view');
+    const cbtActiveView = document.getElementById('cbt-active-view');
+    const cbtResultsView = document.getElementById('cbt-results-view');
 
     document.querySelectorAll('.exam-dur-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.exam-dur-btn').forEach((b) => {
           b.className =
-            'exam-dur-btn p-3 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 text-slate-700 dark:text-slate-300 font-bold text-sm text-center transition cursor-pointer';
-          b.querySelector('div:last-child').className = 'text-[11px] font-medium text-slate-400';
+            'exam-dur-btn p-3.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 text-slate-700 dark:text-slate-300 font-bold text-sm text-center transition cursor-pointer';
+          b.querySelector('div:last-child').className = 'text-xs font-medium text-slate-400';
         });
         btn.className =
-          'exam-dur-btn p-3 rounded-2xl border-2 border-brand-600 bg-brand-50 dark:bg-brand-950/70 text-brand-800 dark:text-brand-300 font-bold text-sm text-center transition cursor-pointer';
-        btn.querySelector('div:last-child').className = 'text-[11px] font-medium text-brand-600 dark:text-brand-400';
+          'exam-dur-btn p-3.5 rounded-2xl border-2 border-brand-600 bg-brand-50 dark:bg-brand-950/70 text-brand-800 dark:text-brand-300 font-bold text-sm text-center transition cursor-pointer';
+        btn.querySelector('div:last-child').className = 'text-xs font-medium text-brand-600 dark:text-brand-400';
         const mins = parseInt(btn.dataset.minutes, 10);
         examState.durationMins = mins;
         examState.isUntimed = mins === 0;
@@ -2201,7 +2265,7 @@
       return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
     }
 
-    function launchTimedExam() {
+    function startTimedExam() {
       if (examState.timerId) clearInterval(examState.timerId);
 
       const shuffleQ = document.getElementById('exam-shuffle-q').checked;
@@ -2226,6 +2290,10 @@
       examState.elapsedSeconds = 0;
       examState.secondsLeft = examState.isUntimed ? 0 : examState.durationMins * 60;
 
+      cbtSetupView.classList.add('hidden');
+      cbtResultsView.classList.add('hidden');
+      cbtActiveView.classList.remove('hidden');
+
       updateExamClockUI();
       examState.timerId = setInterval(() => {
         if (examState.isSubmitted) return;
@@ -2244,16 +2312,12 @@
         }
       }, 1000);
 
-      cbtSetupModal.classList.add('hidden');
-      cbtResultsModal.classList.add('hidden');
-      cbtActiveModal.classList.remove('hidden');
-
       renderExamQuestion();
       renderExamPalettes();
       updateExamProgress();
     }
 
-    document.getElementById('launch-exam-modal-btn').addEventListener('click', launchTimedExam);
+    document.getElementById('start-exam-btn').addEventListener('click', startTimedExam);
 
     function updateExamClockUI() {
       const timerText = document.getElementById('exam-timer-text');
@@ -2287,7 +2351,7 @@
       const isFlagged = examState.flaggedIds.has(q.id);
 
       document.getElementById('exam-q-badge').textContent = `Question ${examState.currentIndex + 1} of ${total}`;
-      document.getElementById('exam-sec-badge').textContent = `${q.module} • ${q.section}`;
+      document.getElementById('exam-sec-badge').textContent = `${q.module} \u2022 ${q.section}`;
       document.getElementById('exam-question-text').textContent = q.question;
 
       const flagBtn = document.getElementById('exam-flag-btn');
@@ -2445,7 +2509,8 @@
     });
 
     document.addEventListener('keydown', (e) => {
-      if (cbtActiveModal.classList.contains('hidden')) return;
+      if (document.getElementById('view-cbt').classList.contains('hidden')) return;
+      if (cbtActiveView.classList.contains('hidden')) return;
       if (!submitConfirmModal.classList.contains('hidden')) return;
 
       const k = e.key.toLowerCase();
@@ -2548,7 +2613,6 @@
         practiceMissedStudyBtn.classList.remove('hidden');
         practiceMissedStudyBtn.textContent = `Practice ${missedOriginals.length} Missed in Study Mode`;
         practiceMissedStudyBtn.onclick = () => {
-          cbtResultsModal.classList.add('hidden');
           initStudyMode('all', missedOriginals);
           switchView('study');
         };
@@ -2559,8 +2623,9 @@
       examState.reviewFilter = 'all';
       renderExamReviewList();
 
-      cbtActiveModal.classList.add('hidden');
-      cbtResultsModal.classList.remove('hidden');
+      cbtActiveView.classList.add('hidden');
+      cbtResultsView.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     document.querySelectorAll('.res-filter-btn').forEach((btn) => {
@@ -2634,7 +2699,7 @@
           <div class="flex items-center justify-between gap-2">
             <div class="flex items-center gap-2">
               <span class="px-2.5 py-1 rounded-lg bg-brand-50 dark:bg-brand-950 text-brand-700 dark:text-brand-300 text-xs font-bold">Q${idx + 1}</span>
-              <span class="text-xs font-medium text-slate-500 dark:text-slate-400">${q.module} • ${q.section}</span>
+              <span class="text-xs font-medium text-slate-500 dark:text-slate-400">${q.module} \u2022 ${q.section}</span>
             </div>
             ${badge}
           </div>
@@ -2648,16 +2713,18 @@
       });
     }
 
-    document.getElementById('close-cbt-results-btn').addEventListener('click', () => cbtResultsModal.classList.add('hidden'));
-    document.getElementById('exam-retake-btn').addEventListener('click', launchTimedExam);
-    document.getElementById('exam-new-setup-btn').addEventListener('click', openCbtSetupModal);
+    document.getElementById('exam-retake-btn').addEventListener('click', startTimedExam);
+    document.getElementById('exam-new-setup-btn').addEventListener('click', () => {
+      cbtResultsView.classList.add('hidden');
+      cbtSetupView.classList.remove('hidden');
+    });
 
     switchView('notes');
   </script>
 
   <footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 py-4 px-4 sm:px-6 text-xs text-slate-500 dark:text-slate-400">
     <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
-      <span>GST 212: Philosophy, Logic &amp; Human Existence &mdash; Study Notes, 28 Flip Cards, 42-Question CBT Modal &amp; 8 Notebook Scans</span>
+      <span>GST 212: Philosophy, Logic &amp; Human Existence &mdash; Study Notes, 50 Flip Cards, 70-Question CBT &amp; 8 Notebook Scans</span>
       <span class="font-bold text-slate-800 dark:text-slate-200">Learning Architect: Archangelstr</span>
     </div>
   </footer>
