@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Student CBT - Nigerian People and Culture (GST 112)</title>
+<meta name="claude:search" content="A computer-based test and study site for GST 112, Nigerian People and Culture. It has lecture notes, 70 practice questions with timed exam mode, study mode, 70 flip cards and revision cards. Purple and gold design with dark mode.">
+<meta property="og:title" content="Student CBT | Nigerian People and Culture">
+<meta property="og:description" content="CBT practice on Nigerian culture, history, colonial rule, nationalism, military rule, rights and re-orientation.">
+<meta property="og:type" content="website">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+tailwind.config={darkMode:'class',theme:{extend:{colors:{brand:{50:'#f5f3ff',100:'#ede9fe',200:'#ddd6fe',300:'#c4b5fd',400:'#a78bfa',500:'#8b5cf6',600:'#6E5AE6',700:'#5b3fd4',800:'#4c2fb5',900:'#3b1f94'},gold:{400:'#F4C95D',500:'#f0c040',600:'#d4a830'}},fontFamily:{display:['"Playfair Display"','Georgia','serif'],body:['"Inter"','system-ui','sans-serif'],mono:['"JetBrains Mono"','monospace']}}}}
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+.glass-nav{background:rgba(255,255,255,0.7);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-bottom:1px solid rgba(0,0,0,0.06);}
+.dark .glass-nav{background:rgba(20,20,40,0.7);border-bottom:1px solid rgba(255,255,255,0.06);}
+.option-card{transition:all .2s;cursor:pointer;border:2px solid transparent;}
+.option-card:hover{border-color:#c4b5fd;background:#faf5ff;}
+.dark .option-card:hover{border-color:#6E5AE6;background:rgba(110,90,230,0.1);}
+.option-card.selected{border-color:#6E5AE6!important;background:#ede9fe!important;box-shadow:0 0 0 3px rgba(110,90,230,0.15);}
+.dark .option-card.selected{background:rgba(110,90,230,0.2)!important;border-color:#8b5cf6!important;}
+.option-card.correct{border-color:#22C55E!important;background:#f0fdf4!important;}
+.dark .option-card.correct{background:rgba(34,197,94,0.15)!important;}
+.option-card.wrong{border-color:#EF4444!important;background:#fef2f2!important;animation:shake .4s ease;}
+.dark .option-card.wrong{background:rgba(239,68,68,0.12)!important;}
+@keyframes shake{0%,100%{transform:translateX(0);}20%{transform:translateX(-6px);}40%{transform:translateX(6px);}60%{transform:translateX(-4px);}80%{transform:translateX(4px);}}
+@keyframes fadeSlideIn{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
+.panel-hidden{display:none!important;}
+.panel-visible{display:block!important;animation:fadeSlideIn .35s ease forwards;}
+.timer-warning{animation:pulse 1s infinite;color:#F4C95D!important;}
+.timer-danger{animation:pulse .5s infinite;color:#EF4444!important;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.5;}}
+.modal-overlay{background:rgba(0,0,0,0.5);backdrop-filter:blur(4px);}
+.number-nav{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;cursor:pointer;transition:.2s;background:#f1f5f9;color:#475569;flex-shrink:0;}
+.dark .number-nav{background:#334155;color:#cbd5e1;}
+.number-nav.active{background:#6E5AE6;color:white;transform:scale(1.1);}
+.number-nav.answered{background:#c4b5fd;color:#3b1f94;}
+.dark .number-nav.answered{background:#7c3aed;color:white;}
+.notes-content h2{font-family:'Playfair Display',serif;}
+.notes-content .keybox{background:#fffbeb;border-left:4px solid #f59e0b;border-radius:0 8px 8px 0;padding:12px 16px;margin:12px 0;font-size:14px;}
+.dark .notes-content .keybox{background:#451a03;color:#fde68a;}
+.notes-content .infobox{background:#f0f4ff;border-left:4px solid #6E5AE6;border-radius:0 8px 8px 0;padding:12px 16px;margin:12px 0;font-size:14px;}
+.dark .notes-content .infobox{background:#1e1b4b;color:#c4b5fd;}
+.notes-content .tw{overflow-x:auto}
+.notes-content table{width:100%;border-collapse:collapse;font-size:13px;margin:12px 0;}
+.notes-content th{background:#0a2342;color:#fff;padding:8px 12px;text-align:left;}
+.notes-content td{padding:7px 12px;border:1px solid #d1d5db;vertical-align:top}
+.dark .notes-content td{border-color:#374151;}
+.notes-content p{font-size:14px;margin-top:8px}
+.notes-content ul{list-style:disc;padding-left:20px;font-size:14px;margin-top:6px}
+.notes-content li{margin-bottom:4px}
+.notes-content h3{font-weight:600;margin-top:12px}
+.revise-card{transition:all .25s;cursor:pointer;}
+.revise-card:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(0,0,0,0.1);}
+.dark-icon{width:18px;height:18px;}
+.qr-overlay{position:fixed;inset:0;background:rgba(90,45,130,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;z-index:200;opacity:0;pointer-events:none;transition:opacity .3s ease;}
+.qr-overlay.open{opacity:1;pointer-events:all;}
+.qr-popup{background:#fff;color:#111;border-radius:24px;padding:28px 24px 20px;width:min(88vw,340px);text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.2);transform:translateY(30px) scale(.96);transition:transform .35s ease;position:relative;}
+.qr-overlay.open .qr-popup{transform:translateY(0) scale(1);}
+.nav-scroll::-webkit-scrollbar{height:6px;}
+.nav-scroll::-webkit-scrollbar-thumb{background:#c4b5fd;border-radius:3px;}
+.flip-scene{perspective:1000px}
+.flip-card{position:relative;height:280px;transition:transform .6s;transform-style:preserve-3d;cursor:pointer}
+.flip-card.flipped{transform:rotateY(180deg)}
+.flip-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:20px;padding:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:auto}
+.flip-front{background:#fff;border:2px solid #c4b5fd}
+.dark .flip-front{background:#1f2037;border-color:#6E5AE6}
+.flip-back{background:#6E5AE6;color:#fff;transform:rotateY(180deg)}
+</style>
+</head>
+<body class="bg-[#FAF9F6] dark:bg-[#1a1a2e] text-gray-900 dark:text-gray-100 font-body transition-colors duration-300 min-h-screen">
+
+<!-- QR OVERLAY -->
+<div id="qrOverlay" class="qr-overlay" onclick="handleOverlayClick(event)">
+  <div class="qr-popup">
+    <button onclick="closeQR()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600" aria-label="Close"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg></button>
+    <h3 class="text-lg font-bold text-[#5A2D82]">Share This Course</h3>
+    <p class="text-xs text-gray-400 mt-1 mb-5">Scan or share this link</p>
+    <div id="qrCanvas" class="inline-block rounded-xl overflow-hidden shadow-md border border-purple-100"></div>
+    <div class="mt-5 flex items-center gap-2 bg-gray-50 border border-gray-200 rounded-xl px-3 py-2">
+      <span id="qrLinkText" class="text-xs text-gray-600 flex-1 truncate text-left"></span>
+      <button onclick="copyLink(event)" class="text-[#5A2D82] text-xs font-semibold shrink-0 hover:underline">Copy</button>
+    </div>
+    <div class="mt-4 flex gap-3">
+      <button onclick="copyLink(event)" class="flex-1 bg-purple-50 text-[#5A2D82] font-semibold text-sm py-2.5 rounded-xl border border-purple-200">Copy Link</button>
+      <button onclick="downloadQR()" class="flex-1 bg-[#5A2D82] text-white font-semibold text-sm py-2.5 rounded-xl">Download QR</button>
+    </div>
+  </div>
+</div>
+<script>
+var CBT_URL=location.href.split('#')[0],qrGenerated=false;
+function openQR(){document.getElementById('qrLinkText').textContent=CBT_URL;document.getElementById('qrOverlay').classList.add('open');if(!qrGenerated&&window.QRCode){new QRCode(document.getElementById("qrCanvas"),{text:CBT_URL,width:220,height:220,colorDark:"#5A2D82",colorLight:"#ffffff",correctLevel:QRCode.CorrectLevel.H});qrGenerated=true;}}
+function closeQR(){document.getElementById('qrOverlay').classList.remove('open');}
+function handleOverlayClick(e){if(e.target.id==='qrOverlay')closeQR();}
+function copyLink(e){try{navigator.clipboard.writeText(CBT_URL).then(function(){var b=e.target,o=b.textContent;b.textContent="Copied!";setTimeout(function(){b.textContent=o;},1500);});}catch(x){}}
+function downloadQR(){var c=document.querySelector('#qrCanvas canvas');if(!c)return;var l=document.createElement('a');l.download='CBT-QR.png';l.href=c.toDataURL();l.click();}
+</script>
+
+<button onclick="openQR()" class="flex items-center gap-2 bg-[#5A2D82] text-white text-sm font-semibold px-5 py-2 rounded-full shadow-md m-3">
+  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
+  Share Course
+</button>
+
+<!-- TOP NAV -->
+<nav class="glass-nav sticky top-0 z-50 px-4 py-3 flex items-center justify-between flex-wrap gap-2 shadow-sm">
+  <div class="flex items-center gap-3 flex-shrink-0">
+    <div class="hidden sm:block">
+      <span class="text-xs text-gray-500 dark:text-gray-400 font-medium tracking-wide">GST 112 · Student CBT Practice</span>
+      <h1 class="text-sm font-bold text-gray-800 dark:text-white leading-tight">Nigerian People and Culture</h1>
+    </div>
+  </div>
+  <div class="flex items-center gap-1.5 flex-wrap">
+    <button onclick="switchTab('notes',this)" class="nav-tab px-3.5 py-2 rounded-lg text-sm font-semibold hover:bg-brand-50 dark:hover:bg-gray-800 transition-colors active bg-brand-100 dark:bg-brand-900/40 text-brand-700 dark:text-brand-300 whitespace-nowrap">
+      <svg class="dark-icon inline mr-1.5 -mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>Notes
+    </button>
+    <button onclick="switchTab('practice',this)" class="nav-tab px-3.5 py-2 rounded-lg text-sm font-semibold text-gray-600 dark:text-gray-300 hover:bg-brand-50 dark:hover:bg-gray-800 transition-colors whitespace-nowrap">
+      <svg class="dark-icon inline mr-1.5 -mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>Practice
+    </button>
+    <button onclick="switchTab('study',this)" class="nav-tab px-3.5 py-2 rounded-lg text-sm font-semibold text-gray-600 dark:text-gray-300 hover:bg-brand-50 dark:hover:bg-gray-800 transition-colors whitespace-nowrap">📖 Study</button>
+    <button onclick="switchTab('flip',this)" class="nav-tab px-3.5 py-2 rounded-lg text-sm font-semibold text-gray-600 dark:text-gray-300 hover:bg-brand-50 dark:hover:bg-gray-800 transition-colors whitespace-nowrap">🃏 Flip Cards</button>
+    <button onclick="switchTab('revise',this)" class="nav-tab px-3.5 py-2 rounded-lg text-sm font-semibold text-gray-600 dark:text-gray-300 hover:bg-brand-50 dark:hover:bg-gray-800 transition-colors whitespace-nowrap">
+      <svg class="dark-icon inline mr-1.5 -mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>Revise
+    </button>
+    <button onclick="toggleDarkMode()" class="p-2 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors ml-1" aria-label="Toggle dark mode">
+      <svg class="dark-icon hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/></svg>
+      <svg class="dark-icon block dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+    </button>
+  </div>
+</nav>
+
+<main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+<!-- NOTES PANEL -->
+<div id="panel-notes" class="panel-visible space-y-6">
+  <div class="text-center py-6">
+    <h2 class="font-display text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white mb-3">Nigerian People <span class="text-brand-600 dark:text-brand-400">&amp;</span> Culture</h2>
+    <p class="text-gray-500 dark:text-gray-400 max-w-xl mx-auto text-sm">GST 112 lecture notes covering all 17 modules: culture, history, peoples, colonial rule, nationalism, military rule, rights, values and re-orientation.</p>
+    <p class="text-xs text-gray-400 mt-2">Learning Architect: <span class="font-semibold text-brand-600">Archangelstr</span></p>
+  </div>
+  <div id="notes-tabs" class="flex gap-2 flex-wrap bg-white dark:bg-gray-800 rounded-2xl p-2 shadow-sm border"></div>
+  <div id="notes-root"></div>
+</div>
+
+<!-- STUDY PANEL -->
+<div id="panel-study" class="panel-hidden"><div id="study-root" class="space-y-4"></div></div>
+
+<!-- FLIP PANEL -->
+<div id="panel-flip" class="panel-hidden"><div id="flip-root" class="space-y-4"></div></div>
+
+<!-- PRACTICE PANEL -->
+<div id="panel-practice" class="panel-hidden">
+  <div class="space-y-4">
+    <div class="flex flex-wrap items-center gap-2 bg-white dark:bg-gray-800 rounded-2xl p-3 shadow-sm border">
+      <button onclick="setPracticeMode('practice')" id="mode-practice-btn" class="px-4 py-2 rounded-lg text-sm font-semibold bg-brand-100 dark:bg-brand-900/40 text-brand-700">Practice</button>
+      <button onclick="setPracticeMode('exam')" id="mode-exam-btn" class="px-4 py-2 rounded-lg text-sm font-semibold bg-gray-100 dark:bg-gray-700 text-gray-600">Exam</button>
+      <button id="start-exam-btn" class="hidden px-4 py-2 bg-brand-600 text-white rounded-lg text-sm font-semibold" onclick="openTimerModal()">Start Exam</button>
+      <div id="timer-pill" class="hidden ml-auto bg-white dark:bg-gray-800 border px-3 py-1.5 rounded-full text-sm font-mono font-bold cursor-pointer" onclick="openTimerModal()"><span id="timer-pill-display">20:00</span></div>
+      <button id="stop-exam-btn" class="hidden px-3 py-2 bg-red-100 dark:bg-red-900/30 text-red-600 rounded-lg text-sm" onclick="stopExam()">End</button>
+    </div>
+    <div class="grid grid-cols-4 gap-2">
+      <div class="bg-white dark:bg-gray-800 rounded-xl p-2 text-center shadow-sm"><div class="text-xl font-bold" id="total-q-display">0</div><div class="text-xs text-gray-500">Total</div></div>
+      <div class="bg-white dark:bg-gray-800 rounded-xl p-2 text-center shadow-sm"><div class="text-xl font-bold" id="answered-q-display">0</div><div class="text-xs text-gray-500">Answered</div></div>
+      <div class="bg-white dark:bg-gray-800 rounded-xl p-2 text-center shadow-sm"><div class="text-xl font-bold text-brand-600" id="score-display-mini">--</div><div class="text-xs text-gray-500">Score</div></div>
+      <div class="bg-white dark:bg-gray-800 rounded-xl p-2 text-center shadow-sm"><div class="text-xl font-bold" id="percent-display-mini">--</div><div class="text-xs text-gray-500">%</div></div>
+    </div>
+    <div class="h-2 bg-gray-200 dark:bg-gray-700 rounded-full"><div id="progress-bar-fill" class="h-full bg-brand-600 rounded-full transition-all" style="width:0%"></div></div>
+    <div id="question-view" class="bg-white dark:bg-gray-800 rounded-2xl p-5 shadow-sm border min-h-[300px] transition-all"></div>
+    <div class="flex flex-wrap gap-2 justify-center">
+      <button onclick="submitAllAnswers()" class="px-6 py-3 bg-brand-600 text-white rounded-xl text-sm font-semibold shadow-md">Submit &amp; Grade All</button>
+      <button onclick="resetAllAnswers()" class="px-5 py-2.5 bg-gray-100 dark:bg-gray-700 rounded-xl text-sm">Reset</button>
+      <button onclick="showHistoryModal()" class="px-5 py-2.5 bg-gray-100 dark:bg-gray-700 rounded-xl text-sm flex items-center gap-1.5"><svg class="dark-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> History</button>
+    </div>
+    <div class="flex items-center justify-between gap-2">
+      <button id="prev-btn" class="px-4 py-2 bg-gray-100 dark:bg-gray-700 rounded-lg text-sm font-semibold disabled:opacity-50" onclick="navigateQuestion(-1)">Prev</button>
+      <div class="flex gap-1 overflow-x-auto nav-scroll py-1" id="number-navigator"></div>
+      <button id="next-btn" class="px-4 py-2 bg-gray-100 dark:bg-gray-700 rounded-lg text-sm font-semibold disabled:opacity-50" onclick="navigateQuestion(1)">Next</button>
+    </div>
+  </div>
+</div>
+
+<!-- REVISE PANEL -->
+<div id="panel-revise" class="panel-hidden space-y-5">
+  <div class="bg-white dark:bg-gray-800 rounded-2xl p-4 shadow-sm border">
+    <input type="text" id="revise-search" placeholder="Search revision cards..." oninput="filterReviseCards()" class="w-full px-4 py-3 rounded-xl border bg-gray-50 dark:bg-gray-700 text-sm focus:ring-2 focus:ring-brand-400">
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3" id="revise-grid"></div>
+</div>
+</main>
+
+<!-- MODALS -->
+<div id="timer-modal" class="fixed inset-0 z-50 flex items-center justify-center hidden modal-overlay">
+  <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-2xl max-w-sm w-full mx-4">
+    <h3 class="text-lg font-bold mb-3">Exam Timer</h3>
+    <select id="exam-duration-select" class="w-full rounded-lg border px-3 py-2 text-sm mb-4 dark:bg-gray-700 dark:border-gray-600">
+      <option value="20">20 min</option><option value="30">30 min</option><option value="45" selected>45 min</option><option value="60">60 min</option><option value="90">90 min</option>
+    </select>
+    <div class="flex gap-2">
+      <button onclick="startExamFromModal()" class="flex-1 bg-brand-600 text-white py-2 rounded-lg font-semibold">Start</button>
+      <button onclick="closeTimerModal()" class="px-4 py-2 bg-gray-200 dark:bg-gray-700 rounded-lg">Cancel</button>
+    </div>
+  </div>
+</div>
+<div id="congrats-modal" class="fixed inset-0 z-50 hidden modal-overlay flex items-center justify-center">
+  <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-2xl max-w-sm w-full mx-4 text-center">
+    <div id="congrats-icon" class="mb-3 flex justify-center"></div>
+    <h2 class="text-xl font-bold mb-2" id="congrats-title">Result</h2>
+    <p class="text-sm text-gray-600 dark:text-gray-300 mb-1" id="congrats-message"></p>
+    <p class="text-3xl font-bold text-brand-600 mb-4" id="congrats-score"></p>
+    <button onclick="closeCongratsModal()" class="px-6 py-2 bg-brand-600 text-white rounded-lg font-semibold hover:bg-brand-700 transition-colors">Continue</button>
+  </div>
+</div>
+<div id="history-modal" class="fixed inset-0 z-50 hidden modal-overlay flex items-center justify-center">
+  <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-2xl max-w-md w-full mx-4 max-h-[80vh] overflow-y-auto">
+    <div class="flex justify-between items-center mb-4">
+      <h3 class="text-lg font-bold text-gray-800 dark:text-white">Score History</h3>
+      <button onclick="closeHistoryModal()" class="text-gray-500 hover:text-gray-700 dark:hover:text-gray-300" aria-label="Close"><svg class="dark-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </div>
+    <div id="history-list" class="space-y-2"></div>
+    <button onclick="clearHistory()" class="mt-4 px-4 py-2 bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-400 rounded-lg text-sm font-semibold w-full">Clear History</button>
+  </div>
+</div>
+
+<footer class="text-center py-6 text-xs text-gray-400 dark:text-gray-500 border-t mt-8 space-y-1">
+  <p>&copy; <span id="current-year"></span> Nigerian People and Culture. All rights reserved.</p>
+  <p>Course: <span class="font-semibold">GST 112 · Nigerian People and Culture</span></p>
+  <p>Learning Architect: <span class="font-semibold">Archangelstr</span></p>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+
+/* ════════ DATABASE ════════ */
+var DB_NAME='CBT_GST112_DB',DB_VERSION=1,db=null;
+function openDB(){return new Promise(function(res,rej){try{var r=indexedDB.open(DB_NAME,DB_VERSION);r.onupgradeneeded=function(e){var d=e.target.result;if(!d.objectStoreNames.contains('results'))d.createObjectStore('results',{keyPath:'id'});};r.onsuccess=function(e){db=e.target.result;res(db);};r.onerror=function(e){rej(e.target.error);};}catch(e){rej(e);}});}
+function saveResult(s,t,p){try{if(!db)return openDB().then(function(){return saveToDB(s,t,p);}).catch(function(){return saveLS(s,t,p);});return saveToDB(s,t,p).catch(function(){return saveLS(s,t,p);});}catch(e){return saveLS(s,t,p);}}
+function saveToDB(s,t,p){return new Promise(function(res,rej){var tx=db.transaction('results','readwrite'),st=tx.objectStore('results');var rec={id:Date.now(),score:s,total:t,percentage:p,date:new Date().toISOString()};var rq=st.put(rec);rq.onsuccess=function(){res(rec);};rq.onerror=function(){rej(rq.error);};});}
+function saveLS(s,t,p){try{var r=JSON.parse(localStorage.getItem('cbt_gst112_results')||'[]');r.push({id:Date.now(),score:s,total:t,percentage:p,date:new Date().toISOString()});localStorage.setItem('cbt_gst112_results',JSON.stringify(r.slice(-20)));}catch(e){}return Promise.resolve();}
+function getResults(lim){lim=lim||20;try{if(!db)return openDB().then(function(){return getDB(lim);}).catch(function(){return getLS(lim);});return getDB(lim).catch(function(){return getLS(lim);});}catch(e){return getLS(lim);}}
+function getDB(lim){return new Promise(function(res,rej){var tx=db.transaction('results','readonly'),st=tx.objectStore('results'),g=st.getAll();g.onsuccess=function(){var r=g.result||[];r.sort(function(a,b){return b.id-a.id;});res(r.slice(0,lim));};g.onerror=function(){rej(g.error);};});}
+function getLS(lim){try{var r=JSON.parse(localStorage.getItem('cbt_gst112_results')||'[]');r.sort(function(a,b){return b.id-a.id;});return Promise.resolve(r.slice(0,lim));}catch(e){return Promise.resolve([]);}}
+function clearResults(){try{if(!db)return openDB().then(function(){return clearDB();}).catch(function(){return clearLS();});return clearDB().catch(function(){return clearLS();});}catch(e){return clearLS();}}
+function clearDB(){return new Promise(function(res,rej){var tx=db.transaction('results','readwrite'),st=tx.objectStore('results'),rq=st.clear();rq.onsuccess=function(){res();};rq.onerror=function(){rej(rq.error);};});}
+function clearLS(){try{localStorage.removeItem('cbt_gst112_results');}catch(e){}return Promise.resolve();}
+openDB().catch(function(){});
+
+/* ════════ NOTES ════════ */
+var NOTE_TABS=[['culture','Culture & History'],['peoples','Peoples & States'],['colonial','Colonial Rule'],['politics','Parties & Independence'],['military','Military & Civil War'],['rights','Justice · Rights · Citizenship'],['reorient','Values & Re-orientation']];
+var NOTES={
+culture:[
+['1 — Concept of Culture',`<p>GST 112 is a compulsory NUC General Studies course. Nigeria is a plural society with over 250 ethnic groups, so students must understand how its peoples evolved, interacted, united and can coexist.</p>
+<div class="keybox"><strong>Tylor (1871):</strong> culture is “that complex whole which includes knowledge, belief, art, morals, law, custom, and any other capabilities and habits acquired by man as a member of society.”</div>
+<ul><li><strong>Material culture:</strong> physical objects such as Nok terracotta, Benin bronzes, talking drums, algaita, hoes, Aso-Oke, Akwete and Anger cloth.</li><li><strong>Non-material culture:</strong> languages, religion, values, taboos, proverbs, kinship and marriage customs, systems of governance.</li><li><strong>Characteristics:</strong> learned, shared, symbolic, dynamic (changes through innovation and contact) and adaptive.</li></ul>`],
+['2 — Geography and Demographics',`<div class="tw"><table><tr><th>Feature</th><th>Detail</th></tr>
+<tr><td>Location</td><td>West Africa on the Gulf of Guinea; latitudes 4°N–14°N, longitudes 3°E–15°E</td></tr>
+<tr><td>Area</td><td>About 923,768 sq km</td></tr>
+<tr><td>Neighbours</td><td>Benin (west), Niger (north), Chad (north-east), Cameroon (east), Atlantic Ocean (south)</td></tr>
+<tr><td>Ecological belts</td><td>Mangrove/Freshwater Swamp (coast), Tropical Rainforest (SW and SE), Guinea Savanna (Middle Belt), Sudan Savanna (NW and NE), Sahel Savanna (Lake Chad)</td></tr>
+<tr><td>Livelihoods</td><td>Fishing and canoe building in creeks; yam, cassava, cocoa, palm oil in the forest; millet, sorghum, groundnuts and cattle pastoralism in the savanna</td></tr></table></div>`],
+['3 — Studying Nigerian History',`<p>Colonial Eurocentric writers claimed Africa had “no history”. Pioneers <strong>Kenneth Onwuka Dike</strong> and <strong>Jacob Ade Ajayi</strong> disproved this using three sources.</p>
+<h3>Archaeological evidence</h3>
+<ul><li><strong>Nok (c. 500 BC–200 AD):</strong> Jos Plateau/Kaduna; oldest life-sized terracotta sculptures in sub-Saharan Africa; early iron smelting.</li><li><strong>Igbo-Ukwu (9th century):</strong> excavated by Thurstan Shaw in Anambra; leaded bronze vessels, copper ornaments, glass beads, evidence of long-distance trade.</li><li><strong>Ile-Ife (12th–15th century):</strong> naturalistic bronze and terracotta heads of Ooni rulers.</li><li><strong>Benin City (13th–19th century):</strong> royal brass plaques, ivory carvings, the Benin Earthworks (Iya).</li></ul>
+<h3>Oral traditions</h3><p>Myths of origin, royal genealogies, proverbs, festivals and court poets such as Yoruba Oriki chanters, Benin Ihama and Hausa Maroka.</p>
+<h3>Written sources</h3><p>Arabic chronicles (9th–16th century) by Al-Bakri, Ibn Battuta, Ibn Khaldun and Leo Africanus on Kanem-Borno and Hausa states; Portuguese coastal records from the 1470s.</p>`]],
+peoples:[
+['4 — Major Pre-colonial States',`<ul><li><strong>Kanem-Borno:</strong> began around Lake Chad in the 9th century and lasted nearly a thousand years. The Saifawa (Sefuwa) dynasty ruled with the title Mai. Mai Umme Jilmi accepted Islam in the 11th century. Shehu Muhammad al-Kanemi defended Borno against the Sokoto Jihad and founded the El-Kanemi dynasty.</li><li><strong>Hausa Bakwai:</strong> Daura, Kano, Katsina, Zazzau (Zaria), Gobir, Rano and Biram. Southern terminals of the Trans-Saharan trade: they exported leather, dyed cloth, kola and slaves for salt, horses and books.</li><li><strong>Sokoto Jihad (1804):</strong> led by Sheikh Usman dan Fodio against religious syncretism and heavy taxation (beginning in Gobir). It created the Sokoto Caliphate, run through Emirates under the Sultan.</li><li><strong>Old Oyo Empire:</strong> rose in the 14th century; powerful cavalry; controlled routes to Porto-Novo and Badagry; weakened by constitutional crises and Fulani pressure in the early 19th century.</li><li><strong>Benin Kingdom:</strong> centralized forest kingdom under the Oba; current dynasty from Eweka I (son of Oranmiyan). Oba Ewuare the Great expanded it, organized artisan guilds and opened relations with Portugal in 1485.</li></ul>`],
+['5 — Yoruba, Hausa and Igbo Compared',`<div class="tw"><table><tr><th></th><th>Yoruba</th><th>Hausa/Fulani</th><th>Igbo</th></tr>
+<tr><td>Origin</td><td>Oduduwa legend; Ile-Ife is the cradle</td><td>Bayajidda legend: killed the snake at the Daura well, married Queen Daurama</td><td>Nri tradition: Eri descended from the sky; son Nri set ritual authority and Omenala</td></tr>
+<tr><td>Politics</td><td>Constitutional monarchy; Oyo’s Alaafin checked by the Oyomesi (7 kingmakers led by the Bashorun) and Ogboni. Empty calabash meant the king must die</td><td>Sarki with Galadima, Madawaki, Waziri; after 1804 Emirs under Sharia, Jangali cattle tax, Kharaj land tax, Alkali courts</td><td>Acephalous village democracy (“Igbo enwe eze”); Oha na Eze, Okpara, elders, Ozo titleholders, age grades, Umuada</td></tr>
+<tr><td>Religion</td><td>Olodumare/Olorun; Orisha such as Ogun, Sango, Osun; Ifa divination</td><td>Bori spirit possession, then Islam (14th century via Wangarawa traders; entrenched after 1804)</td><td>Chukwu/Chineke; Ala (earth goddess); Chi; ancestors (Ndichie)</td></tr>
+<tr><td>Arts</td><td>Ife heads, Aso-Oke, Adire, Dundun talking drum</td><td>Kano dyed leather, Babban Riga, Zaria mud architecture, brassware</td><td>Igbo-Ukwu bronzes, Ikenga, Uli murals, Akwete cloth, Mmanwu</td></tr></table></div>`],
+['6 — Ethnic Minority Groups',`<p>Nigeria has over 250 ethnic groups. Minorities form about one-third of the population, mainly in the Middle Belt and Niger Delta.</p>
+<div class="tw"><table><tr><th>Group</th><th>Key facts</th></tr>
+<tr><td>Tiv</td><td>Largest Middle Belt group; segmentary, no kings; compounds (Ya) led by Orya; age-sets (Kwav); Tor Tiv created by the British in 1946; Swange dance; Anger cloth</td></tr>
+<tr><td>Nupe</td><td>Niger/Kaduna rivers; united by Tsoede in the 16th century; Etsu Nupe at Bida; glass beads, brass</td></tr>
+<tr><td>Igala</td><td>Idah, Kogi; ruler is the Attah Igala; links with Benin, Yoruba and Jukun</td></tr>
+<tr><td>Jukun</td><td>Wukari; heirs of the Kwararafa Confederacy; divine king Aku Uka</td></tr>
+<tr><td>Kanuri</td><td>Borno and Yobe; builders of Kanem-Borno; Islamic scholarship</td></tr>
+<tr><td>Ijaw/Izon</td><td>Fourth largest group; earliest Delta settlers; Canoe House (Wari) system; Bonny, Nembe, Kalabari, Opobo; King Jaja rose from slavery</td></tr>
+<tr><td>Efik and Ibibio</td><td>Ekpe (Leopard) secret society ruled Old Calabar; Nsibidi writing</td></tr>
+<tr><td>Itsekiri, Urhobo, Isoko</td><td>Itsekiri monarchy under the Olu of Warri with early Portuguese contact; Urhobo and Isoko clans rich in palm oil and masquerades</td></tr></table></div>`]],
+colonial:[
+['7 — Advent of Colonial Rule',`<ul><li><strong>Phase 1 (1800–1850) explorers and missionaries:</strong> Mungo Park, Clapperton and the Lander brothers (1830 proved the Niger enters the Atlantic through the Oil Rivers). CMS, Methodist and Presbyterian missions arrived at Badagry (1842), Abeokuta and Calabar.</li><li><strong>Phase 2 (1850–1899) commercial monopoly:</strong> Sir George Taubman Goldie merged firms into the United African Company, which became the Royal Niger Company with a Royal Charter in 1886. It had its own army, courts and customs.</li><li><strong>Phase 3 (1851–1903) gunboat diplomacy and conquest.</strong></li></ul>
+<div class="tw"><table><tr><th>Year</th><th>Event</th></tr>
+<tr><td>1807</td><td>Britain abolishes the transatlantic slave trade</td></tr>
+<tr><td>1851 / 1861</td><td>Lagos bombarded (Kosoko deposed, Akitoye restored); annexed as a Crown Colony in August 1861 under Oba Dosunmu</td></tr>
+<tr><td>1884–85</td><td>Berlin Conference recognizes British claim on the Niger</td></tr>
+<tr><td>1887 / 1894</td><td>King Jaja of Opobo and Nana Olomu of Itsekiri deported</td></tr>
+<tr><td>1897</td><td>Punitive Expedition on Benin; Oba Ovonramwen exiled to Calabar; bronzes looted</td></tr>
+<tr><td>1900–1903</td><td>RNC charter revoked 1 Jan 1900; Lugard’s WAFF conquers Bida, Kontagora, Kano, Sokoto; Sultan Attahiru I beaten at Burmi (July 1903)</td></tr></table></div>`],
+['8 — Indirect Rule',`<p>A policy developed by <strong>Lord Lugard</strong> in which British officers ruled through existing kings, chiefs and native courts.</p>
+<div class="keybox"><strong>Reasons:</strong> (1) shortage of British personnel (tropical disease); (2) limited funds, colonies had to pay for themselves; (3) vast area and poor communications; (4) well-organized institutions in the North.</div>
+<ul><li><strong>North (highly successful):</strong> the Caliphate already had Emirs, taxation and Alkali courts; Lugard removed military power and sovereignty but kept administration under British Residents.</li><li><strong>West (partly successful):</strong> Obas were constitutional monarchs; British backing made them autocratic, causing the Iseyin-Okeiho Rising (1916) and Abeokuta/Adubi War (1918).</li><li><strong>East (failed):</strong> Igbo society had no kings; the British appointed unpopular Warrant Chiefs and imposed taxation, leading to the 1929 Aba Women’s Riot (Ogu Umunwanyi), after which the Warrant Chief system was abolished.</li></ul>`],
+['9 — Evolution of Nigeria as a Political Unit',`<div class="tw"><table><tr><th>Date</th><th>Development</th></tr>
+<tr><td>1861</td><td>Colony of Lagos annexed</td></tr>
+<tr><td>1900</td><td>Three units: Colony and Protectorate of Lagos, Protectorate of Southern Nigeria, Protectorate of Northern Nigeria</td></tr>
+<tr><td>May 1906</td><td>Lagos merged with Southern Nigeria, leaving North and South</td></tr>
+<tr><td>1 Jan 1914</td><td>Lugard amalgamated North and South into Nigeria</td></tr></table></div>
+<p>The name “Nigeria” (Niger Area) was suggested in an 1897 Times article by journalist <strong>Flora Shaw</strong>, later Lugard’s wife.</p>
+<div class="keybox"><strong>Why 1914?</strong> Mainly economic. The South had revenue surpluses from customs and liquor duties while the landlocked North ran deficits. Amalgamation let Britain use Southern surpluses to fund the North and build railways (Kano–Lagos, Enugu–Port Harcourt). Politically, North and South kept separate systems, seeding regional division.</div>`]],
+politics:[
+['10 — Political Parties',`<p>Party politics began after the <strong>1922 Clifford Constitution</strong>, which introduced the elective principle: 3 seats for Lagos and 1 for Calabar.</p>
+<div class="tw"><table><tr><th>Party</th><th>Year</th><th>Leaders</th><th>Notes</th></tr>
+<tr><td>NNDP</td><td>1923</td><td>Herbert Macaulay</td><td>First party; Lagos-based; won all 3 Lagos seats in 1923, 1928, 1933</td></tr>
+<tr><td>NYM</td><td>1934/36</td><td>Ernest Ikoli, Samuel Akinsanya, H.O. Davies, J.C. Vaughan, Azikiwe</td><td>First truly pan-Nigerian; beat NNDP in 1938; split in 1941</td></tr>
+<tr><td>NCNC</td><td>1944</td><td>Macaulay (President), Azikiwe (Secretary)</td><td>Coalition against the 1946 Richards Constitution; strong in the East</td></tr>
+<tr><td>AG</td><td>1951</td><td>Awolowo, S.L. Akintola</td><td>From Egbe Omo Oduduwa; West; federalism and free primary education (1955)</td></tr>
+<tr><td>NPC</td><td>1951</td><td>Ahmadu Bello, Tafawa Balewa</td><td>From Jam’iyyar Mutanen Arewa; “One North, One People”; led federal government at independence</td></tr>
+<tr><td>NEPU / UMBC</td><td>1950 / 1955</td><td>Aminu Kano / Joseph Tarka</td><td>NEPU spoke for Northern commoners (Talakawa); UMBC wanted a Middle Belt state</td></tr></table></div>`],
+['11 — Nationalism and Independence',`<p>Nationalism is the organized struggle of a colonized people to end foreign rule. Early resistance came from rulers such as Jaja, Nana, Ovonramwen and Attahiru; after World War I it was led by educated elites, journalists and unionists.</p>
+<h3>Causes</h3>
+<ul><li><strong>Internal:</strong> racial discrimination (European Reservations, blocked senior posts), exploitation by firms like UAC, and the press (Azikiwe’s West African Pilot, 1937; Macaulay’s Lagos Daily News).</li><li><strong>External:</strong> World War II, the 1941 Atlantic Charter, WASU (Ladipo Solanke), and independence of India (1947) and Ghana (1957).</li><li><strong>Labour and youth:</strong> the 1945 General Strike (Michael Imoudu) and the Zikist Movement (1946).</li></ul>
+<h3>Constitutional progression</h3>
+<div class="tw"><table><tr><th>Year</th><th>Constitution / event</th></tr>
+<tr><td>1922</td><td>Clifford: elective principle (4 seats), Legislative Council for the South</td></tr>
+<tr><td>1946</td><td>Richards: North and South in one Legislative Council; three regions</td></tr>
+<tr><td>1951</td><td>Macpherson: wide consultation, regional legislatures, Nigerian ministers</td></tr>
+<tr><td>1954</td><td>Lyttelton: full federalism (Exclusive, Concurrent, Residual lists); Lagos a federal territory</td></tr>
+<tr><td>1957–59</td><td>Self-government for East and West (1957) and North (March 1959); Willink Commission (1958) on minorities</td></tr>
+<tr><td>1 Oct 1960</td><td>Independence: Balewa Prime Minister, Azikiwe Governor-General</td></tr>
+<tr><td>1 Oct 1963</td><td>Republic: Azikiwe first President</td></tr></table></div>`]],
+military:[
+['12 — Nation-building Challenges (First Republic)',`<p>Nation building means forging a cohesive identity and shared loyalty. The First Republic (1960–66) suffered from structural faults inherited from colonialism.</p>
+<ul><li><strong>Asymmetrical federalism and ethnic politics:</strong> NPC, NCNC and AG were regional and ethnic; the North was bigger than East and West combined, feeding fears of domination.</li><li><strong>Crises:</strong> the 1962 Action Group split (Awolowo vs Akintola) and Awolowo’s trial, the disputed census, the boycotted 1964 federal election, and the 1965 Western Region crisis (“Operation Wetie”).</li></ul>`],
+['13 — Military Intervention (1966–1999)',`<ul><li><strong>15 Jan 1966 coup:</strong> led by Major Chukwuma Nzeogwu. Balewa, Ahmadu Bello, Akintola and Okotie-Eboh were killed. Maj.-Gen. J.T.U. Aguiyi-Ironsi became first Military Head of State; Decree 34 (May 1966) replaced federalism with a unitary system.</li><li><strong>29 July 1966 counter-coup:</strong> Ironsi and Lt.-Col. Adekunle Fajuyi killed; Lt.-Col. Yakubu Gowon took over and restored federalism.</li></ul>
+<div class="tw"><table><tr><th>Ruler</th><th>Period and key facts</th></tr>
+<tr><td>Murtala Mohammed</td><td>1975–76: overthrew Gowon; 7 new states (19 total); started the move to Abuja; killed 13 Feb 1976</td></tr>
+<tr><td>Olusegun Obasanjo</td><td>1976–79: handed over to Shehu Shagari on 1 Oct 1979 (Second Republic)</td></tr>
+<tr><td>Muhammadu Buhari</td><td>Dec 1983–Aug 1985: toppled the Second Republic</td></tr>
+<tr><td>Ibrahim Babangida</td><td>1985–93: SAP; annulled the 12 June 1993 election won by M.K.O. Abiola; Shonekan’s Interim National Government</td></tr>
+<tr><td>Sani Abacha</td><td>Nov 1993–June 1998: died in office</td></tr>
+<tr><td>Abdulsalami Abubakar</td><td>1998–99: handed power to Obasanjo on 29 May 1999 (Fourth Republic)</td></tr></table></div>`],
+['14 — The Nigerian Civil War (1967–1970)',`<div class="keybox"><strong>Dates:</strong> 6 July 1967 to 15 January 1970 (30 months). More than a million died, mostly from blockade starvation.</div>
+<ul><li><strong>Causes:</strong> 1966 killings of Easterners in the North; failure of the January 1967 Aburi Accord (in Ghana, between Gowon and Ojukwu); Gowon’s creation of 12 states on 27 May 1967; Ojukwu’s declaration of Biafra on 30 May 1967.</li><li><strong>End:</strong> Ojukwu went into exile in Ivory Coast; Maj.-Gen. Philip Effiong surrendered on 15 Jan 1970. Gowon declared “No Victor, No Vanquished”.</li></ul>`]],
+rights:[
+['15 — Trade, Self-reliance and Apprenticeship',`<p><strong>Economic self-reliance</strong> means relying mainly on a country’s own skills, technology, agriculture and resources rather than imports, aid or a single commodity like crude oil.</p>
+<ul><li><strong>Indigenous trade:</strong> Trans-Saharan trade in the North; riverine trade on the Niger, Benue and Cross. Periodic markets (Igbo 4-day week: Eke, Orie, Afor, Nkwo; Yoruba 5-day). Currencies: cowries, manillas, brass rods, iron bars, salt.</li><li><strong>Apprenticeship:</strong> youths learned crafts under master artisans. The Igbo <strong>Igba Boi</strong> system has the apprentice serve an Oga without pay, then receive start-up capital (Idu Ulo).</li><li><strong>Skills and development:</strong> TVET, digital skills, agro-processing and SMEs make graduates job creators and reduce import dependence.</li></ul>`],
+['16 — Social Justice',`<p>Fairness in how a society distributes wealth, opportunities, rights, duties and power so that no one is marginalized by ethnicity, religion, gender or class.</p>
+<div class="tw"><table><tr><th>Type</th><th>Meaning</th></tr>
+<tr><td>Distributive</td><td>Fair sharing of resources and offices. Nigeria: Federal Character Principle, Section 14(3), and the Federal Character Commission</td></tr>
+<tr><td>Procedural</td><td>Fair process and due process; equal treatment before the law</td></tr>
+<tr><td>Retributive (corrective)</td><td>Fair, proportionate punishment of offenders</td></tr>
+<tr><td>Restorative</td><td>Healing victims and repairing communal harm</td></tr></table></div>
+<p>Where justice exists, patriotism grows, restiveness falls and skilled people stay to build the nation.</p>`],
+['17 — Judiciary and Fundamental Rights',`<p>The judiciary is the third arm of government (with Executive and Legislature): it interprets the Constitution and laws, settles disputes and protects rights.</p>
+<ul><li><strong>Supreme Court:</strong> highest and final court, headed by the Chief Justice of Nigeria.</li><li><strong>Court of Appeal:</strong> hears appeals; first instance for presidential election petitions.</li><li><strong>Superior courts of record:</strong> Federal High Court, FCT and State High Courts, National Industrial Court, Sharia Court of Appeal, Customary Court of Appeal.</li><li><strong>Lower courts:</strong> Magistrate, District, Area and Customary Courts.</li></ul>
+<div class="tw"><table><tr><th>Section</th><th>Right (Chapter IV, 1999 Constitution)</th></tr>
+<tr><td>33</td><td>Life</td></tr><tr><td>34</td><td>Dignity of the human person (no torture, slavery or forced labour)</td></tr>
+<tr><td>35</td><td>Personal liberty (no arbitrary arrest; court within a reasonable time)</td></tr>
+<tr><td>36</td><td>Fair hearing; presumption of innocence</td></tr>
+<tr><td>37</td><td>Private and family life</td></tr><tr><td>38</td><td>Thought, conscience and religion</td></tr>
+<tr><td>39</td><td>Expression and the press</td></tr><tr><td>40</td><td>Peaceful assembly and association</td></tr>
+<tr><td>41</td><td>Freedom of movement</td></tr><tr><td>42</td><td>Freedom from discrimination</td></tr>
+<tr><td>43 and 44</td><td>Property: acquire and own; no compulsory acquisition without prompt compensation</td></tr></table></div>`],
+['18 — Norms, Values and Citizenship',`<ul><li><strong>Folkways:</strong> everyday customs and etiquette; mild disapproval.</li><li><strong>Mores:</strong> deeply held morals (against theft, murder, incest); strong condemnation.</li><li><strong>Laws:</strong> written norms enforced by the state.</li></ul>
+<p><strong>Core values:</strong> respect for elders, communal solidarity, hospitality, dignity of labour, honesty, sanctity of life, marital fidelity. <strong>Section 23</strong> lists the National Ethics: Discipline, Integrity, Dignity of Labour, Social Justice, Religious Tolerance, Self-reliance and Patriotism.</p>
+<div class="tw"><table><tr><th>Mode</th><th>Section</th><th>Key points</th></tr>
+<tr><td>Birth</td><td>25</td><td>Automatic; born in Nigeria with a parent or grandparent from an indigenous community; or born abroad to a Nigerian parent</td></tr>
+<tr><td>Registration</td><td>26</td><td>President grants it to a foreign woman married to a Nigerian, or an adult born abroad with a Nigerian grandparent; good character and intent to live in Nigeria</td></tr>
+<tr><td>Naturalization</td><td>27</td><td>Qualified adult foreigner of good character, 15 years’ residence, assimilated into a community, useful to Nigeria</td></tr></table></div>`]],
+reorient:[
+['19 — Duties, Languages and Social Vices',`<p><strong>Duties (Section 24):</strong> obey the Constitution, respect the flag, anthem, pledge and authorities, protect public property, respect others’ rights, serve the community, help law enforcement, declare income honestly and pay taxes.</p>
+<p><strong>Indigenous languages:</strong> the National Policy on Education requires early childhood and lower primary teaching in the mother tongue, with Hausa, Igbo and Yoruba encouraged alongside English as official language.</p>
+<ul><li><strong>Campus cultism:</strong> began peacefully in 1952 at University College Ibadan when Wole Soyinka and six others founded the Pyrates Confraternity (Seadogs). By the 1980s splinter groups became violent. Effects: death, injury, expulsion, criminal records, disrupted calendars.</li><li><strong>Kidnapping and banditry:</strong> driven by unemployment, greed, illegal arms, drugs and weak rural policing.</li><li><strong>Others:</strong> examination malpractice, internet fraud (“Yahoo-Yahoo”), drug abuse, corruption, ethno-religious intolerance.</li></ul>`],
+['20 — The 3 Rs and National Re-orientation',`<p><strong>Value re-orientation</strong> is a deliberate effort to turn negative or divisive attitudes into patriotic, ethical behaviour.</p>
+<div class="keybox"><strong>The 3 Rs (Gowon, 1970):</strong> Reconciliation (amnesty, reintegration), Rehabilitation (care, resettlement, orphans) and Reconstruction (roads, bridges such as the Niger Bridge, schools, power).</div>
+<div class="tw"><table><tr><th>Programme</th><th>Year</th><th>Leader</th><th>Purpose</th></tr>
+<tr><td>OFN</td><td>1976</td><td>Obasanjo</td><td>Operation Feed the Nation; backyard and school farming</td></tr>
+<tr><td>Green Revolution</td><td>1980</td><td>Shagari</td><td>Mechanization, seeds, loans, River Basin Authorities</td></tr>
+<tr><td>Austerity Measures</td><td>1982</td><td>Shagari</td><td>Economic Stabilization Act after oil price collapse</td></tr>
+<tr><td>WAI / WAIC</td><td>1984 / 1994</td><td>Buhari / Abacha</td><td>War Against Indiscipline (and Corruption): queues, punctuality, sanitation</td></tr>
+<tr><td>MAMSER</td><td>1987</td><td>Babangida (Jerry Gana)</td><td>Mass mobilization for self-reliance, social justice and economic recovery</td></tr>
+<tr><td>NOA</td><td>1993</td><td>Decree 100</td><td>National Orientation Agency, a permanent parastatal in all 774 LGAs</td></tr></table></div>`],
+['21 — Current Developments',`<ul><li><strong>Democracy:</strong> uninterrupted civilian rule since 29 May 1999; BVAS and IReV; Not Too Young To Run Act; debates on restructuring, state police and local government autonomy.</li><li><strong>Economy and tech:</strong> diversification from oil; fuel subsidy removal and forex unification; fintechs such as Paystack, Flutterwave, Interswitch and Moniepoint in Lagos and Abuja.</li><li><strong>Culture:</strong> Afrobeats (Burna Boy, Wizkid, Davido, Rema, Tems, Asake) and Nollywood give global soft power.</li><li><strong>Challenges:</strong> insurgency in the North-East, banditry and kidnapping, inflation, “Japa” emigration, desertification and flooding.</li></ul>
+<div class="infobox"><strong>Revision checklist:</strong> define culture (Tylor); compare Alaafin/Oyomesi, Emirate and Igbo village democracy; know 1861, 1900, 1906, 1914, 1922, 1929, 1960, 1963, 1966, 1967–70, 1976, 1984, 1987, 1993, 1999; the three citizenship modes; Sections 33–44; and the 3 Rs versus OFN, Green Revolution, WAI, MAMSER and NOA.</div>`]]
+};
+function renderNotes(){
+  var tb='',rt='';
+  NOTE_TABS.forEach(function(t){
+    tb+='<button onclick="switchNotesSubtab(\''+t[0]+'\')" id="notes-sub-'+t[0]+'" class="notes-sub-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 transition-colors">'+t[1]+'</button>';
+    rt+='<div id="notes-'+t[0]+'" class="notes-content space-y-4 notes-section hidden">';
+    NOTES[t[0]].forEach(function(c){rt+='<div class="bg-white dark:bg-gray-800 rounded-2xl p-5 shadow-sm border"><h2 class="text-xl font-bold mb-3">'+c[0]+'</h2>'+c[1]+'</div>';});
+    rt+='</div>';
+  });
+  document.getElementById('notes-tabs').innerHTML=tb;
+  document.getElementById('notes-root').innerHTML=rt;
+}
+
+/* ════════ QUESTIONS (70) ════════ */
+function Q(q,o,a,e){return{q:q,opts:o.map(function(t,i){return String.fromCharCode(65+i)+") "+t;}),ans:a,exp:e||("Correct answer: "+o[a]+".")};}
+var allQuestions=[
+// Topic 0: Culture, History and Peoples (0-13)
+Q("Who defined culture as “that complex whole” in 1871?",["Bronisław Malinowski","Edward Burnett Tylor","Émile Durkheim","Franz Boas"],1),
+Q("Nok terracotta sculptures are an example of ___ culture.",["non-material","material","oral","ritual"],1),
+Q("Which of these is NOT a characteristic of culture?",["Learned","Shared","Dynamic","Biologically inherited"],3,"Culture is learned through socialization, not inherited biologically."),
+Q("Nigeria covers a landmass of about ___ square kilometres.",["923,768","356,669","1,200,000","653,000"],0),
+Q("Which country borders Nigeria to the west?",["Chad","Benin Republic","Cameroon","Niger"],1),
+Q("The Sahel Savanna belt of Nigeria is found around ___.",["the Niger Delta","the South-West","Lake Chad","the Middle Belt"],2),
+Q("Which scholars pioneered the disproving of the myth that Africa had no history?",["Azikiwe and Awolowo","Kenneth Dike and Jacob Ajayi","Lugard and Clifford","Tylor and Shaw"],1),
+Q("Nok culture is famous for the oldest life-sized ___ in sub-Saharan Africa.",["bronze heads","terracotta sculptures","ivory masks","iron plaques"],1),
+Q("The Igbo-Ukwu bronzes were excavated by ___.",["Thurstan Shaw","Frank Willett","Mungo Park","Hugh Clapperton"],0),
+Q("Thousands of royal brass plaques and the Benin Earthworks (Iya) come from ___.",["Ile-Ife","Benin City","Igbo-Ukwu","Nok"],1),
+Q("Which of these is a written source of early Nigerian history?",["Oriki chants","Arabic chronicles of Ibn Battuta","Nok terracotta","Benin plaques"],1),
+Q("Which of these is an example of non-material culture?",["Aso-Oke","Talking drum","Proverbs","Benin plaques"],2),
+Q("Nigeria contains over ___ distinct ethnic groups.",["50","120","250","1,000"],2),
+Q("Culture is acquired mainly through ___.",["genes","socialization","instinct","climate"],1),
+// Topic 1: Pre-colonial politics and ethnic groups (14-25)
+Q("The Kanem-Borno Empire was first ruled by the ___ dynasty.",["Saifawa","Fulani","Oyomesi","Nri"],0),
+Q("Which of these is one of the Hausa Bakwai?",["Ife","Kano","Oyo","Nri"],1),
+Q("The 1804 Sokoto Jihad was led by ___.",["Shehu al-Kanemi","Usman dan Fodio","Bayajidda","Tsoede"],1),
+Q("In the Bayajidda legend, the hero married Queen ___ of Daura.",["Daurama","Amina","Moremi","Orompoto"],0),
+Q("The Oyomesi in Oyo were the 7 kingmakers led by the ___.",["Bashorun","Ooni","Sardauna","Etsu"],0),
+Q("In Oyo, presenting an empty calabash to the Alaafin meant he should ___.",["be rewarded","abdicate by death","go to war","hold a festival"],1),
+Q("The pre-colonial Igbo political system is often described as ___.",["acephalous","monarchical","feudal","theocratic"],0,"Acephalous means without a centralized king (“Igbo enwe eze”)."),
+Q("The Supreme Creator in Igbo belief is ___.",["Chukwu","Olodumare","Allah","Osanobua"],0),
+Q("The culture hero who united the Nupe in the 16th century was ___.",["Tsoede","Eri","Oranmiyan","Ewuare"],0),
+Q("The largest ethnic group in the Middle Belt is the ___.",["Tiv","Nupe","Igala","Jukun"],0),
+Q("Old Calabar was governed by the ___ secret society.",["Ekpe","Ogboni","Poro","Oro"],0),
+Q("Which Benin Oba opened diplomatic relations with Portugal in 1485?",["Ewuare the Great","Ovonramwen","Eweka I","Akenzua"],0),
+// Topic 2: Colonial rule and the making of Nigeria (26-39)
+Q("Britain abolished the transatlantic slave trade in ___.",["1807","1851","1861","1900"],0),
+Q("The Lander brothers proved in 1830 that the River Niger empties into ___.",["Lake Chad","the Atlantic through the Oil Rivers","the Red Sea","the Congo"],1),
+Q("The Royal Niger Company received its Royal Charter in ___.",["1879","1886","1900","1914"],1),
+Q("Who merged British firms into the United African Company?",["George Goldie","Frederick Lugard","Hugh Clifford","Herbert Macaulay"],0),
+Q("Lagos became a British Crown Colony in ___.",["1851","1861","1886","1906"],1),
+Q("King Jaja of Opobo was deported in ___.",["1887","1894","1897","1903"],0),
+Q("The 1897 Punitive Expedition was launched against ___.",["Sokoto","Benin","Bonny","Oyo"],1),
+Q("Sultan Attahiru I was defeated at the Battle of Burmi in ___.",["1900","1903","1906","1914"],1),
+Q("Who introduced the indirect rule policy in Nigeria?",["Yakubu Gowon","Frederick Lugard","J.T.U. Aguiyi-Ironsi","Olusegun Obasanjo"],1),
+Q("One reason for introducing indirect rule was the ___.",["abundance of British staff","shortage of British personnel and funds","desire to promote democracy","wish to abolish chiefs"],1),
+Q("Indirect rule was most successful in the ___.",["North","West","East","Lagos Colony"],0,"The Caliphate already had Emirs, taxation and Alkali courts."),
+Q("The Warrant Chief system that led to the 1929 Aba Women’s Riot operated in the ___.",["West","East","North","Middle Belt"],1),
+Q("The Northern and Southern Protectorates were amalgamated on 1 January ___.",["1906","1912","1914","1922"],2),
+Q("Who suggested the name “Nigeria” in 1897?",["Frederick Lugard","Flora Shaw","George Goldie","Hugh Clifford"],1),
+// Topic 3: Parties, nationalism and independence (40-49)
+Q("Nigeria’s first political party was the ___.",["NNDP","NCNC","AG","NPC"],0),
+Q("The 1922 Clifford Constitution introduced the ___ principle.",["elective","federal","regional","republican"],0),
+Q("In 1944 the NCNC was formed with Herbert Macaulay as President and ___ as Secretary.",["Nnamdi Azikiwe","Obafemi Awolowo","Ahmadu Bello","Aminu Kano"],0),
+Q("The Action Group grew out of the cultural group ___.",["Egbe Omo Oduduwa","Jam’iyyar Mutanen Arewa","Zikist Movement","WASU"],0),
+Q("The motto of the Northern People’s Congress was ___.",["One Nigeria","One North, One People","Unity and Faith","Freedom for All"],1),
+Q("The Northern Elements Progressive Union (NEPU) was led by ___.",["Aminu Kano","Joseph Tarka","Ernest Ikoli","Michael Imoudu"],0),
+Q("The 1946 Richards Constitution divided Nigeria into ___ regions.",["3","4","12","19"],0),
+Q("The 1954 Lyttelton Constitution introduced ___.",["a unitary system","full federalism","a republic","military rule"],1),
+Q("Who was Nigeria’s Prime Minister at independence on 1 October 1960?",["Abubakar Tafawa Balewa","Nnamdi Azikiwe","Obafemi Awolowo","Ahmadu Bello"],0),
+Q("Nigeria became a Republic in 1963 with ___ as first President.",["Nnamdi Azikiwe","Tafawa Balewa","Yakubu Gowon","Shehu Shagari"],0),
+// Topic 4: Military rule, civil war and nation building (50-59)
+Q("The first military coup on 15 January 1966 was led by Major ___.",["Chukwuma Nzeogwu","Yakubu Gowon","Odumegwu Ojukwu","Murtala Mohammed"],0),
+Q("Who became Head of State after the first military coup?",["Yakubu Gowon","J.T.U. Aguiyi-Ironsi","Murtala Mohammed","Olusegun Obasanjo"],1),
+Q("Decree 34 of 1966 replaced federalism with a ___ system.",["unitary","parliamentary","republican","regional"],0),
+Q("Gowon created how many states on 27 May 1967?",["6","12","19","21"],1),
+Q("The Nigerian Civil War lasted about ___.",["12 months","30 months","5 years","6 months"],1,"It ran from 6 July 1967 to 15 January 1970."),
+Q("The 1967 Aburi Accord was brokered in ___.",["Ghana","Togo","Cameroon","Ivory Coast"],0),
+Q("Ojukwu declared the Republic of Biafra on ___.",["27 May 1967","30 May 1967","6 July 1967","15 January 1970"],1),
+Q("Who annulled the 12 June 1993 presidential election?",["Sani Abacha","Ibrahim Babangida","Ernest Shonekan","Abdulsalami Abubakar"],1),
+Q("Murtala Mohammed’s creation of 7 states raised the total to ___.",["19","21","30","36"],0),
+Q("The Fourth Republic began on 29 May 1999 under President ___.",["Olusegun Obasanjo","Abdulsalami Abubakar","Shehu Shagari","Muhammadu Buhari"],0),
+// Topic 5: Justice, rights, citizenship and re-orientation (60-69)
+Q("Which of these is NOT one of the 3 Rs?",["Reconciliation","Rehabilitation","Retribution","Reconstruction"],2),
+Q("Operation Feed the Nation (OFN) was launched in 1976 by ___.",["Olusegun Obasanjo","Shehu Shagari","Sani Abacha","Ibrahim Babangida"],0),
+Q("The Green Revolution of 1980 was introduced by President ___.",["Shehu Shagari","Murtala Mohammed","Muhammadu Buhari","Yakubu Gowon"],0),
+Q("The War Against Indiscipline (1984) was established by ___.",["Buhari and Idiagbon","Sani Abacha","Ibrahim Babangida","Olusegun Obasanjo"],0),
+Q("The National Orientation Agency was established by Decree ___ of 1993.",["100","34","14","24"],0),
+Q("MAMSER was set up in 1987 under General ___.",["Ibrahim Babangida","Sani Abacha","Yakubu Gowon","Murtala Mohammed"],0),
+Q("Fundamental rights are in Chapter IV, Sections ___ of the 1999 Constitution.",["13–24","33–44","1–12","45–60"],1),
+Q("Section 36 of the 1999 Constitution guarantees the right to ___.",["life","fair hearing","movement","property"],1),
+Q("Citizenship by birth is provided for in Section ___.",["25","26","27","24"],0),
+Q("Citizenship by naturalization requires about ___ years of residence.",["5","10","15","20"],2)
+];
+
+/* ════════ REVISION CARDS ════════ */
+var reviseData=[
+{title:"Culture (Tylor, 1871)",content:"“That complex whole” of knowledge, belief, art, morals, law and custom. Learned, shared, symbolic, dynamic, adaptive.",cat:"Culture"},
+{title:"Archaeological Sites",content:"Nok (terracotta, iron), Igbo-Ukwu (Thurstan Shaw, bronzes), Ile-Ife (heads), Benin (plaques, Iya earthworks).",cat:"History"},
+{title:"Pre-colonial States",content:"Kanem-Borno (Saifawa), Hausa Bakwai, Sokoto Caliphate (1804), Old Oyo, Benin Kingdom.",cat:"History"},
+{title:"Three Political Systems",content:"Yoruba: Alaafin and Oyomesi. Hausa: Emirate under Sharia. Igbo: acephalous village democracy.",cat:"Peoples"},
+{title:"Origin Legends",content:"Yoruba: Oduduwa at Ile-Ife. Hausa: Bayajidda at Daura. Igbo: Eri and Nri.",cat:"Peoples"},
+{title:"Ethnic Minorities",content:"Tiv, Nupe (Tsoede), Igala (Attah), Jukun (Aku Uka), Kanuri, Ijaw (Wari), Efik and Ibibio (Ekpe), Itsekiri.",cat:"Peoples"},
+{title:"Colonial Conquest",content:"1851 Lagos bombarded; 1861 annexed; 1887 Jaja deported; 1894 Nana; 1897 Benin; 1903 Burmi.",cat:"Colonial"},
+{title:"Indirect Rule",content:"Lugard’s system. Success: North. Partial: West. Failure: East (Warrant Chiefs, 1929 Aba Women’s Riot).",cat:"Colonial"},
+{title:"Amalgamation",content:"1906 Lagos plus Southern Nigeria; 1914 North plus South. Economic motive: Southern surplus funds Northern deficit.",cat:"Colonial"},
+{title:"Political Parties",content:"NNDP 1923, NYM 1934, NCNC 1944, NEPU 1950, AG and NPC 1951, UMBC 1955.",cat:"Politics"},
+{title:"Constitutions",content:"1922 Clifford, 1946 Richards, 1951 Macpherson, 1954 Lyttelton, Independence 1960, Republic 1963.",cat:"Politics"},
+{title:"Nationalism Causes",content:"Discrimination, UAC exploitation, press, World War II, Atlantic Charter, WASU, 1945 strike, Zikists.",cat:"Politics"},
+{title:"Coups of 1966",content:"15 Jan: Nzeogwu; Ironsi head of state. 29 July: counter-coup; Gowon head of state.",cat:"Military"},
+{title:"Military Rulers",content:"Gowon, Murtala (19 states), Obasanjo, Buhari, Babangida, Abacha, Abubakar.",cat:"Military"},
+{title:"Civil War",content:"6 July 1967 to 15 Jan 1970. Aburi, 12 states, Biafra 30 May 1967. “No Victor, No Vanquished”.",cat:"Military"},
+{title:"Types of Justice",content:"Distributive, procedural, retributive, restorative. Federal Character: Section 14(3).",cat:"Rights"},
+{title:"Fundamental Rights",content:"Sections 33–44: life, dignity, liberty, fair hearing, privacy, religion, expression, assembly, movement, discrimination, property.",cat:"Rights"},
+{title:"Citizenship",content:"Birth (s.25), Registration (s.26), Naturalization (s.27, 15 years).",cat:"Rights"},
+{title:"National Ethics (s.23)",content:"Discipline, Integrity, Dignity of Labour, Social Justice, Religious Tolerance, Self-reliance, Patriotism.",cat:"Values"},
+{title:"The 3 Rs",content:"Reconciliation, Rehabilitation, Reconstruction (Gowon, 1970).",cat:"Values"},
+{title:"Re-orientation Programmes",content:"OFN 1976, Green Revolution 1980, Austerity 1982, WAI 1984, MAMSER 1987, NOA 1993.",cat:"Values"}
+];
+
+/* ════════ STATE ════════ */
+var answeredQuestions={},submittedQuestions=false,practiceMode='practice';
+var examActive=false,examTimer=null,examSeconds=0,currentQuestionIndex=0;
+var svgTrophy='<svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="#F4C95D" stroke-width="1.5"><path d="M6 9H4a2 2 0 01-2-2V5a2 2 0 012-2h2"/><path d="M18 9h2a2 2 0 002-2V5a2 2 0 00-2-2h-2"/><path d="M6 3h12v6a6 6 0 01-12 0V3z"/><path d="M12 15v4"/><path d="M8 21h8"/></svg>';
+var svgStar='<svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="1.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
+var svgBook='<svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="#6E5AE6" stroke-width="1.5"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>';
+
+/* ════════ GLOBALS ════════ */
+window.switchTab=function(tab,btn){
+  var ps=document.querySelectorAll('[id^="panel-"]');
+  for(var i=0;i<ps.length;i++){ps[i].classList.add('panel-hidden');ps[i].classList.remove('panel-visible');}
+  var p=document.getElementById('panel-'+tab);
+  if(p){p.classList.remove('panel-hidden');p.classList.add('panel-visible');}
+  var ts=document.querySelectorAll('.nav-tab');
+  for(var j=0;j<ts.length;j++){ts[j].classList.remove('bg-brand-100','dark:bg-brand-900/40','text-brand-700','dark:text-brand-300','active');}
+  if(btn){btn.classList.add('bg-brand-100','dark:bg-brand-900/40','text-brand-700','dark:text-brand-300','active');}
+  if(tab==='practice'){buildQuestionView();updateStatsDisplay();}
+  if(tab==='revise'){buildReviseGrid();}
+  if(tab==='study'){studyHome();}
+  if(tab==='flip'){flipBuild();}
+  window.scrollTo({top:0,behavior:'smooth'});
+};
+window.switchNotesSubtab=function(sub){
+  var ss=document.getElementsByClassName('notes-section');
+  for(var i=0;i<ss.length;i++){ss[i].classList.add('hidden');}
+  var t=document.getElementById('notes-'+sub);
+  if(t){t.classList.remove('hidden');}
+  var bs=document.getElementsByClassName('notes-sub-btn');
+  for(var j=0;j<bs.length;j++){
+    var b=bs[j];
+    if(b.id==='notes-sub-'+sub){b.classList.add('bg-brand-100','dark:bg-brand-900/40','text-brand-700','dark:text-brand-300');b.classList.remove('bg-gray-100','dark:bg-gray-700','text-gray-600','dark:text-gray-300');}
+    else{b.classList.remove('bg-brand-100','dark:bg-brand-900/40','text-brand-700','dark:text-brand-300');b.classList.add('bg-gray-100','dark:bg-gray-700','text-gray-600','dark:text-gray-300');}
+  }
+};
+window.toggleDarkMode=function(){document.documentElement.classList.toggle('dark');try{localStorage.setItem('darkMode',document.documentElement.classList.contains('dark')?'1':'0');}catch(e){}};
+try{var dm=localStorage.getItem('darkMode');if(dm==='1'||(dm===null&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark');}catch(e){}
+
+window.setPracticeMode=function(mode){
+  practiceMode=mode;
+  var p=document.getElementById('mode-practice-btn'),e=document.getElementById('mode-exam-btn');
+  if(mode==='practice'){p.classList.add('bg-brand-100','dark:bg-brand-900/40','text-brand-700');e.classList.remove('bg-brand-100','dark:bg-brand-900/40','text-brand-700');e.classList.add('bg-gray-100','dark:bg-gray-700','text-gray-600');}
+  else{e.classList.add('bg-brand-100','dark:bg-brand-900/40','text-brand-700');p.classList.remove('bg-brand-100','dark:bg-brand-900/40','text-brand-700');p.classList.add('bg-gray-100','dark:bg-gray-700','text-gray-600');}
+  if(mode==='exam'){document.getElementById('start-exam-btn').classList.remove('hidden');}
+  else{document.getElementById('start-exam-btn').classList.add('hidden');}
+  document.getElementById('timer-pill').classList.add('hidden');stopExamTimer();
+  resetAllAnswers();
+};
+window.openTimerModal=function(){document.getElementById('timer-modal').classList.remove('hidden');};
+window.closeTimerModal=function(){document.getElementById('timer-modal').classList.add('hidden');};
+window.startExamFromModal=function(){
+  var d=parseInt(document.getElementById('exam-duration-select').value);
+  if(examTimer)clearInterval(examTimer);
+  examSeconds=d*60;examActive=true;closeTimerModal();
+  document.getElementById('start-exam-btn').classList.add('hidden');
+  document.getElementById('timer-pill').classList.remove('hidden');
+  document.getElementById('stop-exam-btn').classList.remove('hidden');
+  updateTimerPill();
+  examTimer=setInterval(function(){examSeconds--;updateTimerPill();if(examSeconds<=0){stopExamTimer();submitAllAnswers();}},1000);
+};
+window.stopExam=function(){stopExamTimer();submitAllAnswers();};
+function stopExamTimer(){
+  if(examTimer)clearInterval(examTimer);
+  examTimer=null;examActive=false;
+  document.getElementById('timer-pill').classList.add('hidden');
+  document.getElementById('stop-exam-btn').classList.add('hidden');
+  document.getElementById('timer-pill').classList.remove('timer-warning','timer-danger');
+}
+function updateTimerPill(){
+  var m=Math.floor(Math.max(0,examSeconds)/60),s=Math.max(0,examSeconds)%60;
+  document.getElementById('timer-pill-display').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+  var pill=document.getElementById('timer-pill');
+  pill.classList.remove('timer-warning','timer-danger');
+  if(examSeconds<=60)pill.classList.add('timer-danger');
+  else if(examSeconds<=180)pill.classList.add('timer-warning');
+}
+
+function buildQuestionView(){
+  var q=allQuestions[currentQuestionIndex];
+  if(!q){document.getElementById('question-view').innerHTML='<p class="text-center text-gray-500 py-10">No questions loaded.</p>';return;}
+  var sel=answeredQuestions[currentQuestionIndex];
+  var h='<div class="flex items-start gap-3 mb-4"><span class="w-8 h-8 bg-brand-100 dark:bg-brand-900/40 text-brand-700 dark:text-brand-300 rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0">'+(currentQuestionIndex+1)+'</span><p class="text-base font-semibold">'+q.q+'</p></div><div class="grid grid-cols-1 sm:grid-cols-2 gap-2 ml-11">';
+  for(var j=0;j<q.opts.length;j++){
+    var cls='option-card rounded-xl px-4 py-3 text-sm flex items-center gap-3 bg-gray-50 dark:bg-gray-800/60';
+    if(submittedQuestions){if(j===q.ans)cls+=' correct';else if(sel===j&&sel!==q.ans)cls+=' wrong';}
+    else if(sel===j)cls+=' selected';
+    var ch=submittedQuestions?'':' onclick="window.selectAnswer('+currentQuestionIndex+','+j+')"';
+    h+='<div class="'+cls+'"'+ch+'><span class="w-7 h-7 rounded-full border-2 flex items-center justify-center text-xs font-bold flex-shrink-0">'+String.fromCharCode(65+j)+'</span><span>'+q.opts[j]+'</span></div>';
+  }
+  h+='</div>';
+  if(submittedQuestions){h+='<div class="ml-11 mt-3 bg-brand-50 dark:bg-brand-900/20 p-3 rounded-xl text-sm border border-brand-200 dark:border-brand-800">💡 '+q.exp+'</div>';}
+  document.getElementById('question-view').innerHTML=h;
+  buildNumberNavigator();
+  document.getElementById('prev-btn').disabled=(currentQuestionIndex===0);
+  document.getElementById('next-btn').disabled=(currentQuestionIndex===allQuestions.length-1);
+}
+function buildNumberNavigator(){
+  var h='';
+  for(var i=0;i<allQuestions.length;i++){
+    var c='number-nav';
+    if(i===currentQuestionIndex)c+=' active';else if(answeredQuestions[i]!==undefined)c+=' answered';
+    h+='<span class="'+c+'" onclick="window.jumpToQuestion('+i+')">'+(i+1)+'</span>';
+  }
+  document.getElementById('number-navigator').innerHTML=h;
+}
+window.navigateQuestion=function(d){var n=currentQuestionIndex+d;if(n>=0&&n<allQuestions.length){currentQuestionIndex=n;buildQuestionView();}};
+window.jumpToQuestion=function(i){currentQuestionIndex=i;buildQuestionView();};
+window.selectAnswer=function(qi,oi){if(submittedQuestions||(examActive&&examSeconds<=0))return;if(answeredQuestions[qi]===oi)delete answeredQuestions[qi];else answeredQuestions[qi]=oi;buildQuestionView();updateStatsDisplay();};
+function updateStatsDisplay(){
+  var c=Object.keys(answeredQuestions).length;
+  document.getElementById('answered-q-display').textContent=c;
+  document.getElementById('total-q-display').textContent=allQuestions.length;
+  document.getElementById('progress-bar-fill').style.width=(c/allQuestions.length*100)+'%';
+  if(!submittedQuestions){document.getElementById('score-display-mini').textContent='--';document.getElementById('percent-display-mini').textContent='--';}
+}
+window.submitAllAnswers=function(){
+  submittedQuestions=true;if(examActive)stopExamTimer();
+  var score=0;
+  for(var i=0;i<allQuestions.length;i++){if(answeredQuestions[i]===allQuestions[i].ans)score++;}
+  var total=allQuestions.length,percentage=total>0?Math.round(score/total*100):0;
+  document.getElementById('score-display-mini').textContent=score+'/'+total;
+  document.getElementById('percent-display-mini').textContent=percentage+'%';
+  buildQuestionView();showCongratsModal(score,percentage);
+  saveResult(score,total,percentage).catch(function(){});
+};
+window.resetAllAnswers=function(){
+  answeredQuestions={};submittedQuestions=false;currentQuestionIndex=0;
+  document.getElementById('score-display-mini').textContent='--';
+  document.getElementById('percent-display-mini').textContent='--';
+  buildQuestionView();updateStatsDisplay();
+};
+function showCongratsModal(score,percentage){
+  document.getElementById('congrats-score').textContent=score+' / '+allQuestions.length+' ('+percentage+'%)';
+  var ic=document.getElementById('congrats-icon'),tl=document.getElementById('congrats-title'),ms=document.getElementById('congrats-message');
+  if(percentage>=80){ic.innerHTML=svgTrophy;tl.textContent='Excellent!';ms.textContent='Outstanding performance. Keep it up!';}
+  else if(percentage>=60){ic.innerHTML=svgStar;tl.textContent='Good Effort!';ms.textContent='Solid result. Review notes and try again to improve.';}
+  else if(percentage>=40){ic.innerHTML=svgBook;tl.textContent='Keep Studying';ms.textContent='You are making progress. Focus on missed areas.';}
+  else{ic.innerHTML=svgBook;tl.textContent='Do Not Give Up';ms.textContent='Review the lecture notes thoroughly and attempt again.';}
+  document.getElementById('congrats-modal').classList.remove('hidden');
+}
+window.closeCongratsModal=function(){document.getElementById('congrats-modal').classList.add('hidden');};
+window.filterReviseCards=function(){buildReviseGrid(document.getElementById('revise-search').value);};
+function buildReviseGrid(q){
+  q=q||'';
+  var g=document.getElementById('revise-grid');
+  var f=reviseData.filter(function(r){return !q||r.title.toLowerCase().indexOf(q.toLowerCase())!==-1||r.content.toLowerCase().indexOf(q.toLowerCase())!==-1;});
+  if(f.length===0){g.innerHTML='<p class="text-gray-500 col-span-full text-center py-8">No revision cards match your search.</p>';return;}
+  var h='';
+  for(var i=0;i<f.length;i++){var r=f[i];h+='<div class="bg-white dark:bg-gray-800 rounded-2xl p-4 shadow-sm border revise-card"><span class="text-xs font-bold uppercase text-brand-500">'+r.cat+'</span><h4 class="font-semibold mt-1">'+r.title+'</h4><p class="text-sm text-gray-600 dark:text-gray-300 mt-2">'+r.content+'</p></div>';}
+  g.innerHTML=h;
+}
+window.showHistoryModal=function(){
+  getResults().then(function(rs){
+    var l=document.getElementById('history-list');
+    if(rs.length===0){l.innerHTML='<p class="text-gray-500 dark:text-gray-400 text-sm text-center py-4">No scores recorded yet.</p>';}
+    else{
+      var h='';
+      for(var i=0;i<rs.length;i++){
+        var r=rs[i],d=new Date(r.date),pct=r.percentage||Math.round((r.score/r.total)*100),col='text-green-600 dark:text-green-400';
+        if(pct<40)col='text-red-600 dark:text-red-400';else if(pct<60)col='text-yellow-600 dark:text-yellow-400';
+        h+='<div class="bg-gray-50 dark:bg-gray-700 p-3 rounded-lg flex justify-between items-center"><div><span class="font-mono font-bold '+col+'">'+r.score+'/'+r.total+' ('+pct+'%)</span><span class="text-xs text-gray-500 dark:text-gray-400 block">'+d.toLocaleDateString()+' '+d.toLocaleTimeString()+'</span></div></div>';
+      }
+      l.innerHTML=h;
+    }
+    document.getElementById('history-modal').classList.remove('hidden');
+  }).catch(function(){
+    document.getElementById('history-list').innerHTML='<p class="text-red-500 text-sm text-center py-4">Could not load history.</p>';
+    document.getElementById('history-modal').classList.remove('hidden');
+  });
+};
+window.closeHistoryModal=function(){document.getElementById('history-modal').classList.add('hidden');};
+window.clearHistory=function(){clearResults().then(function(){showHistoryModal();});};
+window.stopExamTimer=stopExamTimer;
+
+/* ════════ FLIP CARDS (70, one per question) ════════ */
+var fBase=[],deck=[],fpos=0;
+window.flipBuild=function(){
+  if(!fBase.length){fBase=allQuestions.map(function(q){return{q:q.q,a:q.opts[q.ans].replace(/^[A-D]\) /,''),e:/^Correct answer/.test(q.exp)?'':q.exp};});deck=fBase.slice();}
+  flipRender();
+};
+function flipRender(){
+  var c=deck[fpos];
+  document.getElementById('flip-root').innerHTML='<div class="bg-white dark:bg-gray-800 rounded-2xl p-3 shadow-sm border text-sm text-center">Read the question, answer it in your head, then flip. <strong>Card '+(fpos+1)+' of '+deck.length+'</strong></div>'+
+  '<div class="flip-scene"><div class="flip-card" id="flip-card" onclick="flipToggle()"><div class="flip-face flip-front"><span class="text-xs font-bold uppercase text-brand-500 mb-3">Question</span><p class="text-lg font-semibold">'+c.q+'</p><span class="text-xs text-gray-400 mt-4">Tap to flip</span></div><div class="flip-face flip-back"><span class="text-xs font-bold uppercase opacity-80 mb-3">Answer</span><p class="text-lg font-bold">'+c.a+'</p>'+(c.e?'<p class="text-sm mt-3 opacity-90">'+c.e+'</p>':'')+'</div></div></div>'+
+  '<div class="flex flex-wrap gap-2 justify-center"><button onclick="flipNav(-1)" class="px-4 py-2 bg-gray-100 dark:bg-gray-700 rounded-lg text-sm font-semibold">Prev</button><button onclick="flipToggle()" class="px-4 py-2 bg-brand-600 text-white rounded-lg text-sm font-semibold">Flip</button><button onclick="flipNav(1)" class="px-4 py-2 bg-gray-100 dark:bg-gray-700 rounded-lg text-sm font-semibold">Next</button><button onclick="flipShuffle()" class="px-4 py-2 bg-gray-100 dark:bg-gray-700 rounded-lg text-sm font-semibold">🔀 Shuffle</button><button onclick="flipReset()" class="px-4 py-2 bg-gray-100 dark:bg-gray-700 rounded-lg text-sm">Reset order</button></div>';
+}
+window.flipToggle=function(){document.getElementById('flip-card').classList.toggle('flipped');};
+window.flipNav=function(d){fpos=(fpos+d+deck.length)%deck.length;flipRender();};
+window.flipShuffle=function(){for(var i=deck.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=deck[i];deck[i]=deck[j];deck[j]=t;}fpos=0;flipRender();};
+window.flipReset=function(){deck=fBase.slice();fpos=0;flipRender();};
+
+/* ════════ STUDY MODE ════════ */
+var SK='gst112_study_v1',S=null;
+var topicNames=['Culture, History & Peoples','Pre-colonial Politics & Ethnic Groups','Colonial Rule & Making of Nigeria','Parties, Nationalism & Independence','Military Rule & Civil War','Justice, Rights & Re-orientation'];
+var topicBounds=[0,14,26,40,50,60,70];
+var pastIdx=[22,24,34,35,36,39,48,50,51,53,54,57,63];
+var hardIdx=[4,12,19,29,33,41,44,47,52,55,58,66,69,25,31];
+function topicOf(i){var t=0;while(t<5&&i>=topicBounds[t+1])t++;return t;}
+function sSave(){try{localStorage.setItem(SK,JSON.stringify(S));}catch(e){}}
+function sLoad(){try{var r=localStorage.getItem(SK);return r?JSON.parse(r):null;}catch(e){return null;}}
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+var sRoot=function(){return document.getElementById('study-root');};
+window.studyHome=function(){
+  var saved=sLoad(),h='<div class="bg-white dark:bg-gray-800 rounded-2xl p-5 shadow-sm border"><span class="text-xs font-bold uppercase text-brand-500">Course</span><h3 class="text-lg font-bold">GST 112 · Nigerian People and Culture</h3><p class="text-sm text-gray-500 dark:text-gray-400 mt-1">Study Mode: no timer, instant feedback and explanations. Your progress is saved on this device.</p></div>';
+  if(saved&&!saved.done){var att=Object.keys(saved.sub).length;h+='<button onclick="studyResume()" class="w-full text-left bg-brand-600 text-white rounded-2xl p-4 shadow-md"><div class="font-bold">▶ Continue last session</div><div class="text-sm opacity-90">'+saved.label+' — '+att+' of '+saved.order.length+' attempted</div></button>';}
+  h+='<div class="bg-white dark:bg-gray-800 rounded-2xl p-5 shadow-sm border"><h4 class="font-semibold mb-3">Choose question category</h4><div class="grid grid-cols-1 sm:grid-cols-2 gap-2">'+
+  '<button onclick="studyStart(\'all\')" class="option-card rounded-xl px-4 py-3 text-sm text-left bg-gray-50 dark:bg-gray-800/60">📚 All Questions <span class="text-xs text-gray-500">('+allQuestions.length+')</span></button>'+
+  '<button onclick="studyStart(\'past\')" class="option-card rounded-xl px-4 py-3 text-sm text-left bg-gray-50 dark:bg-gray-800/60">🗂 Past Question Topics <span class="text-xs text-gray-500">('+pastIdx.length+')</span></button>'+
+  '<button onclick="studyStart(\'random\')" class="option-card rounded-xl px-4 py-3 text-sm text-left bg-gray-50 dark:bg-gray-800/60">🎲 Random Questions <span class="text-xs text-gray-500">(20)</span></button>'+
+  '<button onclick="studyStart(\'hard\')" class="option-card rounded-xl px-4 py-3 text-sm text-left bg-gray-50 dark:bg-gray-800/60">🔥 Difficult Questions <span class="text-xs text-gray-500">('+hardIdx.length+')</span></button></div>'+
+  '<h4 class="font-semibold mt-5 mb-3">Questions by topic</h4><div class="grid grid-cols-1 sm:grid-cols-2 gap-2">';
+  for(var t=0;t<topicNames.length;t++){var n=topicBounds[t+1]-topicBounds[t];h+='<button onclick="studyStart(\'topic\','+t+')" class="option-card rounded-xl px-4 py-3 text-sm text-left bg-gray-50 dark:bg-gray-800/60">'+topicNames[t]+' <span class="text-xs text-gray-500">('+n+')</span></button>';}
+  sRoot().innerHTML=h+'</div></div>';
+};
+window.studyStart=function(cat,t){
+  var o=[],label='';
+  if(cat==='all'){for(var i=0;i<allQuestions.length;i++)o.push(i);label='All Questions';}
+  else if(cat==='topic'){for(var k=0;k<allQuestions.length;k++)if(topicOf(k)===t)o.push(k);label=topicNames[t];}
+  else if(cat==='past'){o=pastIdx.slice();label='Past Question Topics';}
+  else if(cat==='hard'){o=hardIdx.slice();label='Difficult Questions';}
+  else{var all=[];for(var m=0;m<allQuestions.length;m++)all.push(m);o=shuf(all).slice(0,20);label='Random Questions';}
+  S={label:label,order:o,sel:{},sub:{},pos:0,done:false};sSave();studyRender();
+};
+window.studyResume=function(){S=sLoad();if(S)studyRender();};
+function studyRender(){
+  if(S.done)return studySummary();
+  var n=S.order.length,q=allQuestions[S.order[S.pos]],sel=S.sel[S.pos],sub=S.sub[S.pos]!==undefined,att=Object.keys(S.sub).length;
+  var h='<div class="bg-white dark:bg-gray-800 rounded-2xl p-4 shadow-sm border"><div class="flex justify-between text-xs text-gray-500 mb-2"><span>'+S.label+'</span><span>'+att+' attempted · '+(n-att)+' remaining</span></div><div class="h-2 bg-gray-200 dark:bg-gray-700 rounded-full"><div class="h-full bg-brand-600 rounded-full transition-all" style="width:'+(att/n*100)+'%"></div></div><p class="text-sm font-semibold mt-2">'+(S.pos+1)+' of '+n+' questions</p></div>'+
+  '<div class="bg-white dark:bg-gray-800 rounded-2xl p-5 shadow-sm border"><span class="text-xs font-bold uppercase text-brand-500">Question '+String(S.pos+1).padStart(2,'0')+'</span><p class="text-base font-semibold mt-1 mb-4">'+q.q+'</p><div class="grid grid-cols-1 gap-2">';
+  for(var j=0;j<q.opts.length;j++){
+    var cls='option-card rounded-xl px-4 py-3 text-sm bg-gray-50 dark:bg-gray-800/60';
+    if(sub){if(j===q.ans)cls+=' correct';else if(sel===j)cls+=' wrong';}else if(sel===j)cls+=' selected';
+    h+='<div class="'+cls+'"'+(sub?'':' onclick="studyPick('+j+')"')+'>'+q.opts[j]+'</div>';
+  }
+  h+='</div>';
+  if(sub){var ok=sel===q.ans;h+='<div class="mt-4 p-3 rounded-xl text-sm border '+(ok?'bg-green-50 dark:bg-green-900/20 border-green-300':'bg-red-50 dark:bg-red-900/20 border-red-300')+'"><strong>'+(ok?'✅ Correct!':'❌ Incorrect.')+'</strong> The answer is '+q.opts[q.ans]+'<br>💡 '+q.exp+'</div>';}
+  h+='</div><div class="flex flex-wrap gap-2 justify-center">'+
+  '<button onclick="studyGo(-1)" class="px-4 py-2 bg-gray-100 dark:bg-gray-700 rounded-lg text-sm font-semibold"'+(S.pos===0?' disabled style="opacity:.5"':'')+'>← Previous</button>'+
+  (sub?'':'<button onclick="studySubmit()" class="px-5 py-2 bg-brand-600 text-white rounded-lg text-sm font-semibold"'+(sel===undefined?' style="opacity:.5"':'')+'>Submit Answer</button><button onclick="studyGo(1)" class="px-4 py-2 bg-gray-100 dark:bg-gray-700 rounded-lg text-sm">Skip</button>')+
+  (sub&&S.pos<n-1?'<button onclick="studyGo(1)" class="px-5 py-2 bg-brand-600 text-white rounded-lg text-sm font-semibold">Next question →</button>':'')+
+  '<button onclick="studyFinish()" class="px-4 py-2 bg-gray-100 dark:bg-gray-700 rounded-lg text-sm">Finish &amp; Summary</button><button onclick="studyHome()" class="px-4 py-2 bg-gray-100 dark:bg-gray-700 rounded-lg text-sm">Save &amp; Exit</button></div>';
+  sRoot().innerHTML=h;
+}
+window.studyPick=function(j){if(S.sub[S.pos]!==undefined)return;S.sel[S.pos]=j;sSave();studyRender();};
+window.studySubmit=function(){if(S.sel[S.pos]===undefined)return;S.sub[S.pos]=1;sSave();studyRender();};
+window.studyGo=function(d){var p=S.pos+d;if(p>=0&&p<S.order.length){S.pos=p;sSave();studyRender();}};
+window.studyFinish=function(){S.done=true;sSave();studySummary();};
+function studySummary(){
+  var c=0,w=0,sk=0,rev=[];
+  for(var i=0;i<S.order.length;i++){var q=allQuestions[S.order[i]];if(S.sub[i]===undefined){sk++;rev.push(i);}else if(S.sel[i]===q.ans)c++;else{w++;rev.push(i);}}
+  var pct=S.order.length?Math.round(c/S.order.length*100):0;
+  var h='<div class="bg-white dark:bg-gray-800 rounded-2xl p-5 shadow-sm border text-center"><span class="text-xs font-bold uppercase text-brand-500">Study Summary · '+S.label+'</span><p class="text-4xl font-bold text-brand-600 my-2">'+c+' / '+S.order.length+' ('+pct+'%)</p><div class="grid grid-cols-3 gap-2 text-sm"><div class="bg-green-50 dark:bg-green-900/20 rounded-xl p-2"><div class="font-bold">'+c+'</div>Correct</div><div class="bg-red-50 dark:bg-red-900/20 rounded-xl p-2"><div class="font-bold">'+w+'</div>Incorrect</div><div class="bg-gray-100 dark:bg-gray-700 rounded-xl p-2"><div class="font-bold">'+sk+'</div>Skipped</div></div></div>';
+  if(rev.length){h+='<div class="bg-white dark:bg-gray-800 rounded-2xl p-5 shadow-sm border"><h4 class="font-semibold mb-3">Questions to revisit</h4><div class="space-y-2 text-sm">';for(var k=0;k<rev.length;k++){var qq=allQuestions[S.order[rev[k]]];h+='<div class="p-3 rounded-xl bg-gray-50 dark:bg-gray-700"><p class="font-semibold">'+qq.q+'</p><p class="text-green-600 dark:text-green-400">'+qq.opts[qq.ans]+'</p></div>';}h+='</div></div>';}
+  h+='<div class="flex flex-wrap gap-2 justify-center">'+(rev.length?'<button onclick="studyRevisit()" class="px-5 py-2 bg-brand-600 text-white rounded-lg text-sm font-semibold">Practise these again</button>':'')+'<button onclick="studyHome()" class="px-5 py-2 bg-gray-100 dark:bg-gray-700 rounded-lg text-sm font-semibold">New session</button></div>';
+  sRoot().innerHTML=h;
+}
+window.studyRevisit=function(){
+  var o=[];for(var i=0;i<S.order.length;i++){var q=allQuestions[S.order[i]];if(S.sub[i]===undefined||S.sel[i]!==q.ans)o.push(S.order[i]);}
+  S={label:'Revisit set',order:o,sel:{},sub:{},pos:0,done:false};sSave();studyRender();
+};
+
+/* INIT */
+document.getElementById('current-year').textContent=new Date().getFullYear();
+renderNotes();
+buildQuestionView();updateStatsDisplay();buildReviseGrid();
+window.switchNotesSubtab('culture');
+});
+</script>
+</body>
+</html>
